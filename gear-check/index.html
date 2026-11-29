@@ -37,7 +37,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--out);outline-of
 .modes button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hint{font-size:13px;color:var(--mute);margin:8px 0 0}
-#scan{height:64px;font-size:22px;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.04em;border:3px dashed var(--ink);text-transform:uppercase}
+#scan{height:48px;font-size:17px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-top:8px}
 #scan:focus{border-style:solid;border-color:var(--out)}
 .ready{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mute)}
 .link{border:0;background:none;color:var(--out);font-weight:600;font-size:13px;padding:6px 0}
@@ -111,7 +111,7 @@ html,body{overscroll-behavior-y:contain}
 .names button{height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;text-align:left;padding:0 14px}
 .names button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .addname{display:flex;gap:6px;margin-top:10px}.addname input{flex:1}
-#cambtn{width:100%;height:52px;margin-top:10px;border-radius:10px;border:0;background:var(--out);color:#fff;font-weight:700;font-size:17px}
+#cambtn{width:100%;height:56px;margin-top:0;border-radius:10px;border:0;background:var(--out);color:#fff;font-weight:700;font-size:17px}
 #cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
 #cam video{flex:1;width:100%;object-fit:cover;min-height:0}
 #camguide{position:absolute;left:50%;top:42%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
@@ -162,11 +162,10 @@ html,body{overscroll-behavior-y:contain}
   <p class="hint" id="modehint">Auto: gear that's in goes out on this job. Gear that's out comes back in.</p>
  </div>
  <div class="card" style="margin-top:16px">
-  <label for="scan">Scan a label</label>
-  <input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Scan or type ID">
-  <div class="ready"><span id="readytxt">Ready to scan</span><button class="link" id="focusbtn" type="button">Tap to scan</button></div>
   <button id="cambtn" type="button">Scan with camera</button>
-  <div id="result"><div class="meta">Scan with the barcode scanner or your camera. The last item shows here.</div></div>
+  <div class="ready"><span>Scanner connected? Just scan.</span><button class="link" id="typebtn" type="button">Type an ID</button></div>
+  <div id="typebox" hidden><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AS-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
+  <div id="result"><div class="meta">The last item you scan shows here.</div></div>
  </div>
  <div class="card" id="jobbox" style="margin-top:16px" hidden>
   <h2 id="jobtitle"></h2>
@@ -318,11 +317,11 @@ window.addEventListener('online', flush);
 /* ---------- scanning ---------- */
 const scan = $('#scan');
 const typing = () => ['job','search','addname','addcat','pin','who','newname'].includes(document.activeElement?.id) || $('#dlg').open || $('#adddlg').open || $('#asdlg').open || !$('#cam').hidden;
-function refocus(){ if (!typing() && !$('#app').hidden) scan.focus({preventScroll:true}); }
+function refocus(){}
 scan.addEventListener('keydown', e => { if (e.key==='Enter' || e.key==='Tab'){ e.preventDefault(); const v=scan.value.trim().toUpperCase().replace(/\s+/g,''); scan.value=''; if (v) handle(v); } });
-scan.addEventListener('blur', () => { $('#readytxt').textContent='Tap the scan box before scanning'; setTimeout(refocus, 400); });
-scan.addEventListener('focus', () => { $('#readytxt').textContent='Ready to scan'; });
-$('#focusbtn').onclick = () => scan.focus();
+scan.addEventListener('blur', () => { setTimeout(() => { if (!scan.value && document.activeElement!==scan) { $('#typebox').hidden=true; $('#typebtn').hidden=false; } }, 200); });
+
+$('#typebtn').onclick = () => { $('#typebox').hidden=false; $('#typebtn').hidden=true; scan.focus(); };
 let buf='', bufT=0;
 document.addEventListener('keydown', e => {
   if (document.activeElement===scan || typing() || $('#app').hidden) return;
@@ -331,11 +330,11 @@ document.addEventListener('keydown', e => {
   if (e.key.length===1) buf+=e.key;
 });
 $('#job').addEventListener('input', () => { ls('job', $('#job').value); renderJob(); });
-$('#job').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); scan.focus(); } });
+$('#job').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); $('#job').blur(); } });
 document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
   mode=b.dataset.mode; document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x===b));
   $('#modehint').textContent = mode==='Auto' ? "Auto: gear that's in goes out on this job. Gear that's out comes back in." : `Every scan marks the item ${mode==='Repair'?'for repair':mode.toLowerCase()}.`;
-  scan.focus();
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
 });
 
 function handle(id, fromCam){
