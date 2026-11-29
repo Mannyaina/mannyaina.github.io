@@ -27,13 +27,44 @@ header h1 .by{font:600 12px Inter,sans-serif;color:#ff5a1f}
 #sync i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
 #sync.ok i{background:#3ccf7e}#sync.bad i{background:#ff6b6b}#sync.wait i{background:#ffb020}
 main{display:grid;gap:16px;padding:16px max(4vw,16px) calc(40px + env(safe-area-inset-bottom));max-width:1240px;margin:auto}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;max-width:640px!important}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#tabbar[hidden]{display:none}
+#tabbar button{border:0;background:none;color:var(--mute);font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:52px;cursor:pointer}
+#tabbar button[aria-current=page]{color:var(--out)}
+#tabbar .ni{position:relative;display:block;width:26px;height:26px}
+#tabbar svg{width:26px;height:26px}
+#tabbar .nb{position:absolute;top:-4px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--out);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
+#pgtitle{font-size:24px;margin:2px 0 12px}
+.catchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catchips::-webkit-scrollbar{display:none}
+.catchips button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:600 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.catchips button span{color:var(--mute);font-weight:600;margin-left:2px}
+.catchips button[aria-pressed=true]{background:var(--out);border-color:var(--out);color:#fff}.catchips button[aria-pressed=true] span{color:#ffe1d4}
+li.chead{display:flex;justify-content:space-between;align-items:baseline;font-family:Archivo,sans-serif;font-size:18px;font-weight:800;padding:18px 2px 6px;border-bottom:2px solid var(--ink)}
+li.chead small{font:600 13px Inter,sans-serif;color:var(--mute)}li.chead small b{color:var(--in)}
+.hello{padding:4px 2px 0}.hello small{font-size:13px;font-weight:600;color:var(--mute)}.hello h2{font-size:28px;line-height:1.1;margin:2px 0 14px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.hstat{border:0;border-radius:14px;padding:14px 12px;text-align:left;cursor:pointer;color:inherit;font:inherit;display:grid;gap:2px}
+.hstat b{font-family:Archivo,sans-serif;font-size:32px;line-height:1}.hstat span{font-size:13px;font-weight:600}
+.hstat.o{background:var(--outbg)}.hstat.o b,.hstat.o span{color:var(--out)}
+.hstat.i{background:var(--inbg)}.hstat.i b,.hstat.i span{color:var(--in)}
+.hstat.r{background:var(--repbg)}.hstat.r b,.hstat.r span{color:var(--rep)}
+.hsec{margin-top:16px}.hsec h2{font-size:18px;margin:0 0 10px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px;border-radius:12px;background:var(--bg);margin-top:8px;cursor:pointer;border:0;width:100%;text-align:left;color:inherit;font:inherit}
+.job .jn{font-weight:700}.job .jc{font-family:Archivo,sans-serif;font-size:22px;color:var(--out);line-height:1;grid-row:span 2;align-self:center}
+.job .jm{font-size:13px;color:var(--mute)}
+.attn li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.attn li:last-child{border-bottom:0}.attn .an{font-weight:600}.attn .as{font-size:13px;color:var(--mute)}
+.attn .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;align-self:center;white-space:nowrap}
+.attn .tag.r{background:var(--repbg);color:var(--rep)}.attn .tag.l{background:var(--outbg);color:var(--out)}
+.allgood{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;padding:4px 2px}.allgood i{width:10px;height:10px;border-radius:50%;background:var(--in);flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:6px}
 input,button{font:inherit;font-size:16px;color:inherit}
 input[type=text],input[type=password],input[type=tel]{width:100%;height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--out);outline-offset:2px}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .modes button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hint{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -149,7 +180,9 @@ html,body{overscroll-behavior-y:contain}
 </section>
 
 <main id="app" hidden>
-<section>
+<section id="pgscan">
+ <div class="hello"><small id="hdate"></small><h2 id="hgreet">Hello</h2></div>
+ <div class="hstats" id="hstats"></div>
  <div class="card">
   <label for="job">Job / client</label>
   <input type="text" id="job" placeholder="Smith wedding, Birmingham" autocomplete="off">
@@ -165,7 +198,7 @@ html,body{overscroll-behavior-y:contain}
   <button id="cambtn" type="button">Scan with camera</button>
   <div class="ready"><span>Scanner connected? Just scan.</span><button class="link" id="typebtn" type="button">Type an ID</button></div>
   <div id="typebox" hidden><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AS-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
-  <div id="result"><div class="meta">The last item you scan shows here.</div></div>
+  <div id="result" hidden></div>
  </div>
  <div class="card" id="jobbox" style="margin-top:16px" hidden>
   <h2 id="jobtitle"></h2>
@@ -173,20 +206,19 @@ html,body{overscroll-behavior-y:contain}
   <div class="meta" id="jobstat"></div>
   <ul id="joblist"></ul>
  </div>
+ <div class="card hsec" id="jobsbox"><h2>Active jobs</h2><div id="jobs"></div></div>
+ <div class="card hsec" id="attnbox"><h2>Needs attention</h2><ul id="attn" class="attn"></ul></div>
 </section>
-<section class="card">
- <div class="tabs" role="group" aria-label="View">
-  <button data-tab="out" aria-pressed="true">Out now</button>
-  <button data-tab="in" aria-pressed="false">In</button>
-  <button data-tab="all" aria-pressed="false">All gear</button>
-  <button data-tab="hist" aria-pressed="false">History</button>
- </div>
+<section class="card" id="pglist" hidden>
+ <h2 id="pgtitle">Out now</h2>
  <input type="text" id="search" placeholder="Search name or ID" autocomplete="off" style="height:44px;margin-bottom:10px">
+ <div id="catchips" class="catchips" role="group" aria-label="Category"></div>
  <div id="stats" class="stats"></div>
  <ul id="list"></ul>
- <div class="row2"><button class="link" id="signout" type="button">Sign out</button></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button></div>
 </section>
 </main>
+<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span>Scan</button><button data-tab="out" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><b class="nb" id="outbadge" hidden></b></span>Out</button><button data-tab="in" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></span>In</button><button data-tab="all" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>All gear</button><button data-tab="hist" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>History</button></nav>
 
 <dialog id="dlg">
  <div class="big" id="dlgname"></div><div class="meta" id="dlgsub"></div>
@@ -227,7 +259,7 @@ const API = 'https://script.google.com/macros/s/AKfycbzgjs2m6cYJmYDCkcPeUB6wEYJu
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
-let gear = new Map(), recent = [], mode = 'Auto', tab = 'out', lastScan = {id:'', t:0};
+let gear = new Map(), recent = [], mode = 'Auto', tab = 'scan', lastScan = {id:'', t:0};
 let queue = JSON.parse(ls('queue') || '[]');
 const pin = () => ls('pin') || '', who = () => ls('who') || '';
 const fmt = iso => { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); };
@@ -262,7 +294,7 @@ async function api(params){
 async function start(){
   $('#job').value = ls('job') || '';
   addCrew(who()); showWho();
-  $('#login').hidden = true; $('#app').hidden = false;
+  $('#login').hidden = true; $('#app').hidden = false; $('#tabbar').hidden = false;
   render(); refocus(); await load(); flush();
 }
 $('#go').onclick = async () => {
@@ -359,12 +391,12 @@ function send(id, action){
   flush();
 }
 function show(it, action){
-  const r=$('#result'); r.className=action;
+  const r=$('#result'); r.hidden=false; r.className=action;
   r.innerHTML=`<div class="stamp">${esc(action==='Repair'?'Repair':action.toUpperCase())}</div><div class="big">${esc(it.name)}</div><div class="meta">${esc(it.id)}${it.job?' · '+esc(it.job):''} · ${esc(fmt(it.at))}</div>`;
 }
 function warn(id){
   beep(false);
-  const r=$('#result'); r.className='warn';
+  const r=$('#result'); r.hidden=false; r.className='warn';
   r.innerHTML=`<div class="stamp">Unknown</div><div class="big">${esc(id)}</div><div class="meta">This code isn't on the gear list.</div><div class="row2"><button class="btn solid" id="addnew" type="button">Add it to the list</button></div>`;
   $('#addnew').onclick = () => { $('#addid').textContent=id; $('#addname').value=''; $('#addcat').value=''; $('#adddlg').showModal(); $('#addname').focus(); $('#addsave').onclick=()=>addItem(id); };
 }
@@ -467,7 +499,11 @@ function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id;
 document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $('#dlg').close(); if (b.dataset.set && dlgId) send(dlgId, b.dataset.set); refocus(); });
 
 /* ---------- render ---------- */
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab=b.dataset.tab; document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed', x===b)); render(); });
+const TITLES = {out:'Out now', in:'In', all:'All gear', hist:'History'};
+function showTab(t){ tab=t; document.querySelectorAll('#tabbar button').forEach(x=>x.setAttribute('aria-current', x.dataset.tab===t ? 'page' : 'false'));
+  $('#pgscan').hidden = t!=='scan'; $('#pglist').hidden = t==='scan'; $('#signoutrow').hidden = t!=='hist'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
+  window.scrollTo(0,0); render(); }
+document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => { $('#search').value=''; catF=''; showTab(b.dataset.tab); });
 $('#search').addEventListener('input', render);
 const base = n => /#\d+\s*$/.test(String(n||'')) ? String(n).replace(/\s*#\d+\s*$/,'').trim() : '\u0001'+n;
 let groups = new Map();
@@ -478,36 +514,74 @@ function buildGroups(){
 function unitTag(it){ const g=groups.get(base(it.name)); if(!g || g.length<2) return ''; return `<span class="unit">${g.indexOf(it)+1}/${g.length}</span>`; }
 function byTxt(it){ return it.by ? ` · <span class="who">${esc(it.by)}</span>` : ''; }
 function row(it, cls){ return `<li class="it${cls?' '+cls:''}" data-id="${esc(it.id)}"><span class="nm">${esc(it.name)}${unitTag(it)}</span><span class="pill ${esc(it.status)}">${esc(it.status)}</span><span class="sub">${esc(it.id)}${it.status!=='In'&&it.job?' · '+esc(it.job):''}${it.status!=='In'?byTxt(it):''}${it.at?' · '+esc(fmt(it.at)):''}</span></li>`; }
+const CATS = [['Camera','Cameras'],['Lens','Lenses'],['Battery','Batteries'],['Power','Power'],['Support','Rigging'],['Audio','Audio'],['Video','Video'],['Cable','Cables'],['Lighting','Lighting'],['Drone','Drones'],['Media','Storage'],['Tools','Tools'],['Case / Bag','Cases']];
+const catLabel = c => (CATS.find(x=>x[0]===c)||[c,c||'Other'])[1];
+let catF = '';
 function render(){
   buildGroups();
   const q=$('#search').value.trim().toLowerCase();
-  const m = it => !q || it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || (it.by||'').toLowerCase().includes(q) || (it.job||'').toLowerCase().includes(q);
-  const all=[...gear.values()].sort((a,b)=>a.id.localeCompare(b.id));
+  const m = it => (!catF || it.cat===catF) && (!q || it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || (it.by||'').toLowerCase().includes(q) || (it.job||'').toLowerCase().includes(q) || (it.cat||'').toLowerCase().includes(q));
+  const everything=[...gear.values()].sort((a,b)=>a.id.localeCompare(b.id));
+  { const o=everything.filter(i=>i.status==='Out').length, ob=$('#outbadge'); if (ob) { ob.hidden = !o; ob.textContent = o; } }
+  const all = catF ? everything.filter(i=>i.cat===catF) : everything;
   const n={all:all.length,In:0,Out:0,Repair:0}; all.forEach(i=>n[i.status]=(n[i.status]||0)+1);
-  $('#stats').innerHTML=`<div class="stat"><b>${n.all}</b><span>Total</span></div><div class="stat i"><b>${n.In}</b><span>In</span></div><div class="stat o"><b>${n.Out}</b><span>Out</span></div><div class="stat r"><b>${n.Repair}</b><span>Repair</span></div>`;
+  $('#stats').innerHTML=`<div class="stat"><b>${n.all}</b><span>${catF?esc(catLabel(catF)):'Total'}</span></div><div class="stat i"><b>${n.In}</b><span>In</span></div><div class="stat o"><b>${n.Out}</b><span>Out</span></div><div class="stat r"><b>${n.Repair}</b><span>Repair</span></div>`;
+  // category chips (counts depend on tab)
+  const inTab = i => tab==='out' ? i.status!=='In' : tab==='in' ? i.status==='In' : true;
+  const present=[...new Set(everything.map(i=>i.cat||'Other'))];
+  const order=[...CATS.map(c=>c[0]).filter(c=>present.includes(c)), ...present.filter(c=>!CATS.some(x=>x[0]===c))];
+  const cnt=c=>everything.filter(i=>(i.cat||'Other')===c && inTab(i)).length;
+  $('#catchips').hidden = tab==='hist';
+  $('#catchips').innerHTML = `<button data-cat="" aria-pressed="${!catF}">All <span>${everything.filter(inTab).length}</span></button>` + order.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${catF===c}">${esc(catLabel(c))} <span>${cnt(c)}</span></button>`).join('');
   const L=$('#list');
   if (tab==='hist') {
     const h=recent.filter(e=>!q || e.id.toLowerCase().includes(q) || (gear.get(e.id)?.name||'').toLowerCase().includes(q) || (e.note||'').toLowerCase().includes(q));
     L.innerHTML = h.length ? h.map(e=>`<li class="it" data-id="${esc(e.id)}"><span class="nm">${esc(gear.get(e.id)?.name||e.id)}</span><span class="pill ${esc(e.action)}">${esc(e.action)}</span><span class="sub">${esc(fmt(e.at))}${e.note?' · <span class="who">'+esc(e.note.replace('Scanned by ',''))+'</span>':''}${e.job?' · '+esc(e.job):''}</span></li>`).join('') : '<li class="empty">No scans yet.</li>';
   } else if (tab==='out') {
-    const out=all.filter(i=>i.status!=='In' && m(i)); const g={};
+    const out=everything.filter(i=>i.status!=='In' && m(i)); const g={};
     out.forEach(i=>{ const k=i.status==='Repair'?'In repair':(i.job||'No job name'); (g[k]=g[k]||[]).push(i); });
-    L.innerHTML = out.length ? Object.entries(g).map(([k,v])=>`<li class="grp">${esc(k)} · ${v.length}</li>`+v.map(i=>row(i)).join('')).join('') : '<li class="empty">Everything is in.</li>';
+    L.innerHTML = out.length ? Object.entries(g).map(([k,v])=>`<li class="grp">${esc(k)} · ${v.length}</li>`+v.map(i=>row(i)).join('')).join('') : `<li class="empty">${catF?'No '+esc(catLabel(catF).toLowerCase())+' out.':'Everything is in.'}</li>`;
   } else if (tab==='in') {
-    const f=all.filter(i=>i.status==='In' && m(i));
-    L.innerHTML = f.length ? f.map(i=>row(i)).join('') : '<li class="empty">Nothing is in.</li>';
+    const f=everything.filter(i=>i.status==='In' && m(i)); const g={};
+    f.forEach(i=>{ (g[i.cat||'Other']=g[i.cat||'Other']||[]).push(i); });
+    L.innerHTML = f.length ? order.filter(c=>g[c]).map(c=>`<li class="chead">${esc(catLabel(c))}<small>${g[c].length}</small></li>`+g[c].map(i=>row(i)).join('')).join('') : '<li class="empty">Nothing here is in.</li>';
   } else {
     const html=[];
-    groups.forEach((units,k)=>{
-      const vis=units.filter(m); if(!vis.length) return;
-      if(units.length<2){ html.push(row(units[0])); return; }
-      const inn=units.filter(u=>u.status==='In').length;
-      html.push(`<li class="ghead"><span>${esc(k)} ×${units.length}</span><small><b>${inn}/${units.length}</b> in</small></li>`+vis.map(u=>row(u,'sub2')).join(''));
+    order.forEach(c=>{
+      const part=[]; let tot=0, inn=0;
+      groups.forEach((units,k)=>{
+        if ((units[0].cat||'Other')!==c) return;
+        const vis=units.filter(m); if(!vis.length) return;
+        tot+=units.length; inn+=units.filter(u=>u.status==='In').length;
+        if(units.length<2){ part.push(row(units[0])); return; }
+        const ui=units.filter(u=>u.status==='In').length;
+        part.push(`<li class="ghead"><span>${esc(k)} ×${units.length}</span><small><b>${ui}/${units.length}</b> in</small></li>`+vis.map(u=>row(u,'sub2')).join(''));
+      });
+      if (part.length) html.push(`<li class="chead">${esc(catLabel(c))}<small><b>${inn}/${tot}</b> in</small></li>`+part.join(''));
     });
     L.innerHTML = html.length ? html.join('') : '<li class="empty">No gear matches.</li>';
   }
   renderJob();
+  renderHome();
 }
+function renderHome(){
+  if (!$('#hgreet')) return;
+  const h=new Date().getHours(), first=(who()||'').split(' ')[0];
+  $('#hgreet').textContent = (h<12?'Good morning':h<18?'Good afternoon':'Good evening') + (first?`, ${first}`:'');
+  $('#hdate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const all=[...gear.values()]; const c={In:0,Out:0,Repair:0}; all.forEach(i=>c[i.status]=(c[i.status]||0)+1);
+  $('#hstats').innerHTML=`<button class="hstat o" data-go="out"><b>${c.Out}</b><span>Out</span></button><button class="hstat i" data-go="in"><b>${c.In}</b><span>In</span></button><button class="hstat r" data-go="all"><b>${c.Repair}</b><span>Repair</span></button>`;
+  const jobs={}; all.filter(i=>i.status==='Out').forEach(i=>{ const k=i.job||'No job name'; const j=jobs[k]||(jobs[k]={n:0,crew:new Set(),since:i.at}); j.n++; if(i.by) j.crew.add(i.by); if(i.at && i.at<j.since) j.since=i.at; });
+  const je=Object.entries(jobs).sort((a,b)=>b[1].n-a[1].n);
+  $('#jobs').innerHTML = je.length ? je.map(([k,j])=>`<button class="job" data-job="${esc(k)}"><span class="jn">${esc(k)}</span><span class="jc">${j.n}</span><span class="jm">${j.n} item${j.n===1?'':'s'} out${j.crew.size?' · '+esc([...j.crew].join(', ')):''}${j.since?' · since '+esc(new Date(j.since).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):''}</span></button>`).join('') : '<div class="allgood"><i></i>No jobs on. All gear is in.</div>';
+  const now=Date.now(), att=[];
+  all.forEach(i=>{ if(i.status==='Repair') att.push({i,t:'Repair',c:'r'}); else if(i.status==='Out' && i.at && now-new Date(i.at)>3*864e5) att.push({i,t:`Out ${Math.floor((now-new Date(i.at))/864e5)} days`,c:'l'}); });
+  $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span><span class="an">${esc(a.i.name)}</span><br><span class="as">${esc(a.i.id)}${a.i.by?' · '+esc(a.i.by):''}${a.c==='l'&&a.i.job?' · '+esc(a.i.job):''}</span></span><span class="tag ${a.c}">${esc(a.t)}</span></li>`).join('') : '<li class="allgood" style="cursor:default"><i></i>All good. Nothing needs attention.</li>';
+}
+$('#catchips').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; render(); });
+$('#hstats').addEventListener('click', e => { const b=e.target.closest('[data-go]'); if (b) showTab(b.dataset.go); });
+$('#jobs').addEventListener('click', e => { const b=e.target.closest('[data-job]'); if (!b) return; showTab('out'); $('#search').value=b.dataset.job; render(); });
+$('#attn').addEventListener('click', e => { const li=e.target.closest('li[data-id]'); if (li) openItem(li.dataset.id); });
 $('#list').addEventListener('click', e => { const li=e.target.closest('li[data-id]'); if (li) openItem(li.dataset.id); });
 $('#joblist').addEventListener('click', e => { const li=e.target.closest('li[data-id]'); if (li) openItem(li.dataset.id); });
 function renderJob(){
