@@ -8,11 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="AS Gear Check">
+<meta name="apple-mobile-web-app-title" content="Tagged">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Aina Studios Gear Check</title>
+<title>Tagged by AHP Media</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#141414;--mute:#66625a;--line:#e2ddd2;--out:#ff5a1f;--outbg:#fff0e8;--in:#0f8a4a;--inbg:#e6f6ec;--rep:#c62828;--repbg:#fdeaea}
@@ -21,7 +21,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.stamp,.big{font-family:Archivo,Inter,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;background:#141414;color:#f6f4ef}
-header h1{margin:0;font-size:21px;font-weight:800}
+header h1{margin:0;font-size:24px;font-weight:800;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+header h1 .by{font:600 12px Inter,sans-serif;color:#ff5a1f}
 #sync{font-size:13px;display:flex;align-items:center;gap:6px}
 #sync i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
 #sync.ok i{background:#3ccf7e}#sync.bad i{background:#ff6b6b}#sync.wait i{background:#ffb020}
@@ -83,7 +84,29 @@ html,body{overscroll-behavior-y:contain}
 #ptr.anim{transition:transform .2s,opacity .2s}
 .asrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .asrow span{font-size:13px;font-weight:600;color:var(--mute)}
-#asbtn{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr{display:flex;align-items:center;gap:10px;flex:none}
+#asbtn{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #3a3a3a;background:#232323;color:#f6f4ef;font-weight:600;font-size:14px;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){header h1{font-size:22px}#synctxt{display:none}}
+.kit{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.kit input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--out);flex:none}
+.kit small{display:block;color:var(--mute);font-size:13px}
+#splash{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg{width:min(42vw,170px);height:auto;overflow:visible}
+#splash .fp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+#splash .fp:nth-of-type(2){animation-delay:.12s}#splash .fp:nth-of-type(3){animation-delay:.24s}
+#splash .dot{opacity:0;animation:fade .25s ease forwards}
+#splash .tick{stroke-dasharray:200;stroke-dashoffset:200;animation:draw .45s ease-out .75s forwards}
+#splash .sw{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,12vw,58px);line-height:1;opacity:0;transform:translateY(10px);animation:rise .5s ease .55s forwards;text-align:center}
+#splash .sg{font-weight:600;font-size:16px;color:#ff5a1f;opacity:0;animation:rise .5s ease .7s forwards;margin-top:-8px}
+#splashmsg{font-size:14px;color:#a39f96;min-height:20px;opacity:0;animation:fade .4s ease 1.05s forwards;text-align:center}
+#splash .scanline{position:absolute;left:8%;right:8%;height:3px;border-radius:2px;background:#ff5a1f;box-shadow:0 0 18px 4px rgba(255,90,31,.55);top:28%;opacity:0;animation:scan 1.2s ease-in-out .1s 1}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes scan{0%{top:28%;opacity:0}12%{opacity:1}50%{top:52%}88%{opacity:1}100%{top:28%;opacity:0}}
+@media(prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 .names{display:grid;gap:6px;margin-top:10px}
 .names button{height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;text-align:left;padding:0 14px}
 .names button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -100,7 +123,20 @@ html,body{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
-<header><h1>Aina Studios Gear Check</h1><span id="sync" class="wait"><i></i><span id="synctxt">Loading</span></span></header>
+<div id="splash" aria-hidden="true">
+ <div class="scanline"></div>
+ <svg viewBox="0 0 200 200"><g fill="#ff5a1f">
+  <path class="fp" d="M10 10h60v60H10z M22 22v36h36V22z M31 31h18v18H31z" fill-rule="evenodd"/>
+  <path class="fp" d="M130 10h60v60h-60z M142 22v36h36V22z M151 31h18v18h-18z" fill-rule="evenodd"/>
+  <path class="fp" d="M10 130h60v60H10z M22 142v36h36v-36z M31 151h18v18H31z" fill-rule="evenodd"/></g>
+  <g fill="#f6f4ef"><rect class="dot" x="88" y="14" width="12" height="12" style="animation-delay:.36s"/><rect class="dot" x="104" y="34" width="12" height="12" style="animation-delay:.42s"/><rect class="dot" x="88" y="54" width="12" height="12" style="animation-delay:.48s"/><rect class="dot" x="14" y="92" width="12" height="12" style="animation-delay:.4s"/><rect class="dot" x="44" y="100" width="12" height="12" style="animation-delay:.46s"/><rect class="dot" x="92" y="96" width="12" height="12" style="animation-delay:.52s"/></g>
+  <path class="tick" d="M118 152l22 22 46-54" fill="none" stroke="#3ccf7e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+ <div class="sw">Tagged</div>
+ <div class="sg">by AHP Media</div>
+ <div id="splashmsg"></div>
+</div>
+<header><h1>Tagged <span class="by">by AHP Media</span></h1><div class="hr"><button id="asbtn" type="button" hidden>Name</button><span id="sync" class="wait" title="Sync status"><i></i><span id="synctxt">Loading</span></span></div></header>
 
 <section id="login" hidden>
  <div class="card">
@@ -115,7 +151,6 @@ html,body{overscroll-behavior-y:contain}
 <main id="app" hidden>
 <section>
  <div class="card">
-  <div class="asrow"><span>Scanning as</span><button id="asbtn" type="button">Choose name</button></div>
   <label for="job">Job / client</label>
   <input type="text" id="job" placeholder="Smith wedding, Birmingham" autocomplete="off">
   <div class="modes" role="group" aria-label="Scan mode">
@@ -176,6 +211,7 @@ html,body{overscroll-behavior-y:contain}
  <div class="big">Who's scanning?</div><div class="meta">Scans are recorded under this name.</div>
  <div class="names" id="namelist"></div>
  <div class="addname"><input type="text" id="newname" placeholder="Add a name" autocomplete="off"><button class="btn solid" id="addnamebtn" type="button">Add</button></div>
+ <label class="kit"><input type="checkbox" id="kitmode"><span>This is the shared kit phone<small>Asks who's scanning each time the app is opened. Leave off on your own phone.</small></span></label>
  <div class="sheet"><button class="btn" id="asclose" type="button">Done</button></div>
 </dialog>
 <div id="cam" hidden>
@@ -247,6 +283,7 @@ function apply(d){
   recent = d.recent || [];
   ls('cache', JSON.stringify(d));
   render();
+  if (!$('#splash').hidden && who()) { const out=[...gear.values()].filter(i=>i.status==='Out').length; $('#splashmsg').textContent=`Welcome back, ${who()} · ${out} item${out===1?'':'s'} out`; }
 }
 async function load(){
   setSync('wait', 'Syncing');
@@ -305,7 +342,7 @@ function handle(id, fromCam){
   const now = Date.now();
   if (!fromCam && id===lastScan.id && now-lastScan.t<3000) return;
   lastScan = {id, t:now};
-  if (!who()) { toast('Choose who is scanning first'); $('#asbtn').click(); return; }
+  if (!who()) { toast('Choose who is scanning first'); openNames(); return; }
   const it = gear.get(id);
   if (!it) { warn(id); return; }
   const action = mode==='Auto' ? (it.status==='In' ? 'Out' : 'In') : mode;
@@ -347,9 +384,11 @@ async function addItem(id){
 /* ---------- scanning as ---------- */
 function crewList(){ try { return JSON.parse(ls('crew') || '[]'); } catch(e){ return []; } }
 function addCrew(n){ n=String(n||'').trim(); if(!n) return; const c=crewList().filter(x=>x.toLowerCase()!==n.toLowerCase()); c.unshift(n); ls('crew', JSON.stringify(c.slice(0,20))); }
-function showWho(){ $('#asbtn').textContent = (who() || 'Choose name') + ' ▾'; }
+function showWho(){ const b=$('#asbtn'); b.hidden=false; b.textContent = who() || 'Choose name'; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
 function renderNames(){ const w=who(); $('#namelist').innerHTML = crewList().map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${n===w}">${esc(n)}</button>`).join(''); }
-$('#asbtn').onclick = () => { renderNames(); $('#newname').value=''; $('#asdlg').showModal(); };
+function openNames(){ renderNames(); $('#newname').value=''; $('#kitmode').checked = ls('kit')==='1'; $('#asdlg').showModal(); }
+$('#asbtn').onclick = openNames;
+$('#kitmode').addEventListener('change', e => { ls('kit', e.target.checked ? '1' : null); toast(e.target.checked ? 'Kit phone: asks for a name each time' : 'Name remembered on this phone'); });
 $('#namelist').addEventListener('click', e => { const b=e.target.closest('button[data-n]'); if(!b) return; ls('who', b.dataset.n); addCrew(b.dataset.n); showWho(); $('#asdlg').close(); toast('Scanning as '+b.dataset.n); refocus(); });
 function addNewName(){ const n=$('#newname').value.trim(); if(!n){ $('#newname').focus(); return; } ls('who', n); addCrew(n); showWho(); $('#asdlg').close(); toast('Scanning as '+n); refocus(); }
 $('#addnamebtn').onclick = addNewName;
@@ -373,7 +412,7 @@ async function openCam(){
   }catch(e){ $('#camres').className='warn'; $('#camres').innerHTML='<span>Camera not available. Allow camera access for this app in your phone settings, then try again.</span>'; }
 }
 function closeCam(){ camRun=false; if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } $('#cam').hidden=true; refocus(); }
-$('#cambtn').onclick = () => { if(!who()){ $('#asbtn').click(); return; } openCam(); };
+$('#cambtn').onclick = () => { if(!who()){ openNames(); return; } openCam(); };
 $('#camclose').onclick = closeCam;
 async function camLoop(){
   if(!camRun) return;
@@ -488,6 +527,19 @@ function renderJob(){
 
 /* ---------- boot ---------- */
 try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.items) { gear = new Map(c.items.map(i=>[i.id,i])); recent = c.recent || []; } } catch (e) {}
+/* ---------- intro ---------- */
+let splashSeen = false; try { splashSeen = sessionStorage.getItem('splash')==='1'; } catch(e){}
+function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; afterSplash(); }, 460); }
+function afterSplash(){ if (!$('#app').hidden && ls('kit')==='1') openNames(); else refocus(); }
+if (splashSeen) { $('#splash').hidden = true; }
+else {
+  const out = [...gear.values()].filter(i=>i.status==='Out').length;
+  $('#splashmsg').textContent = pin() && who() ? `Welcome back, ${who()}${gear.size ? ` · ${out} item${out===1?'':'s'} out` : ''}` : 'Scan it out. Scan it back.';
+  $('#splash').addEventListener('click', hideSplash);
+  setTimeout(hideSplash, 2300);
+}
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (ls('kit')==='1' && hiddenAt && Date.now()-hiddenAt > 10*60e3 && !$('#app').hidden) openNames(); });
 if (pin()) start(); else { $('#login').hidden = false; $('#who').value = who(); setSync('wait', 'Sign in'); }
 let swReg = null;
 if ('serviceWorker' in navigator) {
