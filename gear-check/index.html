@@ -386,7 +386,7 @@ function crewList(){ try { return JSON.parse(ls('crew') || '[]'); } catch(e){ re
 function addCrew(n){ n=String(n||'').trim(); if(!n) return; const c=crewList().filter(x=>x.toLowerCase()!==n.toLowerCase()); c.unshift(n); ls('crew', JSON.stringify(c.slice(0,20))); }
 function showWho(){ const b=$('#asbtn'); b.hidden=false; b.textContent = who() || 'Choose name'; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
 function renderNames(){ const w=who(); $('#namelist').innerHTML = crewList().map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${n===w}">${esc(n)}</button>`).join(''); }
-function openNames(){ renderNames(); $('#newname').value=''; $('#kitmode').checked = ls('kit')==='1'; $('#asdlg').showModal(); }
+function openNames(){ renderNames(); $('#newname').value=''; const k = ls('kit')==='1'; $('#kitmode').checked = k; $('.kit').hidden = !k; $('#asdlg').showModal(); }
 $('#asbtn').onclick = openNames;
 $('#kitmode').addEventListener('change', e => { ls('kit', e.target.checked ? '1' : null); toast(e.target.checked ? 'Kit phone: asks for a name each time' : 'Name remembered on this phone'); });
 $('#namelist').addEventListener('click', e => { const b=e.target.closest('button[data-n]'); if(!b) return; ls('who', b.dataset.n); addCrew(b.dataset.n); showWho(); $('#asdlg').close(); toast('Scanning as '+b.dataset.n); refocus(); });
@@ -527,6 +527,8 @@ function renderJob(){
 
 /* ---------- boot ---------- */
 try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.items) { gear = new Map(c.items.map(i=>[i.id,i])); recent = c.recent || []; } } catch (e) {}
+/* ---------- kit phone switch (owner only: open the link with #kitphone) ---------- */
+if (location.hash === '#kitphone') { ls('kit', '1'); try { history.replaceState(null, '', location.pathname); } catch(e){} setTimeout(() => toast('This phone is now the kit phone'), 2600); }
 /* ---------- intro ---------- */
 let splashSeen = false; try { splashSeen = sessionStorage.getItem('splash')==='1'; } catch(e){}
 function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; afterSplash(); }, 460); }
