@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy · Next Level</title>
+<meta name="theme-color" content="#0B2033">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FBF6E9;--ink:#0B2033;--muted:#55687B;--line:#E4DCC6;--accent:#3E6A99;--surface:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#081726;--ink:#F4EEDD;--muted:#A3B3C4;--line:#22384F;--accent:#8FB0D6;--surface:#0F243A;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Figtree",system-ui,sans-serif;padding:32px max(18px,env(safe-area-inset-right,0px)) 64px max(18px,env(safe-area-inset-left,0px))}
+main{max-width:680px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:44px;margin:8px 0 6px}h2{font-size:26px;margin-top:30px}
+p,li{color:var(--ink)}.muted{color:var(--muted)}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body><main>
+<a href="/">← Back to the app</a>
+<h1>Privacy notice</h1>
+<p class="muted">Next Level app · last updated 5 November 2026 (sign-in with community code)</p>
+
+<p>Next Level is a community of young professionals within House of Praise. This notice explains what the Next Level app keeps about you, why, and what you can do about it.</p>
+
+<h2>Who is responsible</h2>
+<p>The data controller is <b>Emmanuel (Manny) Aina</b>, Chairperson of Next Level, on behalf of the Next Level committee.<span id="contact"></span></p>
+
+<h2>What we keep and why</h2>
+<div class="wrap"><table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td>Your name</td><td>To show your name next to things like RSVPs. Members join with their name and a community code, so we don't need your email.</td></tr>
+<tr><td>Leaders' email addresses</td><td>Leaders sign in with an email and password. Their email is only visible to other leaders.</td></tr>
+<tr><td>Your role (member, leader)</td><td>To decide what you can see and do.</td></tr>
+<tr><td>Event RSVPs, reactions, team interests</td><td>So leaders can plan numbers and follow up with people who want to serve.</td></tr>
+<tr><td>Your birthday (day and month only), if you add it</td><td>To celebrate you in the app. It's optional and you can remove it any time.</td></tr>
+<tr><td>Shoutouts you send</td><td>A leader reviews them before they appear in News.</td></tr>
+<tr><td>Prayer requests you send</td><td>Seen by leaders only. Shared on the prayer wall, without your name, only if you tick the box allowing it.</td></tr>
+<tr><td>Comments and emoji reactions on community posts</td><td>Shown with your name to other members. You can remove your own comments any time, and leaders can remove any comment.</td></tr>
+<tr><td>Flyers and files leaders attach</td><td>So members can open and share them. Anyone a file is shared with can open it, so we only attach things meant to be shared.</td></tr>
+<tr><td>A notification address for your device, if you turn notifications on</td><td>So we can send you announcements, new events and the reminders you set. It's removed when you turn notifications off, sign out or delete your account.</td></tr>
+<tr><td>Your personal notes and reminders</td><td>Visible to you alone. Leaders cannot read them.</td></tr>
+</table></div>
+
+<p>Prayer requests can reveal things about your faith or health. We keep them only to pray with you, within our community, and never share them outside Next Level.</p>
+
+<h2>Who can see it</h2>
+<p>Only approved Next Level members can see anything in the app. Leaders can see the member list, prayer requests, shoutouts waiting for approval, and who is interested in each team. We don't sell or share your information with anyone else.</p>
+
+<h2>Where it's stored</h2>
+<p>The app's data is stored with Supabase, in their London (UK) data centre. The app itself is hosted by Netlify. Both act only on our instructions.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep your account while you're part of Next Level. You can delete your account yourself at any time in the app under <b>More → Delete my account</b>. This removes your name, RSVPs, reactions, birthday, notes, reminders, shoutouts and prayer requests straight away. If you leave or ask us to, a leader can also remove you and your information.</p>
+
+<h2>Your rights</h2>
+<p>You can ask to see what we hold about you, correct it, or have it deleted. Contact the data controller using the details above. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+</main>
+<script src="config.js"></script>
+<script>try{var e=(window.NL_CONFIG||{}).contactEmail;if(e){var s=document.getElementById("contact");s.appendChild(document.createTextNode(" Contact: "));var a=document.createElement("a");a.href="mailto:"+e;a.textContent=e;s.appendChild(a);s.appendChild(document.createTextNode("."))}}catch(x){}</script>
+</body></html>
