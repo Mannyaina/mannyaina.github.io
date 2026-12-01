@@ -391,7 +391,15 @@
       if (error) throw error;
       return { path, url: bucket.getPublicUrl(path).data.publicUrl };
     },
-    async remove(paths) { const list = [].concat(paths || []).filter(Boolean); if (list.length) await sb.storage.from("attachments").remove(list); }
+    async remove(paths) { const list = [].concat(paths || []).filter(Boolean); if (list.length) await sb.storage.from("attachments").remove(list); },
+    // Your profile photo: avatars/<your id>/<time>.jpg (only you can add or change your own)
+    async avatar(blob) {
+      const path = session.user.id + "/" + Date.now() + ".jpg", bucket = sb.storage.from("avatars");
+      const { error } = await bucket.upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+      if (error) throw error;
+      return { path, url: bucket.getPublicUrl(path).data.publicUrl };
+    },
+    async removeAvatar(path) { if (path) await sb.storage.from("avatars").remove([path]); }
   };
 
   /* ---------- notifications on this device ---------- */
