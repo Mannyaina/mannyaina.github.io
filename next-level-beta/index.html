@@ -1783,7 +1783,10 @@ let rq=0,lastScroll=0;
     busy=true;shade(8,true);ind.classList.add("anim","ptr-go");lab.classList.add("anim");ind.style.opacity="1";const v1=view();if(v1)v1.style.marginTop="50px";
     try{sessionStorage.setItem("nl.splash","1")}catch(e){}
     const t0=Date.now(),go=()=>{if(go.done)return;go.done=true;location.reload()};setTimeout(go,2000);
-    try{await Promise.race([fetch(location.pathname,{cache:"reload"}),new Promise(r=>setTimeout(r,1800))])}catch(e){}
+    // Fetch the newest copy of the app and keep it on the phone, so the reload shows any update at once
+    const fresh=async()=>{const urls=["./","nl-supabase.js","config.js"];const c=window.caches?await caches.open("nl-shell-v1"):null;
+      await Promise.all(urls.map(async u=>{const r=await fetch(u,{cache:"reload"});if(r.ok&&c)await c.put(new URL(u,location.href).href,r)}))};
+    try{await Promise.race([fresh(),new Promise(r=>setTimeout(r,1800))])}catch(e){}
     setTimeout(go,Math.max(0,450-(Date.now()-t0)))};
   sh.addEventListener("touchend",end,{passive:true});sh.addEventListener("touchcancel",()=>{if(y0!=null){y0=null;reset()}},{passive:true});
 })();

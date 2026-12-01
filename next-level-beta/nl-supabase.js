@@ -10,6 +10,13 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let sb = null, session = null, profile = null;
+  /* Small on-phone copy of what you last saw, so the app opens instantly and fills in fresh data a moment later */
+  const NLC = {
+    key: k => "nlc:" + (session && session.user ? session.user.id : "-") + ":" + k,
+    get(k) { try { const v = localStorage.getItem(this.key(k)); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) {} },
+    clear() { try { Object.keys(localStorage).filter(k => k.indexOf("nlc:") === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+  };
   let resolveReady; const ready = new Promise(r => (resolveReady = r));
   window.claude = { use: async name => { const ok = await ready; return ok ? (API[name] || null) : null; } };
 
@@ -197,22 +204,44 @@
   let keySeq = 0;
   function listen(col, fn) { fn.key = "k" + (++keySeq); (listeners[col] = listeners[col] || new Set()).add(fn); startRealtime(); fn(); return () => listeners[col].delete(fn); }
 
+  // Everything currently on screen, per collection, so a change you make shows instantly (before the server replies)
+  const local = {};   // col -> Map(id -> data)
+  const subs = {};    // col -> Set(fn) to redraw
+  const snap = (col, pending) => {
+    const m = local[col] || new Map();
+    return [...m.entries()].map(([id, d]) => ({ id, exists: true, data: () => d }));
+  };
+  function changed(col, pending) { (subs[col] || []).forEach(fn => fn(pending)); }
+  function applyLocal(col, id, data) {
+    if (!local[col]) local[col] = new Map();
+    if (data === null) local[col].delete(id); else local[col].set(id, data);
+    changed(col, true);
+  }
   const db = {
     collection(col) {
       return {
         onSnapshot(cb, onErr) {
           let prev = null, prevSig = null;
+          const emit = (fromCache, pending, added) => {
+            const docs = snap(col);
+            cb({ docs, size: docs.length, empty: !docs.length, metadata: { fromCache, hasPendingWrites: !!pending },
+                 docChanges: () => (added || []).map(d => ({ type: "added", doc: d })) });
+          };
+          (subs[col] = subs[col] || new Set()).add(p => emit(false, p));
+          const cached = NLC.get("col:" + col);
+          if (cached && !local[col]) { local[col] = new Map(cached.map(r => [r.id, r.data])); setTimeout(() => emit(true), 0); }
           return listen(col, async () => {
             const { data, error } = await sb.from("docs").select("id,data").eq("collection", col);
             if (error) { onErr && onErr(mapErr(error)); return; }
             const sig = JSON.stringify(data);
             if (sig === prevSig) return;
             prevSig = sig;
-            const docs = data.map(r => ({ id: r.id, exists: true, data: () => r.data }));
+            local[col] = new Map(data.map(r => [r.id, r.data]));
+            NLC.set("col:" + col, data);
+            const docs = snap(col);
             const added = prev ? docs.filter(d => !prev.has(d.id)) : [];
             prev = new Set(docs.map(d => d.id));
-            cb({ docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false, hasPendingWrites: false },
-                 docChanges: () => added.map(d => ({ type: "added", doc: d })) });
+            emit(false, false, added);
           });
         },
         async add(data) { const id = newId(); await db.doc(col + "/" + id).set(data); return { id }; },
@@ -224,23 +253,34 @@
       return {
         onSnapshot(cb, onErr) {
           let prevSig;
+          const emit = (fromCache, pending) => { const d = local[col] && local[col].get(id); cb({ exists: d !== undefined, id, data: () => d, metadata: { fromCache, hasPendingWrites: !!pending } }); };
+          (subs[col] = subs[col] || new Set()).add(p => emit(false, p));
+          const cached = NLC.get("doc:" + path);
+          if (cached && !(local[col] && local[col].has(id))) { if (!local[col]) local[col] = new Map(); local[col].set(id, cached.data); setTimeout(() => emit(true), 0); }
           return listen(col, async () => {
             const { data, error } = await sb.from("docs").select("data").eq("collection", col).eq("id", id).maybeSingle();
             if (error) { onErr && onErr(mapErr(error)); return; }
             const sig = JSON.stringify(data);
             if (sig === prevSig) return;
             prevSig = sig;
-            cb({ exists: !!data, id, data: () => (data ? data.data : undefined), metadata: { fromCache: false, hasPendingWrites: false } });
+            if (!local[col]) local[col] = new Map();
+            if (data) local[col].set(id, data.data); else local[col].delete(id);
+            NLC.set("doc:" + path, data ? { data: data.data } : null);
+            emit(false, false);
           });
         },
         async set(data) {
+          const before = local[col] ? local[col].get(id) : undefined;
+          applyLocal(col, id, data);                       // shows on screen straight away
           const { error } = await sb.from("docs").upsert({ collection: col, id, data });
-          if (error) throw mapErr(error);
+          if (error) { applyLocal(col, id, before === undefined ? null : before); poke(col); throw mapErr(error); }
           poke(col);
         },
         async delete() {
+          const before = local[col] ? local[col].get(id) : undefined;
+          applyLocal(col, id, null);
           const { error } = await sb.from("docs").delete().eq("collection", col).eq("id", id);
-          if (error) throw mapErr(error);
+          if (error) { if (before !== undefined) applyLocal(col, id, before); poke(col); throw mapErr(error); }
           poke(col);
         }
       };
@@ -415,11 +455,24 @@
     const s = (await sb.auth.getSession()).data.session;
     session = s;
     if (!session) { joinScreen(); return; }
+    const saved = !booted && NLC.get("profile");
+    if (saved && saved.role && saved.role !== "pending") {
+      // Open straight away with who you were last time; double-check with the server in the background
+      profile = saved; hideGate(); booted = true; resolveReady(true);
+      sb.rpc("my_profile").then(({ data, error }) => {
+        if (error) return;
+        const p = (data && data[0]) || null;
+        if (!p || p.role !== saved.role) { NLC.set("profile", null); location.reload(); return; }
+        profile = p; NLC.set("profile", p);
+      });
+      return;
+    }
     const { data, error } = await sb.rpc("my_profile");
     if (error) { joinScreen("Couldn't load your account. Check your internet and try again."); return; }
     profile = (data && data[0]) || null;
     const anon = !!session.user.is_anonymous || !session.user.email;
     if (!profile || profile.role === "pending") { if (anon) joinScreen(); else pendingScreen(); return; }
+    NLC.set("profile", profile);
     hideGate();
     if (!booted) { booted = true; resolveReady(true); }
   }
@@ -431,6 +484,7 @@
     sb.auth.onAuthStateChange((event, s) => {
       const uid = s && s.user && s.user.id;
       // Once inside the app, signing out (or switching account) reloads to the welcome screen.
+      if (event === "SIGNED_OUT" || (uid && lastUser && uid !== lastUser)) NLC.clear();
       if (booted && (event === "SIGNED_OUT" || (uid && lastUser && uid !== lastUser))) { location.replace(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? location.pathname : siteUrl()); return; }
       lastUser = uid || lastUser;
     });

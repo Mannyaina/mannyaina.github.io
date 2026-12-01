@@ -27,3 +27,23 @@ self.addEventListener("notificationclick", e => {
     await self.clients.openWindow(url);
   })());
 });
+
+/* Keep the app itself on the phone so it opens instantly, even on a weak signal.
+   The app's files are shown from the phone straight away and quietly refreshed in the background,
+   so a new version is there the next time it opens (or after pull-to-refresh). */
+const SHELL = "nl-shell-v1";
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("nl-shell-") && k !== SHELL).map(k => caches.delete(k))))));
+self.addEventListener("fetch", e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (/\.(mp4|webm)$/i.test(url.pathname) || req.headers.has("range")) return;   // the opening film handles itself
+  const forever = /\/(vendor|icons|op)\//.test(url.pathname);                    // these files never change once published
+  e.respondWith(caches.open(SHELL).then(async c => {
+    const home = req.mode === "navigate" && /(\/|\/index\.html)$/.test(url.pathname);
+    const key = home ? new URL("./", self.registration.scope).href : req;
+    const hit = await c.match(key, { ignoreSearch: home });
+    const fresh = fetch(req).then(r => { if (r && r.ok && r.type === "basic") c.put(key, r.clone()); return r; });
+    if (hit) { if (!forever) e.waitUntil(fresh.catch(() => {})); return hit; }
+    return fresh.catch(() => hit || Response.error());
+  }));
+});
