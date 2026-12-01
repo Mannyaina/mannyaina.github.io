@@ -646,7 +646,9 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
     var fromNet=function(){startFilm(url);saveForNextTime(url)};
     if(!window.caches){fromNet();return}
     caches.open(CACHE).then(function(c){return c.match(url)}).then(function(hit){
-      if(!hit){fromNet();return}
+      // First open on this phone: stream the lighter 1080p film so it starts straight away,
+      // and save the 4K film quietly for every open after this one.
+      if(!hit){startFilm(LOW);saveForNextTime(url);return}
       return hit.blob().then(function(b){if(!b||!b.size){fromNet();return}startFilm(URL.createObjectURL(b))});
     }).catch(fromNet);
   });
