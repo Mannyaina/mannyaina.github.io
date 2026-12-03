@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203135328";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203140620";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -58,7 +58,7 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
-<script>(function(){var d=document.documentElement,p="navy";d.setAttribute("data-look","bento");try{p=localStorage.getItem("nl.pal")||"navy"}catch(e){}d.setAttribute("data-pal",p)})();</script>
+<script>(function(){var d=document.documentElement,p="navy";d.setAttribute("data-look","bento");try{p=localStorage.getItem("nl.pal")||"navy"}catch(e){}d.setAttribute("data-pal",p);window.NL_TC=function(){try{var m=document.querySelector('meta[name="theme-color"]');var c=getComputedStyle(d).getPropertyValue("--bg").trim();if(m&&c)m.setAttribute("content",c)}catch(e){}};document.addEventListener("DOMContentLoaded",window.NL_TC)})();</script>
 <style>
 /* Next Level app (Netlify + Supabase). Layout: five tabs with More. Phone = top bar + one column + bottom tabs; desktop = left rail + column + right sidebar. Calm Home, details on tap, bells on rows. */
 :root{
@@ -1010,6 +1010,31 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 :root[data-look="bento"] .bn-wm{opacity:var(--wm,.1)}
 :root[data-look="bento"]:is([data-pal="day"],[data-pal="brand"],[data-pal="daypop"],[data-pal="plight"]){--wm:.05}
 :root[data-look="bento"] .bn-t .bn-k[style*="E2C27D"]{color:var(--gold)!important}
+/* Bento polish: section titles, rows and date blocks that fit in every colour */
+:root[data-look="bento"][data-look][data-look] .st{font:400 24px/1.15 var(--display);letter-spacing:-.02em;align-items:center}
+:root[data-look="bento"][data-look][data-look] .st a{font:600 13px var(--body);letter-spacing:0}
+:root[data-look="bento"][data-look][data-look] h2.ios-h{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 4px 10px}
+:root[data-look="bento"] .ev-next{border:0;border-radius:24px;background:var(--surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:4px}
+:root[data-look="bento"] .ev-next .ev-k{font:600 10.5px var(--body);letter-spacing:.16em;color:var(--accent)}
+:root[data-look="bento"] .ev-next h3{font:600 26px/1.1 var(--display);letter-spacing:-.015em}
+:root[data-look="bento"] .ev-list,:root[data-look="bento"] .rows{border:0;border-radius:24px;background:var(--surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+:root[data-look="bento"] .ev-r{padding:14px 16px;gap:14px}
+:root[data-look="bento"] .ev-t b{font-size:15.5px}
+:root[data-look="bento"] .mg-lead.mg-date,:root[data-look="bento"] .rows .dt{flex:none;width:54px;height:56px;box-sizing:border-box;border-radius:15px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;line-height:1;color:var(--ink)}
+:root[data-look="bento"] .mg-lead.mg-date small,:root[data-look="bento"] .rows .dt small{font:600 9.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+:root[data-look="bento"] .mg-lead.mg-date b,:root[data-look="bento"] .rows .dt b{font:500 21px/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+:root[data-look="bento"] .rows .dt.big{background:color-mix(in srgb,var(--accent) 20%,var(--surface));padding:0}
+:root[data-look="bento"] .rows .dt.big small{color:var(--accent)}
+:root[data-look="bento"] .rows .r{grid-template-columns:54px minmax(0,1fr) auto;gap:14px;padding:14px 16px}
+:root[data-look="bento"] .rows .r h3{font-size:15.5px}
+:root[data-look="bento"] .rw{padding-right:14px}
+:root[data-look="bento"] .rows .edit{font:600 12.5px var(--body);color:var(--muted);background:none;border:0;padding:6px 4px}
+:root[data-look="bento"] .ev-q{border:0;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);height:34px;padding:0 14px}
+:root[data-look="bento"] .ev-q.on{background:var(--accent);color:var(--bg)}
+:root[data-look="bento"] .ev-go{background:var(--btnbg);color:var(--btnink)}
+:root[data-look="bento"] .fold{border:0;border-radius:20px;background:var(--surface)}
+:root[data-look="bento"] html,html:root[data-look="bento"]{background:var(--bg)}
+:root[data-look="bento"] .bn-wm{-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -2480,7 +2505,7 @@ document.addEventListener("click",async e=>{
   if(a==="jwdone"){const ae=document.activeElement;if(ae&&(/^(TEXTAREA|INPUT)$/.test(ae.tagName)||ae.isContentEditable)&&ae.closest(".jw")){ae.blur();return}location.hash=d.to.slice(1);return}
   if(a==="jwkb"){const ae=document.activeElement;if(ae&&ae.blur)ae.blur();return}
   if(a==="jwsec"){S.jwOpen[d.k]=true;render(true);{const t=document.querySelector('.jw-s[data-sec="'+d.k+'"]');if(!t)return;if(d.k==="todo"&&!t.value){t.value="☐ ";t.dispatchEvent(new Event("input",{bubbles:true}))}t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}jwGrow()}return}
-  if(a==="look"){document.documentElement.setAttribute("data-pal",d.k);try{localStorage.setItem("nl.pal",d.k)}catch(err){}render(true);return}
+  if(a==="look"){document.documentElement.setAttribute("data-pal",d.k);try{localStorage.setItem("nl.pal",d.k)}catch(err){}if(window.NL_TC)NL_TC();render(true);return}
   if(a==="jwk"){edToggle(d.k);return}
   if(a==="jwins"){let ta=S.jwLast&&S.jwLast.isConnected?S.jwLast:($("#jot-body")||document.querySelector(".jw-s"));if(!ta)return;const ins={check:"☐ ",dot:"• ",scr:"Scripture: ",pray:"Prayer: ",take:"Takeaway: "}[d.k]||"";
     const p=ta.selectionStart!=null&&document.activeElement===ta?ta.selectionStart:ta.value.length;const before=ta.value.slice(0,p),pre=before&&!before.endsWith("\n")?"\n":"";
