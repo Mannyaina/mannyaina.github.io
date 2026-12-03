@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203181839";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203183523";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1142,6 +1142,52 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .sh-faces{display:inline-flex;flex:none}.sh-faces .av{width:20px;height:20px;font-size:8.5px;box-shadow:0 0 0 2px var(--surface)}.sh-faces .av+.av{margin-left:-6px}
 .sh-names{font-weight:500;color:var(--muted);line-height:1.4;min-width:0}.sh-names b{color:var(--accent);font-weight:600}
 .shs .sh-chip{min-height:38px;padding:4px 4px 4px 5px;gap:8px}.shs .sh-chip .av{width:28px;height:28px}.shs .sh-chip b{font-size:14px}.shs .sh-chip .sh-x{width:28px;height:28px;font-size:18px}
+
+/* news (magazine) */
+.nw-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.nw-shout{height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg));font:inherit;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;flex:none}
+.nw-shout svg{width:17px;height:17px}
+.nw-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;background:radial-gradient(320px 220px at 100% 0,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface));display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.nw-k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,var(--accent))}
+.nw-hero h2,.nw-sheet h2{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.08;color:var(--ink);text-wrap:balance}
+.nw-body{margin:0;font-size:15.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 85%,transparent);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:4px}
+.nw-acts{display:flex;align-items:center;gap:12px}
+.nw-read{height:38px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nw-full{margin:10px 0 0;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.nw-sheet{display:flex;flex-direction:column;gap:8px}
+.nw-sec{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.nw-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nw-h button{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;padding:0}
+.nc-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}
+.nc-row::-webkit-scrollbar{display:none}
+.nc{display:flex;flex-direction:column;align-items:center;gap:4px;width:66px;flex:none;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.nc-ring{padding:3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2,var(--line))}
+.nc-ring.now{background:conic-gradient(var(--gold,#E2C27D),var(--b-rose,#E29BB0),var(--gold,#E2C27D));box-shadow:none}
+.nc-ring .av{width:54px;height:54px;font-size:18px;box-shadow:0 0 0 2.5px var(--bg)}
+.nc-ring.add .av{background:var(--soft);color:var(--muted);font-size:24px;font-weight:400}
+.nc b{font-size:12.5px;font-weight:600;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.nc small{font-size:11px;color:var(--muted);max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-3px}
+.nc small.now{color:var(--gold,var(--accent));font-weight:600}
+.nw-chips{margin:0}
+.nw-feed{display:flex;flex-direction:column;gap:10px}
+.nf{background:var(--surface);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;border:0}
+.nf-top{display:flex;align-items:center;gap:10px}
+.nf-top .av{width:36px;height:36px}
+.nf-who{display:flex;flex-direction:column;flex:1;min-width:0}.nf-who b{font-size:14.5px;color:var(--ink)}.nf-who small{font-size:12.5px;color:var(--muted)}
+.nf-badge{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--muted);flex:none}
+.nf-badge.gold{background:color-mix(in srgb,var(--gold,#E2C27D) 16%,transparent);color:var(--gold,#E2C27D)}
+.nf-badge.rose{background:color-mix(in srgb,var(--b-rose,#E29BB0) 16%,transparent);color:var(--b-rose,#E29BB0)}
+.nf-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.nf-k.urgent{color:#E5826F}
+.nf-t{margin:0;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink)}
+.nf-foot{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.nf-share{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.nf-share svg{width:14px;height:14px}
+.nf .sh-to-line{margin-top:0}
+.nf .nf-t{font-family:inherit;font-size:17px;font-weight:600;letter-spacing:0;margin:0}
+.nf>p,.nf .clamp{margin:0}
+.nf .more{margin:-2px 0 0}
+.nw-sec{margin-top:14px}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -1368,7 +1414,7 @@ async function fillNames(root){
   els.forEach(e=>{if(e.dataset.uid)ids.add(e.dataset.uid);(e.dataset.uids||"").split(",").filter(Boolean).forEach(i=>ids.add(i))});
   if(!ids.size)return;let ps;try{ps=withPhotos(await S.user.profiles([...ids]))}catch(e){return}
   els.forEach(e=>{
-    if(e.dataset.uid){const p=ps[e.dataset.uid];if(!p)return;if(e.dataset.as==="img"){e.innerHTML="";const im=new Image();im.alt="";im.src=p.avatarUrl;e.appendChild(im)}else e.textContent=p.isMe?"You":(p.name||"Someone")}
+    if(e.dataset.uid){const p=ps[e.dataset.uid];if(!p)return;if(!p.name&&!p.isMe){const g=e.closest("[data-gone]");if(g){g.hidden=true;return}}if(e.dataset.as==="img"){e.innerHTML="";const im=new Image();im.alt="";im.src=p.avatarUrl;e.appendChild(im)}else e.textContent=p.isMe?"You":(e.dataset.as==="first"?(p.name||"Someone").split(" ")[0]:(p.name||"Someone"))}
     if(e.dataset.uids){const arr=e.dataset.uids.split(",").filter(Boolean);const f=e.querySelector(".faces"),t=e.querySelector(".names");
       if(f){f.innerHTML="";arr.slice(0,6).forEach(id=>{const im=new Image();im.alt="";im.src=ps[id]?.avatarUrl||"";f.appendChild(im)})}
       if(t){const nm=arr.map(id=>ps[id]?.isMe?"You":(ps[id]?.name||"Someone").split(" ")[0]);t.textContent=nm.length<=3?nm.join(", "):nm.slice(0,2).join(", ")+" and "+(nm.length-2)+" others"}}
@@ -1783,21 +1829,29 @@ V.events=()=>{
   ${past.length?`<details class="fold"><summary>Recently (${past.length})${ic("chev",2)}</summary><div class="rows">${past.map(e=>`<div class="r" style="cursor:default"><span class="dt"><small>${MON[pd(e.date).getMonth()]}</small><b>${pd(e.date).getDate()}</b></span><span><h3>${esc(e.title)}</h3><p>${goingIds(e.id).length} went</p></span>${editLink("events",e.id)}</div>`).join("")}</div></details>`:""}`;
 };
 V.news=()=>{
-  const kinds=[["All","All posts"],["News","News"],["Birthday","Birthdays"],["Recap","Recaps"],["Shoutout","Shoutouts"],["Milestone","Milestones"]];
-  const posts=S.col.posts.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).filter(p=>S.newsKind==="All"||(p.kind||"News")===S.newsKind);
-  const cnt=id=>Object.values(S.self.reacts).filter(r=>r&&r.posts&&r.posts[id]).length;const myR=S.uid?(mySelf("reacts").posts||{}):{};
+  const cnt=id=>Object.values(S.self.reacts).filter(r=>r&&r.posts&&r.posts[id]).length;
   const waiting=S.uid?(mySelf("shoutouts").items||[]).length:0;
-  const cele=celebrations(30,14);const shown=S.celeAll?cele:cele.slice(0,3);const mine=S.uid?mySelf("bdays"):{};
-  const ann=liveAnn();
-  return `<div class="ph" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><h1>News</h1>${S.uid?'<button class="btn small" data-act="shout">+ Shoutout</button>':""}</div>
-  <section class="sect"><div class="st">Celebrations${S.uid?`<button data-act="bday">${mine.md?"My birthday":"Add my birthday"}</button>`:""}</div>
-   ${cele.length?celeRows(shown)+(cele.length>3?`<button class="edit" style="font-size:14px;align-self:flex-start" data-act="celeall">${S.celeAll?"Show fewer":"Show all "+cele.length}</button>`:""):'<p class="empty">No birthdays or milestones in the next month.</p>'}</section>
-  ${ann.length?`<section class="sect"><div class="st">Announcements</div>${ann.map(annCard).join("")}</section>`:""}
-  <section class="sect"><div class="st">From the community</div>
-   ${waiting?`<p class="quiet-line">Your shoutout is waiting for a leader to approve it.</p>`:""}
-   <div class="chips scroll">${kinds.map(([k,l])=>`<button class="chip" data-act="nk" data-k="${k}" aria-pressed="${S.newsKind===k}">${l}</button>`).join("")}</div>
-   ${posts.length?posts.slice(0,25).map(p=>p.kind==="Birthday"?bpostCard(p):`<article class="post"><div class="who">${p.anon?`<span class="av pw-anon">${prIc("anon")}</span><span><b>Someone</b> · ${esc(ago(p.createdAt))}</span>`:`<span class="av" ${p.fromId?`data-uid="${p.fromId}" data-as="img"`:""}>${p.fromId?"":"NL"}</span><span><b ${p.fromId?`data-uid="${p.fromId}"`:""}>${p.fromId?"Member":"Next Level"}</b> · ${esc(ago(p.createdAt))}</span>`}</div>${shTo(p)}
-     ${p.title?`<h3 style="font-size:22px">${esc(p.title)}</h3>`:""}${clampText(p.text,"p:"+p.id)}${filesHTML(p.files)}${reactBar(p.id)}${isLeader()?`<div class="row">${editLink("posts",p.id)}</div>`:""}</article>`).join(""):'<p class="empty">Nothing here yet.</p>'}</section>`;
+  const cele=celebrations(30,14);const mine=S.uid?mySelf("bdays"):{};
+  const ann=liveAnn(),hero=ann.find(a=>a.pinned)||null,rest=ann.filter(a=>a!==hero);
+  const feed=rest.map(a=>({k:"Ann",at:a.createdAt||0,a})).concat(S.col.posts.map(p=>({k:p.kind||"News",at:p.createdAt||0,p}))).sort((x,y)=>y.at-x.at);
+  const KL={All:"All",Ann:"Announcements",News:"News",Shoutout:"Shoutouts",Birthday:"Birthdays",Recap:"Recaps",Milestone:"Milestones"};
+  const have=new Set(feed.map(f=>f.k));const kinds=["All","Ann","Shoutout","Birthday","News","Recap","Milestone"].filter(k=>k==="All"||have.has(k));
+  if(!kinds.includes(S.newsKind))S.newsKind="All";
+  const shown=feed.filter(f=>S.newsKind==="All"||f.k===S.newsKind).slice(0,30);
+  const firstWord=n=>String(n||"").split(" ")[0];
+  const dayLbl=c=>{const n=Math.round((c.d-today())/864e5);return c.past?c.d.getDate()+" "+MON[c.d.getMonth()]:n===0?"Today":n===1?"Tomorrow":n<7?DAYS[c.d.getDay()]:c.d.getDate()+" "+MON[c.d.getMonth()]};
+  const circ=c=>{const today_=!c.past&&Math.round((c.d-today())/864e5)===0;const inner=`<span class="nc-ring${today_?" now":""}"><span class="av" ${c.uid?`data-uid="${esc(c.uid)}" data-as="img"`:""}>${c.uid?"":esc(initials(c.name))}</span></span><b ${c.uid?`data-uid="${esc(c.uid)}" data-as="first"`:""}>${c.uid?"…":esc(firstWord(c.name))}</b><small${today_?' class="now"':""}>${c.label!=="Birthday"?esc(c.label)+" · ":""}${esc(dayLbl(c))}</small>`;
+    return c.uid?`<a class="nc" data-gone href="#member-${esc(c.uid)}">${inner}</a>`:(c.id&&isLeader()?`<button class="nc" data-act="edit" data-col="celebrations" data-id="${esc(c.id)}">${inner}</button>`:`<span class="nc">${inner}</span>`)};
+  const badge=k=>k==="Shoutout"?'<span class="nf-badge gold">Shoutout</span>':k==="Recap"?'<span class="nf-badge">Recap</span>':k==="Milestone"?'<span class="nf-badge rose">Milestone</span>':"";
+  const postCard=p=>{const who=p.anon?`<span class="av pw-anon">${prIc("anon")}</span><span class="nf-who"><b>Someone</b><small>${esc(ago(p.createdAt))}</small></span>`:`<span class="av" ${p.fromId?`data-uid="${p.fromId}" data-as="img"`:""}>${p.fromId?"":"NL"}</span><span class="nf-who"><b ${p.fromId?`data-uid="${p.fromId}"`:""}>${p.fromId?"Member":"Next Level"}</b><small>${esc(ago(p.createdAt))}</small></span>`;
+    return `<article class="nf post"><div class="nf-top">${who}${badge(p.kind)}</div>${shTo(p)}${p.title?`<h3 class="nf-t">${esc(p.title)}</h3>`:""}${clampText(p.text,"p:"+p.id)}${filesHTML(p.files)}${reactBar(p.id)}${isLeader()?`<div class="row">${editLink("posts",p.id)}</div>`:""}</article>`};
+  const annFeed=a=>`<article class="nf"><span class="nf-k${a.urgent?" urgent":""}">${a.urgent?"Urgent":"Announcement"}</span>${a.title?`<h3 class="nf-t">${esc(a.title)}</h3>`:""}${clampText(a.body,"a:"+a.id)}${filesHTML(a.files)}<div class="nf-foot"><span>${esc(ago(a.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(a.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share</button>${editLink("announcements",a.id)}</div></article>`;
+  return `<div class="ph nw-ph"><h1>News</h1>${S.uid?`<button class="nw-shout" data-act="shout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEGA}</svg>Shoutout</button>`:""}</div>
+  ${hero?`<article class="nw-hero"><span class="nw-k">📌 Pinned</span>${hero.title?`<h2>${esc(hero.title)}</h2>`:""}<p class="nw-body">${esc(hero.body||"")}</p>${filesHTML(hero.files)}<div class="nw-foot"><span>${esc(ago(hero.createdAt))}</span><span class="nw-acts">${isLeader()?editLink("announcements",hero.id):""}<button class="nw-read" data-act="annread" data-id="${esc(hero.id)}">Read</button></span></div></article>`:""}
+  ${cele.length||(S.uid&&!mine.md)?`<section class="nw-sec"><div class="nw-h"><span>Birthdays &amp; celebrations</span>${S.uid?`<button data-act="bday">${mine.md?"My birthday":"Add mine"}</button>`:""}</div><div class="nc-row">${cele.map(circ).join("")}${S.uid&&!mine.md?`<button class="nc" data-act="bday"><span class="nc-ring add"><span class="av">+</span></span><b>Add yours</b><small>Birthday</small></button>`:""}</div></section>`:""}
+  <section class="nw-sec">${waiting?`<p class="quiet-line">Your shoutout is waiting for a leader to approve it.</p>`:""}
+   ${kinds.length>2?`<div class="chips scroll nw-chips">${kinds.map(k=>`<button class="chip" data-act="nk" data-k="${k}" aria-pressed="${S.newsKind===k}">${KL[k]}</button>`).join("")}</div>`:""}
+   <div class="nw-feed">${shown.length?shown.map(f=>f.a?annFeed(f.a):f.p.kind==="Birthday"?bpostCard(f.p):postCard(f.p)).join(""):'<p class="empty">Nothing here yet.</p>'}</div></section>`;
 };
 /* ---------- Beta only: try the different colour designs ---------- */
 const LOOKS=[["navy", "Navy", "#09152A", "#8FB0DD"], ["day", "Daylight", "#F6F1E6", "#3E6A99"], ["brand", "Original", "#FBF6E9", "#3E6A99"], ["daypop", "Day Pop", "#FFF5EB", "#E2543E"], ["plight", "Purple light", "#F5F1FF", "#6B4CE0"], ["pdark", "Purple dark", "#150A2B", "#B9A0FF"], ["gold", "Gold", "#0B1A2C", "#E2B64F"], ["pure", "Pure", "#0B0B0D", "#FFFFFF"], ["glowsoft", "Glow soft", "#1A1030", "#FFB4D6"], ["glow", "Glow", "#150A2B", "#FF8FB8"], ["neon", "Neon", "#070F1C", "#B8FF3D"]];
@@ -2752,6 +2806,7 @@ document.addEventListener("click",async e=>{
     S.self.prayer[S.uid]=cur;$("#pr-text").value="";$("#pr-text").blur();S.prVis="private";setDoc("prayer/"+S.uid,cur).then(()=>{toast("Sent to the prayer team");alertLeaders("prayer")});render(true);return}
   if(a==="praydel"){const cur=JSON.parse(JSON.stringify(mySelf("prayer")));cur.items=(cur.items||[]).filter(i=>i.id!==d.id);S.self.prayer[S.uid]=cur;setDoc("prayer/"+S.uid,cur);render();return}
   if(a==="lhf"){S.lhF=d.k;render();return}
+  if(a==="annread"){const x=S.col.announcements.find(y=>y.id===d.id);if(!x)return;openSheet(`<div class="nw-sheet"><span class="nw-k">${x.pinned?"📌 Pinned":"Announcement"}</span>${x.title?`<h2>${esc(x.title)}</h2>`:""}<p class="nw-full">${esc(x.body||"")}</p>${filesHTML(x.files)}<div class="nw-foot"><span>${esc(ago(x.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(x.id)}">Share</button></div></div>`,null,"detail");return}
   if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
     let ref=null;if(a==="approve"){try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:item.text,createdAt:Date.now()},item.vis==="anon"?{anon:true}:{fromId:d.u},(()=>{const {u,t}=shTargets(item),o={};if(u.length)o.toIds=u;if(t.length)o.toTeams=t;return o})()))}catch(err){return}}
