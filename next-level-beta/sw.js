@@ -36,7 +36,7 @@ self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (/\.(mp4|webm)$/i.test(url.pathname) || req.headers.has("range")) return;   // the opening film handles itself
+  if (/\.(mp4|webm)$/i.test(url.pathname) || /version\.txt$/.test(url.pathname) || req.headers.has("range")) return;   // the opening film handles itself
   const forever = /\/(vendor|icons|op)\//.test(url.pathname);                    // these files never change once published
   e.respondWith(caches.open(SHELL).then(async c => {
     const home = req.mode === "navigate" && /(\/|\/index\.html)$/.test(url.pathname);
