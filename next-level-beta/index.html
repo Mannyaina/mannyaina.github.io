@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203171605";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203174020";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1066,6 +1066,29 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .lq-none{background:var(--surface);border-radius:24px;padding:28px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--muted);font-size:14px}
 .lq-none svg{width:28px;height:28px;color:var(--accent);margin-bottom:4px}
 .lq-none b{color:var(--ink);font-size:16px}
+
+/* prayer: who can see it */
+.pr-q{font-weight:600;font-size:14.5px;margin-top:4px}
+.pr-seg{display:flex;padding:4px;border-radius:999px;background:var(--soft);gap:2px}
+.pr-seg button{flex:1;min-width:0;height:40px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.pr-seg button[aria-checked="true"]{background:var(--btnbg,var(--accent));color:var(--btnink,var(--bg))}
+.pr-prev{border:1px dashed var(--line2,var(--line));border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.pv-k{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pv-card{background:var(--soft);border-radius:14px;padding:12px}
+.pv-tx{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pv-foot{font-size:12.5px;color:var(--muted)}
+.pv-priv{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink)}
+.pv-priv svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:1px}
+.pr-send{align-self:stretch}
+.pw-who{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:6px}
+.pw-who .av{width:26px;height:26px;font-size:10.5px}
+.pw-who b{color:var(--ink);font-weight:600}
+.pw-anon{background:var(--soft)!important;color:var(--muted)!important}.pw-anon svg{width:15px;height:15px}
+.lq-vis{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.2}
+.lq-vis svg{width:15px;height:15px;flex:none}
+.lq-vis.v-private{background:var(--soft);color:var(--muted)}
+.lq-vis.v-anon{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.lq-vis.v-name{background:color-mix(in srgb,var(--gold,#E2C27D) 18%,transparent);color:var(--gold,#E2C27D)}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -1996,6 +2019,7 @@ document.addEventListener("beforeinput",e=>{const ed=e.target.closest&&e.target.
   if(t==="insertFromPaste"||t==="insertFromDrop"){const tx=(e.dataTransfer&&e.dataTransfer.getData("text/plain"))||"";if(!tx)return;e.preventDefault();edPaste(ed,tx);edNorm(ed);edSave(ed);return}
   if(/^format/.test(t))e.preventDefault()});
 document.addEventListener("paste",e=>{const ed=e.target.closest&&e.target.closest("#jot-ed");if(!ed)return;e.preventDefault();const tx=(e.clipboardData&&e.clipboardData.getData("text/plain"))||"";if(tx){edPaste(ed,tx);edNorm(ed);edSave(ed)}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="pr-text"){const t=document.querySelector("#pr-prev .pv-tx");if(t)t.textContent=e.target.value||"Your request will show here."}});
 document.addEventListener("input",e=>{const ed=e.target.closest&&e.target.closest("#jot-ed");if(!ed)return;edNorm(ed);edSave(ed);edTools()});
 document.addEventListener("selectionchange",()=>{if(S.route==="mynote")edTools()});
 /* Tap the circle to tick a to-do */
@@ -2153,9 +2177,11 @@ V.prayer=()=>{
   const wall=S.col.prayerwall.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   return `<div class="ph"><h1>Prayer</h1><p>${W("prayer")}</p></div>
   ${S.uid?`<section class="opp"><label class="f" for="pr-text">Share a request<textarea id="pr-text" placeholder="What can we pray with you about?"></textarea></label>
-   <label class="cb"><input type="checkbox" id="pr-share"> Leaders may share it on the wall without my name</label><button class="btn" style="align-self:flex-start" data-act="pray">Send to the prayer team</button></section>`:""}
-  ${mine.length?`<section class="sect"><div class="st">Your requests</div><div class="rows">${mine.slice().reverse().map(p=>`<div class="r" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><span><h3 style="font-weight:500">${esc(p.text)}</h3><p>${esc(ago(p.at))} · ${p.posted?"Shared on the wall":p.share?"OK to share anonymously":"Private to leaders"}${p.prayed?" · 🙏 Leaders have prayed":""}</p></span><button class="edit" data-act="praydel" data-id="${esc(p.id)}">Remove</button></div>`).join("")}</div></section>`:""}
-  <section class="sect"><div class="st">Prayer wall</div>${wall.length?wall.map(w=>`<article class="ann"><p>${esc(w.text)}</p><div class="row"><button class="react" data-act="react" data-id="pw:${esc(w.id)}" aria-pressed="${!!myR["pw:"+w.id]}">🙏 Praying${cnt(w.id)?" · "+cnt(w.id):""}</button>${editLink("prayerwall",w.id)}</div></article>`).join(""):'<p class="empty">Nothing on the wall yet.</p>'}</section>`;
+   <div class="pr-q">Who can see this?</div><div class="pr-seg" role="radiogroup" aria-label="Who can see this">${PR_VIS.map(([k,l])=>`<button role="radio" data-act="prvis" data-k="${k}" aria-checked="${(S.prVis||"private")===k}">${l}</button>`).join("")}</div>
+   <div class="pr-prev" id="pr-prev">${prPreview(S.prVis||"private","")}</div>
+   <button class="btn pr-send" data-act="pray">Send to the prayer team</button></section>`:""}
+  ${mine.length?`<section class="sect"><div class="st">Your requests</div><div class="rows">${mine.slice().reverse().map(p=>`<div class="r" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><span><h3 style="font-weight:500">${esc(p.text)}</h3><p>${esc(ago(p.at))} · ${p.posted?(prVis(p)==="name"?"On the wall with your name":"On the wall as Anonymous"):{private:"Private to leaders",anon:"Wall, no name · waiting for a leader",name:"Wall, with your name · waiting for a leader"}[prVis(p)]}${p.prayed&&!p.posted?" · 🙏 Leaders have prayed":""}</p></span><button class="edit" data-act="praydel" data-id="${esc(p.id)}">Remove</button></div>`).join("")}</div></section>`:""}
+  <section class="sect"><div class="st">Prayer wall</div>${wall.length?wall.map(w=>`<article class="ann">${w.fromId?`<div class="pw-who"><span class="av" data-uid="${esc(w.fromId)}" data-as="img"></span><b data-uid="${esc(w.fromId)}">A member</b></div>`:`<div class="pw-who"><span class="av pw-anon">${prIc("anon")}</span><b>Anonymous</b></div>`}<p>${esc(w.text)}</p><div class="row"><button class="react" data-act="react" data-id="pw:${esc(w.id)}" aria-pressed="${!!myR["pw:"+w.id]}">🙏 Praying${cnt(w.id)?" · "+cnt(w.id):""}</button>${editLink("prayerwall",w.id)}</div></article>`).join(""):'<p class="empty">Nothing on the wall yet.</p>'}</section>`;
 };
 V.about=()=>`<div class="ph"><h1>About Next Level</h1></div>
   <div class="hero"><span class="k">Our mission</span><h2 style="font-size:26px">Raising a generation of kingdom leaders through Discipleship, Fellowship and Worship.</h2></div>
@@ -2165,6 +2191,15 @@ V.about=()=>`<div class="ph"><h1>About Next Level</h1></div>
   <p class="quiet-line">Part of House of Praise (HOP). <a href="privacy.html" style="color:var(--accent)">Privacy notice</a></p>
   <section class="opp"><div class="st" style="font-size:20px">Your privacy</div><p>Your birthday only shows if you add it. Prayer requests are seen by leaders only. Your personal notes and reminders are visible to you alone.</p>${S.uid?'<button class="btn quiet small" style="align-self:flex-start" data-act="bday">Manage my birthday</button>':""}</section>`;
 
+/* ---------- prayer visibility ---------- */
+const PR_VIS=[["private","Private"],["anon","No name"],["name","My name"]];
+function prVis(i){return i&&i.vis?i.vis:(i&&i.share?"anon":"private")}
+const PR_IC={private:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',anon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/><path d="M3 3l18 18"/>',name:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>'};
+const prIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PR_IC[k]}</svg>`;
+function prPreview(v,text){const t=esc(text||"Your request will show here.");
+  if(v==="private")return `<span class="pv-k">Only leaders will see this</span><div class="pv-priv">${prIc("private")}<span>Kept private. Leaders read it and pray with you. It never goes on the prayer wall.</span></div>`;
+  return `<span class="pv-k">How it will look on the wall</span><div class="pv-card"><div class="pw-who">${v==="name"&&S.uid?`<span class="av" data-uid="${esc(S.uid)}" data-as="img"></span><b data-uid="${esc(S.uid)}">You</b>`:`<span class="av pw-anon">${prIc("anon")}</span><b>Anonymous</b>`}</div><p class="pv-tx">${t}</p></div><span class="pv-foot">Goes up once a leader approves it.</span>`}
+function prHydrate(){const el=$("#pr-prev");if(!el)return;el.innerHTML=prPreview(S.prVis||"private",($("#pr-text")||{}).value);try{fillNames(el)}catch(e){}}
 /* ---------- leader review inbox ---------- */
 function lqLive(){const sh=((S.colAll&&S.colAll.posts)||[]).filter(x=>x.kind==="Shoutout").map(x=>({col:"posts",tag:"Shoutout",x}));
   const pw=((S.colAll&&S.colAll.prayerwall)||[]).map(x=>({col:"prayerwall",tag:"Prayer wall",x}));
@@ -2174,13 +2209,15 @@ function lqHTML(queue,handled){const f=S.lhF||"all";
   const chips=[["all","To review",queue.length],["shout","Shoutouts",nS],["pray","Prayer",nP],["live","Live",0],["done","Done",0]];
   const who=x=>`<b data-uid="${esc(x.u)}">a member</b> · ${esc(ago(x.at))}`;
   const card=x=>{const pr=x.k==="pray";const at=`data-u="${esc(x.u)}" data-id="${esc(x.id)}"`;
-    return `<article class="lq-c"><div class="lq-top"><span class="lq-tag ${pr?"pray":""}">${pr?"Prayer":"Shoutout"}</span><span class="lq-who">${who(x)}</span>${pr?`<span class="lq-pill">${x.share?"OK to share":"Private"}</span>`:""}</div>
+    if(!pr)return `<article class="lq-c"><div class="lq-top"><span class="lq-tag">Shoutout</span><span class="lq-who">${who(x)}</span></div><p class="lq-tx">${esc(x.text)}</p><div class="lq-acts"><button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button></div></article>`;
+    const v=prVis(x);const lab={private:"Private · leaders only",anon:"Wants it on the wall · no name",name:"Wants it on the wall · with name"}[v];
+    return `<article class="lq-c"><div class="lq-top"><span class="lq-tag pray">Prayer</span><span class="lq-who">${who(x)}</span></div>
+    <span class="lq-vis v-${v}">${prIc(v)}${lab}</span>
     <p class="lq-tx">${esc(x.text)}</p>
-    <div class="lq-acts">${pr?(x.share?`<button class="lq-b yes" data-act="towall" ${at}>${ic("prayer",2)}Post to wall</button><button class="lq-b" data-act="prayed" ${at}>Prayed</button>`:`<button class="lq-b yes" data-act="prayed" ${at}>${ic("check",2)}Prayed</button>`)
-      :`<button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button>`}</div></article>`};
+    <div class="lq-acts">${v==="private"?`<button class="lq-b yes" data-act="prayed" ${at}>${ic("check",2)}Prayed</button>`:`<button class="lq-b yes" data-act="towall" ${at}>${v==="name"?"Post with name":"Post as Anonymous"}</button><button class="lq-b" data-act="prayed" ${at}>Keep private</button>`}</div></article>`};
   let body;
   if(f==="live"){body=live.length?`<p class="lq-note">Shoutouts and prayer wall posts members can see. Hide anything that shouldn't be up.${nH?` ${nH} hidden.`:""}</p><div class="lq-list">${live.slice(0,30).map(l=>`<div class="lq-lr${l.x.hidden?" off":""}"><div class="lq-lt"><span class="lq-tag ${l.col==="prayerwall"?"pray":""}">${l.tag}</span>${l.x.hidden?'<span class="lq-pill">Hidden</span>':""}<span class="lq-who">${esc(ago(l.x.createdAt))}</span></div><p>${esc(l.x.text||"")}</p><button class="lq-mini${l.x.hidden?" on":""}" data-act="lhide" data-col="${l.col}" data-id="${esc(l.x.id)}">${l.x.hidden?"Show again":"Hide"}</button></div>`).join("")}</div>`:'<div class="lq-none"><b>Nothing posted yet</b><span>Approved shoutouts and prayer wall posts show here.</span></div>'}
-  else if(f==="done"){body=handled.length?`<div class="lq-list">${handled.map(x=>`<div class="lq-lr"><div class="lq-lt"><span class="lq-tag pray">Prayer</span><span class="lq-pill">${x.posted?"On the wall":"Prayed"}</span><span class="lq-who">${who(x)}</span></div><p>${esc(x.text)}</p>${x.posted?"":`<button class="lq-mini" data-act="prayback" data-u="${esc(x.u)}" data-id="${esc(x.id)}">Back to review</button>`}</div>`).join("")}</div>`:'<div class="lq-none"><b>Nothing here yet</b><span>Prayer requests you mark as prayed move here.</span></div>'}
+  else if(f==="done"){body=handled.length?`<div class="lq-list">${handled.map(x=>`<div class="lq-lr"><div class="lq-lt"><span class="lq-tag pray">Prayer</span><span class="lq-pill">${x.posted?(prVis(x)==="name"?"On the wall · named":"On the wall · anonymous"):prVis(x)==="private"?"Prayed":"Kept private"}</span><span class="lq-who">${who(x)}</span></div><p>${esc(x.text)}</p>${x.posted?"":`<button class="lq-mini" data-act="prayback" data-u="${esc(x.u)}" data-id="${esc(x.id)}">Back to review</button>`}</div>`).join("")}</div>`:'<div class="lq-none"><b>Nothing here yet</b><span>Prayer requests you mark as prayed move here.</span></div>'}
   else{const items=queue.filter(q=>f==="all"||q.k===f);body=items.length?`<div class="lq-list">${items.map(card).join("")}</div>`:`<div class="lq-none">${ic("check",2)}<b>All caught up</b><span>New shoutouts and prayer requests will show here.</span></div>`}
   return `<section class="sect lq"><div class="st">Review</div><div class="chips scroll">${chips.map(([k,l,n])=>`<button class="chip" data-act="lhf" data-k="${k}" aria-pressed="${f===k}">${l}${n?` <span class="lq-n">${n}</span>`:""}</button>`).join("")}</div>${body}</section>`}
 function inboxCount(){let n=0;Object.values(S.self.shoutouts).forEach(s=>n+=(s&&s.items||[]).length);Object.values(S.self.prayer||{}).forEach(p=>(p&&p.items||[]).forEach(i=>{if(!i.prayed&&!i.posted)n++}));return n}
@@ -2622,20 +2659,21 @@ document.addEventListener("click",async e=>{
   if(a==="viewmode"){S.leaderView=!S.leaderView;ls.set("leaderView",S.leaderView);closeSheet();render();toast(S.leaderView?"Leader view":"Member preview: this is what members see");return}
   if(a==="shout"){shoutSheet();return}
   if(a==="pray"){const t=$("#pr-text").value.trim();if(!t){toast("Write your request first");return}if(!memberCanWrite()){toast("Your access is view-only.");return}
-    const cur=JSON.parse(JSON.stringify(mySelf("prayer")));cur.items=(cur.items||[]).concat([{id:uidGen(),text:t.slice(0,1500),share:$("#pr-share").checked,at:Date.now()}]).slice(-20);
-    S.self.prayer[S.uid]=cur;$("#pr-text").value="";$("#pr-text").blur();setDoc("prayer/"+S.uid,cur).then(()=>{toast("Sent to the prayer team");alertLeaders("prayer")});render(true);return}
+    const cur=JSON.parse(JSON.stringify(mySelf("prayer")));const vis=S.prVis||"private";cur.items=(cur.items||[]).concat([{id:uidGen(),text:t.slice(0,1500),vis,share:vis!=="private",at:Date.now()}]).slice(-20);
+    S.self.prayer[S.uid]=cur;$("#pr-text").value="";$("#pr-text").blur();S.prVis="private";setDoc("prayer/"+S.uid,cur).then(()=>{toast("Sent to the prayer team");alertLeaders("prayer")});render(true);return}
   if(a==="praydel"){const cur=JSON.parse(JSON.stringify(mySelf("prayer")));cur.items=(cur.items||[]).filter(i=>i.id!==d.id);S.self.prayer[S.uid]=cur;setDoc("prayer/"+S.uid,cur);render();return}
   if(a==="lhf"){S.lhF=d.k;render();return}
+  if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
     let ref=null;if(a==="approve"){try{ref=await addDoc("posts",{kind:"Shoutout",text:item.text,fromId:d.u,createdAt:Date.now()})}catch(err){return}}
     S.self.shoutouts[d.u]=rest;setDoc("shoutouts/"+d.u,rest);render();let undone=false;
     undoToast(a==="approve"?"Approved. It's on News.":"Declined",()=>{undone=true;if(ref&&ref.id)delDoc("posts/"+ref.id);S.self.shoutouts[d.u]=before;setDoc("shoutouts/"+d.u,before);render()},()=>{if(!undone&&ref&&ref.id&&window.NL_PUSH)NL_PUSH.notifyPost("posts",ref.id).catch(()=>{})});return}
   if(a==="towall"||a==="prayed"||a==="prayback"){const p=S.self.prayer[d.u];const it=p&&(p.items||[]).find(i=>i.id===d.id);if(!it)return;const before=JSON.parse(JSON.stringify(p));let ref=null;
-    if(a==="towall"){try{ref=await addDoc("prayerwall",{text:it.text,createdAt:Date.now()})}catch(err){return}}
-    const patch=a==="towall"?{share:false,posted:true,prayed:true}:a==="prayed"?{prayed:true}:{prayed:false};
+    if(a==="towall"){const doc={text:it.text,createdAt:Date.now()};if(prVis(it)==="name")doc.fromId=d.u;try{ref=await addDoc("prayerwall",doc)}catch(err){return}}
+    const patch=a==="towall"?{posted:true,prayed:true}:a==="prayed"?{prayed:true}:{prayed:false};
     const rest=Object.assign({},p,{items:p.items.map(i=>i.id===d.id?Object.assign({},i,patch):i)});S.self.prayer[d.u]=rest;setDoc("prayer/"+d.u,rest);render();
     if(a==="prayback"){toast("Back in review");return}
-    undoToast(a==="towall"?"On the prayer wall, without a name":"Marked as prayed",()=>{if(ref&&ref.id)delDoc("prayerwall/"+ref.id);S.self.prayer[d.u]=before;setDoc("prayer/"+d.u,before);render()});return}
+    undoToast(a==="towall"?(prVis(it)==="name"?"On the prayer wall with their name":"On the prayer wall as Anonymous"):"Done. Kept private.",()=>{if(ref&&ref.id)delDoc("prayerwall/"+ref.id);S.self.prayer[d.u]=before;setDoc("prayer/"+d.u,before);render()});return}
   if(a==="lhide"){const body=mgDoc(d.col,d.id);if(!body)return;const was=!!body.hidden;body.hidden=!was;body.updatedAt=Date.now();await setDoc(d.col+"/"+d.id,body);render();
     if(was){toast("Showing again");return}
     undoToast("Hidden. Members won't see it.",async()=>{const b=mgDoc(d.col,d.id);if(b){b.hidden=false;await setDoc(d.col+"/"+d.id,b);render()}});return}
