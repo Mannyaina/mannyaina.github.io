@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203180732";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203181839";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1135,6 +1135,13 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .shs-go{height:54px;border:0;border-radius:999px;background:var(--btnbg,var(--accent));color:var(--btnink,var(--bg));font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%;margin-top:4px}
 .shs-go svg{width:18px;height:18px}.shs-go:disabled{opacity:.6}
 .shs-note{margin:-8px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+.sh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sh-to-line{flex-wrap:wrap;row-gap:6px}
+.sh-to-line{align-items:flex-start;flex-wrap:nowrap}.sh-to-line>svg{margin-top:2px;flex:none}
+.sh-faces{display:inline-flex;flex:none}.sh-faces .av{width:20px;height:20px;font-size:8.5px;box-shadow:0 0 0 2px var(--surface)}.sh-faces .av+.av{margin-left:-6px}
+.sh-names{font-weight:500;color:var(--muted);line-height:1.4;min-width:0}.sh-names b{color:var(--accent);font-weight:600}
+.shs .sh-chip{min-height:38px;padding:4px 4px 4px 5px;gap:8px}.shs .sh-chip .av{width:28px;height:28px}.shs .sh-chip b{font-size:14px}.shs .sh-chip .sh-x{width:28px;height:28px;font-size:18px}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -2255,7 +2262,7 @@ function lqHTML(queue,handled){const f=S.lhF||"all";
   const chips=[["all","To review",queue.length],["shout","Shoutouts",nS],["pray","Prayer",nP],["live","Live",0],["done","Done",0]];
   const who=x=>`<b data-uid="${esc(x.u)}">a member</b> · ${esc(ago(x.at))}`;
   const card=x=>{const pr=x.k==="pray";const at=`data-u="${esc(x.u)}" data-id="${esc(x.id)}"`;
-    if(!pr)return `<article class="lq-c"><div class="lq-top"><span class="lq-tag">Shoutout</span><span class="lq-who">${who(x)}</span></div><div class="lq-vrow"><span class="lq-vis v-${x.vis==="anon"?"anon":"name"}">${prIc(x.vis==="anon"?"anon":"name")}${x.vis==="anon"?"Posting as Anonymous":"With their name"}</span>${x.toId||x.toTeam?`<span class="lq-vis v-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>To ${x.toId?`<b data-uid="${esc(x.toId)}">a member</b>`:esc(x.toTeam)}</span>`:""}</div><p class="lq-tx">${esc(x.text)}</p><div class="lq-acts"><button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button></div></article>`;
+    if(!pr)return `<article class="lq-c"><div class="lq-top"><span class="lq-tag">Shoutout</span><span class="lq-who">${who(x)}</span></div><div class="lq-vrow"><span class="lq-vis v-${x.vis==="anon"?"anon":"name"}">${prIc(x.vis==="anon"?"anon":"name")}${x.vis==="anon"?"Posting as Anonymous":"With their name"}</span>${(()=>{const {u,t}=shTargets(x);if(!u.length&&!t.length)return "";const n=u.map(id=>`<b data-uid="${esc(id)}">a member</b>`).concat(t.map(esc));return `<span class="lq-vis v-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg><span>To ${n.length>3?n.slice(0,2).join(", ")+` +${n.length-2} more`:n.join(", ")}</span></span>`})()}</div><p class="lq-tx">${esc(x.text)}</p><div class="lq-acts"><button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button></div></article>`;
     const v=prVis(x);const lab={private:"Private · leaders only",anon:"Wants it on the wall · no name",name:"Wants it on the wall · with name"}[v];
     return `<article class="lq-c"><div class="lq-top"><span class="lq-tag pray">Prayer</span><span class="lq-who">${who(x)}</span></div>
     <span class="lq-vis v-${v}">${prIc(v)}${lab}</span>
@@ -2479,8 +2486,13 @@ function bdaySheet(){
   });
 }
 const MEGA='<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>';
-function shTo(p){if(!p||!(p.toId||p.toTeam))return "";return `<div class="sh-to-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEGA}</svg>To ${p.toId?`<span class="av" data-uid="${esc(p.toId)}" data-as="img"></span><b data-uid="${esc(p.toId)}">a member</b>`:`<b>${esc(p.toTeam)}</b>`}</div>`}
-function shoutSheet(toUid){const lead=isLeader();let to=toUid&&toUid!==S.uid?{uid:toUid}:null,vis="name",ppl={};
+function shTargets(p){const u=(p&&p.toIds)||(p&&p.toId?[p.toId]:[]),t=(p&&p.toTeams)||(p&&p.toTeam?[p.toTeam]:[]);return {u,t}}
+function shTo(p){const {u,t}=shTargets(p);if(!u.length&&!t.length)return "";
+  const names=u.map(id=>`<b data-uid="${esc(id)}">a member</b>`).concat(t.map(x=>`<b>${esc(x)}</b>`));
+  const list=names.length>4?names.slice(0,3).join(", ")+` and <b>${names.length-3} more</b>`:names.length>1?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0];
+  const faces=u.slice(0,4).map(id=>`<span class="av" data-uid="${esc(id)}" data-as="img"></span>`).join("");
+  return `<div class="sh-to-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEGA}</svg>${faces?`<span class="sh-faces">${faces}</span>`:""}<span class="sh-names">To ${list}</span></div>`}
+function shoutSheet(toUid){const lead=isLeader();let tos=toUid&&toUid!==S.uid?[{uid:toUid}]:[],vis="name",ppl={};
   openSheet(`<div class="shs"><div class="shs-h"><h2>Give a shoutout</h2>${lead?'<span class="shs-badge">Posts straight away</span>':""}</div>
   <div class="shs-g"><span class="shs-l">To</span><div id="sh-to"></div></div>
   <div class="shs-g"><label class="shs-l" for="sh-t">Message</label><textarea id="sh-t" placeholder="Say thank you or celebrate someone…"></textarea></div>
@@ -2489,26 +2501,29 @@ function shoutSheet(toUid){const lead=isLeader();let to=toUid&&toUid!==S.uid?{ui
   <p class="shs-note" id="sh-note"></p></div>`,r=>{
     const nm=u=>u===S.uid?"You":((ppl[u]&&ppl[u].name)||"a member");
     const teams=()=>[...new Set(S.col.opps.filter(o=>!o.cat||o.cat==="Serve").map(o=>o.title).concat(Object.values(S.self.profiles||{}).map(x=>x&&x.team)).filter(Boolean))];
-    const toLabel=()=>!to?"":to.uid?nm(to.uid):to.team;
-    const prev=()=>{const n=r.querySelector("#sh-note");if(!n)return;const who=to&&to.uid?toLabel():"";
-      n.textContent=(lead?"Goes on News straight away.":"A leader checks it before it goes on News.")+(who?` ${who} gets a notification${lead?"":" once it's up"}.`:"")};
-    const drawTo=()=>{const box=r.querySelector("#sh-to");
-      if(to){box.innerHTML=`<span class="sh-chip">${to.uid?`<span class="av" data-uid="${esc(to.uid)}" data-as="img"></span>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>`}<b>${esc(toLabel())}</b><button type="button" class="sh-x" aria-label="Remove">×</button></span>`;try{fillNames(box)}catch(e){}}
-      else box.innerHTML=`<div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sh-q" type="text" autocomplete="off" autocapitalize="words" placeholder="Search a name or team"></div><div class="sh-res" id="sh-res"></div>`;prev()};
-    const search=q=>{const res=r.querySelector("#sh-res");if(!res)return;q=q.trim().toLowerCase();if(!q){res.innerHTML="";return}
-      const people=Object.keys(ppl).filter(u=>u!==S.uid&&(ppl[u].name||"").toLowerCase().includes(q)).slice(0,5);
-      const tm=teams().filter(t=>t.toLowerCase().includes(q)).slice(0,3);
+    const lbl=x=>x.uid?nm(x.uid):x.team;
+    const has=x=>tos.some(y=>x.uid?y.uid===x.uid:y.team&&y.team.toLowerCase()===String(x.team).toLowerCase());
+    const join=a=>a.length<=1?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+    const prev=()=>{const n=r.querySelector("#sh-note");if(!n)return;const ppl_=tos.filter(x=>x.uid).map(x=>nm(x.uid).split(" ")[0]);
+      n.textContent=(lead?"Goes on News straight away.":"A leader checks it before it goes on News.")+(ppl_.length?` ${ppl_.length>3?ppl_.length+" people":join(ppl_)} ${ppl_.length===1?"gets a notification":"get notified"}${lead?"":" once it's up"}.`:"")};
+    const drawChips=()=>{const c=r.querySelector("#sh-chips");c.innerHTML=tos.map((x,i)=>`<span class="sh-chip">${x.uid?`<span class="av" data-uid="${esc(x.uid)}" data-as="img"></span>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>`}<b>${esc(lbl(x))}</b><button type="button" class="sh-x" data-i="${i}" aria-label="Remove ${esc(lbl(x))}">×</button></span>`).join("");c.hidden=!tos.length;
+      const q=r.querySelector("#sh-q");if(q)q.placeholder=tos.length?"Add another person or team":"Search names or teams";try{fillNames(c)}catch(e){}prev()};
+    r.querySelector("#sh-to").innerHTML=`<div class="sh-chips" id="sh-chips" hidden></div><div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sh-q" type="text" autocomplete="off" autocapitalize="words" placeholder="Search names or teams"></div><div class="sh-res" id="sh-res"></div>`;
+    const search=q=>{const res=r.querySelector("#sh-res");q=q.trim().toLowerCase();if(!q){res.innerHTML="";return}
+      const people=Object.keys(ppl).filter(u=>u!==S.uid&&!has({uid:u})&&(ppl[u].name||"").toLowerCase().includes(q)).slice(0,5);
+      const tm=teams().filter(t=>!has({team:t})&&t.toLowerCase().includes(q)).slice(0,3);
       res.innerHTML=people.map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(ppl[u].name)}</button>`).join("")+tm.map(t=>`<button type="button" data-pt="${esc(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>${esc(t)}</button>`).join("")+(people.length||tm.length?"":`<button type="button" data-pt="${esc(q.replace(/^./,c=>c.toUpperCase()))}">Use “${esc(q)}”</button>`);try{fillNames(res)}catch(e){}};
+    const add=x=>{if(tos.length>=12){toast("That's the most you can add");return}if(!has(x))tos.push(x);const q=r.querySelector("#sh-q");q.value="";search("");drawChips();q.focus()};
     r.addEventListener("input",e=>{if(e.target.id==="sh-q")search(e.target.value)});
-    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),pt=e.target.closest("[data-pt]");
-      if(pu){to={uid:pu.dataset.pu};drawTo();return}if(pt){to={team:pt.dataset.pt.slice(0,60)};drawTo();return}
-      if(e.target.closest(".sh-x")){to=null;drawTo();const q=r.querySelector("#sh-q");if(q)q.focus();return}
-    });
+    r.addEventListener("keydown",e=>{if(e.target.id!=="sh-q")return;if(e.key==="Enter"){e.preventDefault();const b=r.querySelector("#sh-res button");if(b)b.click()}else if(e.key==="Backspace"&&!e.target.value&&tos.length){tos.pop();drawChips()}});
+    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),pt=e.target.closest("[data-pt]"),x=e.target.closest(".sh-x");
+      if(pu){add({uid:pu.dataset.pu});return}if(pt){add({team:pt.dataset.pt.slice(0,60)});return}
+      if(x){tos.splice(+x.dataset.i,1);drawChips();return}});
     r.querySelector("#sh-anon").addEventListener("change",e=>{vis=e.target.checked?"anon":"name"});
-    drawTo();
-    (async()=>{try{const ids=memberIds();if(to&&to.uid&&!ids.includes(to.uid))ids.push(to.uid);ppl=withPhotos(await S.user.profiles(ids))||{};if(to)drawTo()}catch(e){}})();
+    drawChips();
+    (async()=>{try{const ids=memberIds();tos.forEach(x=>{if(x.uid&&!ids.includes(x.uid))ids.push(x.uid)});ppl=withPhotos(await S.user.profiles(ids))||{};drawChips()}catch(e){}})();
     r.querySelector("#sh-go").addEventListener("click",async ev=>{const t=r.querySelector("#sh-t").value.trim();if(!t){toast("Write something first");return}if(!memberCanWrite()){toast("Your access is view-only.");return}
-      const tgt=to?(to.uid?{toId:to.uid}:{toTeam:to.team}):{};
+      const u=tos.filter(x=>x.uid).map(x=>x.uid),tm=tos.filter(x=>x.team).map(x=>x.team);const tgt={};if(u.length)tgt.toIds=u;if(tm.length)tgt.toTeams=tm;
       if(lead){const bt=ev.currentTarget;bt.disabled=true;let ref;try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:t.slice(0,1200),createdAt:Date.now()},vis==="anon"?{anon:true}:{fromId:S.uid},tgt))}catch(err){bt.disabled=false;return}
         closeSheet();S.route!=="news"?location.hash="#news":render();if(ref&&ref.id&&window.NL_PUSH)NL_PUSH.notifyPost("posts",ref.id).catch(()=>{});toast("Posted to News");return}
       const cur=JSON.parse(JSON.stringify(mySelf("shoutouts")));cur.items=(cur.items||[]).concat([Object.assign({id:uidGen(),text:t.slice(0,1200),at:Date.now(),vis},tgt)]).slice(-10);
@@ -2739,7 +2754,7 @@ document.addEventListener("click",async e=>{
   if(a==="lhf"){S.lhF=d.k;render();return}
   if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
-    let ref=null;if(a==="approve"){try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:item.text,createdAt:Date.now()},item.vis==="anon"?{anon:true}:{fromId:d.u},item.toId?{toId:item.toId}:item.toTeam?{toTeam:item.toTeam}:{}))}catch(err){return}}
+    let ref=null;if(a==="approve"){try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:item.text,createdAt:Date.now()},item.vis==="anon"?{anon:true}:{fromId:d.u},(()=>{const {u,t}=shTargets(item),o={};if(u.length)o.toIds=u;if(t.length)o.toTeams=t;return o})()))}catch(err){return}}
     S.self.shoutouts[d.u]=rest;setDoc("shoutouts/"+d.u,rest);render();let undone=false;
     undoToast(a==="approve"?"Approved. It's on News.":"Declined",()=>{undone=true;if(ref&&ref.id)delDoc("posts/"+ref.id);S.self.shoutouts[d.u]=before;setDoc("shoutouts/"+d.u,before);render()},()=>{if(!undone&&ref&&ref.id&&window.NL_PUSH)NL_PUSH.notifyPost("posts",ref.id).catch(()=>{})});return}
   if(a==="towall"||a==="prayed"||a==="prayback"){const p=S.self.prayer[d.u];const it=p&&(p.items||[]).find(i=>i.id===d.id);if(!it)return;const before=JSON.parse(JSON.stringify(p));let ref=null;
