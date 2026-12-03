@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203183523";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203184135";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1188,6 +1188,9 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .nf>p,.nf .clamp{margin:0}
 .nf .more{margin:-2px 0 0}
 .nw-sec{margin-top:14px}
+
+.nt-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.nt-h h2{margin:0}
+.nt-set{height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -2623,14 +2626,14 @@ function pushBox(){
   if(!pushAvail())return `<div class="pushbox"><p class="hint">This browser can't show notifications. Try Chrome, Edge, Firefox or Safari, or add the app to your Home Screen.</p></div>`;
   if(S.pushPerm==="denied")return `<div class="pushbox"><p><b>Notifications are blocked</b></p><p class="hint">You said no earlier, so your browser won't ask again. Allow notifications for this site in your browser or phone settings, then reopen the app.</p></div>`;
   return `<div class="pushbox"><p><b>Get notified</b> about announcements, new events and your reminders, even when the app is closed.</p><div class="row"><button class="btn small" data-act="push-on">Turn on notifications</button></div></div>`}
-function notifSheet(){
-  const seen=S.mine.seenAt||0,list=notifList();
+function notifSheet(showSet){
+  const hide=S.pushOn&&!showSet;const seen=S.mine.seenAt||0,list=notifList();
   const lead=isLeader()?`<div class="pushbox"><label class="cb" style="margin:0"><input type="checkbox" data-act="lead-alerts" ${S.mine.leaderAlerts!==false?"checked":""}> <span><b>Leader alerts</b><br><span class="hint">Get a notification straight away when someone sends a prayer request, a shoutout to approve, or says they're interested in serving.</span></span></label></div>`:"";
   const types=S.pushOn?`<div class="pushbox"><p><b>What to notify me about</b></p>${NTYPES.map(([k,l])=>`<label class="cb" style="margin:0"><input type="checkbox" data-act="ntype" data-k="${k}" ${wantsN(k)?"checked":""}> ${l}</label>`).join("")}<p class="hint" style="margin:0">Reminders you set with the bell always come through.</p></div>`:"";
-  openSheet(`<h2>Notifications</h2>${pushBox()}${types}${lead}
+  openSheet(`<div class="nt-h"><h2>Notifications</h2>${S.pushOn?`<button class="nt-set" data-act="nset" aria-expanded="${!hide}">${hide?"Settings":"Done"}</button>`:""}</div>${hide?"":pushBox()+types}${lead}
    <div class="nlist">${list.length?list.map(n=>`<a href="${esc(n.url||"#home")}" data-act="close" class="${(n.at||0)>seen?"new":""}"><b>${esc(n.title||"Next Level")}</b><small>${esc(ago(n.at))}</small>${n.body?`<p>${esc(n.body)}</p>`:""}</a>`).join(""):'<p class="empty">Nothing yet. Announcements and new events will show here.</p>'}</div>`,null,"notifs");
   if(S.uid&&list.length&&(list[0].at||0)>seen){S.mine.seenAt=list[0].at;saveMine(true);updateBell()}}
-async function pushOn(){try{const r=await NP().enable();await refreshPush();if(r==="granted"){toast("Notifications on");try{await NP().test()}catch(e){}}else toast(r==="denied"?"Notifications blocked. You can allow them in your settings.":"Notifications not turned on")}catch(e){toast("Couldn't turn on notifications. Try again.")}if(S.sheetKind==="notifs")notifSheet()}
+async function pushOn(){try{const r=await NP().enable();await refreshPush();if(r==="granted"){toast("Notifications on");try{await NP().test()}catch(e){}}else toast(r==="denied"?"Notifications blocked. You can allow them in your settings.":"Notifications not turned on")}catch(e){toast("Couldn't turn on notifications. Try again.")}if(S.sheetKind==="notifs")notifSheet(!!document.querySelector(".nt-set[aria-expanded=true]"))}
 let rq=0,lastScroll=0;
 ["scroll","touchmove","wheel"].forEach(t=>addEventListener(t,()=>{lastScroll=performance.now()},{passive:true,capture:true}));
 (function(){if(!matchMedia("(max-width:959px)").matches)return;
@@ -2761,15 +2764,16 @@ document.addEventListener("click",async e=>{
   if(a==="wa-copy"){const t=weeklyMessage();try{await navigator.clipboard.writeText(t);toast("Copied. Paste it into WhatsApp.")}catch(err){const p=$("#wa-text");const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast("Selected. Copy it from your keyboard menu.")}return}
   if(a==="wa-open"){window.open("https://wa.me/?text="+encodeURIComponent(weeklyMessage()),"_blank","noopener");return}
   if(a==="notifs"){notifSheet();return}
+  if(a==="nset"){notifSheet(e.target.closest("[data-act]").getAttribute("aria-expanded")!=="true");return}
   if(a==="post"){leaderSheet();return}
   if(a==="ntype"){S.mine.notify=Object.assign({},S.mine.notify||{});S.mine.notify[d.k]=b.checked;saveMine(true);return}
   if(a==="more"){const k=d.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);const el=document.querySelector(`p[data-clamp="${CSS.escape(k)}"]`);if(el){el.classList.toggle("open",OPEN.has(k));b.textContent=OPEN.has(k)?"Show less":"Read more";b.hidden=false;if(!OPEN.has(k))el.closest("article")?.scrollIntoView({block:"nearest"})}return}
-  if(a==="lead-alerts"){S.mine.leaderAlerts=S.mine.leaderAlerts===false;saveMine(true);toast(S.mine.leaderAlerts===false?"Leader alerts off":"Leader alerts on");if(S.sheetKind==="notifs")notifSheet();return}
+  if(a==="lead-alerts"){S.mine.leaderAlerts=S.mine.leaderAlerts===false;saveMine(true);toast(S.mine.leaderAlerts===false?"Leader alerts off":"Leader alerts on");if(S.sheetKind==="notifs")notifSheet(!!document.querySelector(".nt-set[aria-expanded=true]"));return}
   if(a==="file"){openFile(d.u,d.n,d.t);return}
   if(a==="fv-close"){const v=$("#fview");if(v)v.remove();document.documentElement.classList.remove("locked");return}
   if(a==="file-share"){shareFile(d.u,d.n,d.t);return}
   if(a==="push-on"){pushOn();return}
-  if(a==="push-off"){NP().disable().then(refreshPush).then(()=>{toast("Notifications off for this device");if(S.sheetKind==="notifs")notifSheet()});return}
+  if(a==="push-off"){NP().disable().then(refreshPush).then(()=>{toast("Notifications off for this device");if(S.sheetKind==="notifs")notifSheet(!!document.querySelector(".nt-set[aria-expanded=true]"))});return}
   if(a==="push-test"){NP().test().then(r=>toast(r&&r.sent?"Test sent. It should arrive in a few seconds.":"Couldn't reach this device. Try turning notifications off and on.")).catch(()=>toast("Couldn't send a test"));return}
   if(a==="push-later"){try{localStorage.setItem("nl.pushask","1")}catch(e){}render();return}
   if(a==="delacct"){openSheet(`<h2>Delete your account?</h2><p>This permanently removes your name, RSVPs, reactions, birthday, personal notes, reminders and any prayer requests or shoutouts you've sent. Posts by leaders stay.</p><p class="hint">${window.NL_ACCOUNT&&window.NL_ACCOUNT.kind()==="device"?"You can join again later with the community code, as a new member.":"You'd need a new setup code from an owner to come back as a leader."}</p><div class="acts"><button class="btn quiet" data-act="close">Keep my account</button><button class="btn danger" id="del-go">Delete permanently</button></div>`,r=>r.querySelector("#del-go").addEventListener("click",async ev=>{const bt=ev.currentTarget;bt.disabled=true;bt.textContent="Deleting…";
