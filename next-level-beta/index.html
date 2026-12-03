@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203174020";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203175715";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1079,7 +1079,7 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .pv-foot{font-size:12.5px;color:var(--muted)}
 .pv-priv{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink)}
 .pv-priv svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:1px}
-.pr-send{align-self:stretch}
+.pr-send{align-self:stretch;width:100%}
 .pw-who{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:6px}
 .pw-who .av{width:26px;height:26px;font-size:10.5px}
 .pw-who b{color:var(--ink);font-weight:600}
@@ -1089,6 +1089,23 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .lq-vis.v-private{background:var(--soft);color:var(--muted)}
 .lq-vis.v-anon{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
 .lq-vis.v-name{background:color-mix(in srgb,var(--gold,#E2C27D) 18%,transparent);color:var(--gold,#E2C27D)}
+
+/* shoutouts */
+.sh-lead{display:table;align-self:flex-start;width:max-content;margin:-4px 0 4px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold,#E2C27D) 18%,transparent);color:var(--gold,#E2C27D)}
+.sh-l{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+#sh-q{width:100%;box-sizing:border-box}
+.sh-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.sh-res:empty{display:none}
+.sh-res button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+.sh-res .av,.sh-chip .av{width:28px;height:28px;font-size:11px}
+.sh-res svg,.sh-chip svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.sh-chip{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border-radius:999px;background:var(--soft);max-width:100%}
+.sh-chip b{font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-x{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.sh-arrow{color:var(--muted);font-size:13px}
+.sh-to-line{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.sh-to-line svg{width:15px;height:15px}.sh-to-line .av{width:20px;height:20px;font-size:9px}.sh-to-line b{color:var(--accent)}
+.lq-vrow{display:flex;gap:6px;flex-wrap:wrap}.lq-vis b{font-weight:600;color:inherit}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -1743,7 +1760,7 @@ V.news=()=>{
   <section class="sect"><div class="st">From the community</div>
    ${waiting?`<p class="quiet-line">Your shoutout is waiting for a leader to approve it.</p>`:""}
    <div class="chips scroll">${kinds.map(([k,l])=>`<button class="chip" data-act="nk" data-k="${k}" aria-pressed="${S.newsKind===k}">${l}</button>`).join("")}</div>
-   ${posts.length?posts.slice(0,25).map(p=>p.kind==="Birthday"?bpostCard(p):`<article class="post"><div class="who"><span class="av" ${p.fromId?`data-uid="${p.fromId}" data-as="img"`:""}>${p.fromId?"":"NL"}</span><span><b ${p.fromId?`data-uid="${p.fromId}"`:""}>${p.fromId?"Member":"Next Level"}</b> · ${esc(ago(p.createdAt))}</span></div>
+   ${posts.length?posts.slice(0,25).map(p=>p.kind==="Birthday"?bpostCard(p):`<article class="post"><div class="who">${p.anon?`<span class="av pw-anon">${prIc("anon")}</span><span><b>Someone</b> · ${esc(ago(p.createdAt))}</span>`:`<span class="av" ${p.fromId?`data-uid="${p.fromId}" data-as="img"`:""}>${p.fromId?"":"NL"}</span><span><b ${p.fromId?`data-uid="${p.fromId}"`:""}>${p.fromId?"Member":"Next Level"}</b> · ${esc(ago(p.createdAt))}</span>`}</div>${shTo(p)}
      ${p.title?`<h3 style="font-size:22px">${esc(p.title)}</h3>`:""}${clampText(p.text,"p:"+p.id)}${filesHTML(p.files)}${reactBar(p.id)}${isLeader()?`<div class="row">${editLink("posts",p.id)}</div>`:""}</article>`).join(""):'<p class="empty">Nothing here yet.</p>'}</section>`;
 };
 /* ---------- Beta only: try the different colour designs ---------- */
@@ -1794,7 +1811,7 @@ V.member=()=>{const u=S.memberId;if(!u)return V.members();
   </article>
   ${gtk.length?`<section class="sect"><div class="st">Get to know me</div><div class="gtk">${gtk.map(([l,v])=>`<div><small>${l}</small><b>${esc(v)}</b></div>`).join("")}</div></section>`:me?`<p class="quiet-line">Add a few things about you so people can get to know you.</p>`:""}
   ${me&&p.vis==="leaders"?`<p class="hint">Only leaders can see your profile.</p>`:""}
-  <div class="row">${me?`<button class="btn" data-act="myprof">Edit my profile</button>`:(S.uid?`<button class="btn" data-act="shout">Send a shoutout</button>`:"")}${nxt&&nxt!==u?`<a class="btn ghost" href="#member-${esc(nxt)}" style="text-decoration:none">Next member ›</a>`:""}</div>`;
+  <div class="row">${me?`<button class="btn" data-act="myprof">Edit my profile</button>`:(S.uid?`<button class="btn" data-act="shout" data-u="${esc(u)}">Send a shoutout</button>`:"")}${nxt&&nxt!==u?`<a class="btn ghost" href="#member-${esc(nxt)}" style="text-decoration:none">Next member ›</a>`:""}</div>`;
 };
 V.birthdays=()=>{if(!S.admin)return V.home();
   const c=bcfg(),all=[];Object.entries(S.self.bdays).forEach(([u,b])=>{if(b&&b.md&&b.show!==false)all.push([u,bdayOf(u)])});all.sort((a,b)=>a[1].n-b[1].n);
@@ -2209,7 +2226,7 @@ function lqHTML(queue,handled){const f=S.lhF||"all";
   const chips=[["all","To review",queue.length],["shout","Shoutouts",nS],["pray","Prayer",nP],["live","Live",0],["done","Done",0]];
   const who=x=>`<b data-uid="${esc(x.u)}">a member</b> · ${esc(ago(x.at))}`;
   const card=x=>{const pr=x.k==="pray";const at=`data-u="${esc(x.u)}" data-id="${esc(x.id)}"`;
-    if(!pr)return `<article class="lq-c"><div class="lq-top"><span class="lq-tag">Shoutout</span><span class="lq-who">${who(x)}</span></div><p class="lq-tx">${esc(x.text)}</p><div class="lq-acts"><button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button></div></article>`;
+    if(!pr)return `<article class="lq-c"><div class="lq-top"><span class="lq-tag">Shoutout</span><span class="lq-who">${who(x)}</span></div><div class="lq-vrow"><span class="lq-vis v-${x.vis==="anon"?"anon":"name"}">${prIc(x.vis==="anon"?"anon":"name")}${x.vis==="anon"?"Posting as Anonymous":"With their name"}</span>${x.toId||x.toTeam?`<span class="lq-vis v-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>To ${x.toId?`<b data-uid="${esc(x.toId)}">a member</b>`:esc(x.toTeam)}</span>`:""}</div><p class="lq-tx">${esc(x.text)}</p><div class="lq-acts"><button class="lq-b yes" data-act="approve" ${at}>${ic("check",2)}Approve</button><button class="lq-b no" data-act="reject" ${at}>Decline</button></div></article>`;
     const v=prVis(x);const lab={private:"Private · leaders only",anon:"Wants it on the wall · no name",name:"Wants it on the wall · with name"}[v];
     return `<article class="lq-c"><div class="lq-top"><span class="lq-tag pray">Prayer</span><span class="lq-who">${who(x)}</span></div>
     <span class="lq-vis v-${v}">${prIc(v)}${lab}</span>
@@ -2432,12 +2449,39 @@ function bdaySheet(){
     const del=r.querySelector("#bd-del");if(del)del.addEventListener("click",()=>{delete S.self.bdays[S.uid];delDoc("bdays/"+S.uid);closeSheet();render();toast("Removed")});
   });
 }
-function shoutSheet(){
-  openSheet(`<h2>Give a shoutout</h2><p class="hint">Celebrate someone or thank a team. A leader approves it before it appears.</p>
+const MEGA='<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>';
+function shTo(p){if(!p||!(p.toId||p.toTeam))return "";return `<div class="sh-to-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEGA}</svg>To ${p.toId?`<span class="av" data-uid="${esc(p.toId)}" data-as="img"></span><b data-uid="${esc(p.toId)}">a member</b>`:`<b>${esc(p.toTeam)}</b>`}</div>`}
+function shoutSheet(toUid){const lead=isLeader();let to=toUid&&toUid!==S.uid?{uid:toUid}:null,vis="name",ppl={};
+  openSheet(`<h2>Give a shoutout</h2>${lead?'<span class="sh-lead">Leader · posts straight away</span>':'<p class="hint">Celebrate someone or thank a team.</p>'}
+  <div class="f"><span class="sh-l">Who is it for?</span><div id="sh-to"></div></div>
   <label class="f" for="sh-t">Your shoutout<textarea id="sh-t" placeholder="Shoutout to the media team for Sunday…"></textarea></label>
-  <div class="acts"><div class="row"><button class="btn" id="sh-go">Send</button><button class="btn quiet" data-act="close">Cancel</button></div></div>`,r=>{
-    r.querySelector("#sh-go").addEventListener("click",()=>{const t=r.querySelector("#sh-t").value.trim();if(!t){toast("Write something first");return}if(!memberCanWrite()){toast("Your access is view-only.");return}
-      const cur=JSON.parse(JSON.stringify(mySelf("shoutouts")));cur.items=(cur.items||[]).concat([{id:uidGen(),text:t.slice(0,1200),at:Date.now()}]).slice(-10);
+  <div class="f"><span class="sh-l">Post it as</span><div class="pr-seg" role="radiogroup" aria-label="Post it as">${[["name","Show my name"],["anon","Anonymous"]].map(([k,l])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k==="name"}">${l}</button>`).join("")}</div></div>
+  <div class="pr-prev" id="sh-prev"></div>
+  <div class="acts"><button class="btn pr-send" id="sh-go">${lead?"Post now":"Send for approval"}</button><p class="hint" style="text-align:center;margin:8px 0 0">${lead?"Goes on News straight away.":"A leader checks it before it goes on News."}</p></div>`,r=>{
+    const nm=u=>u===S.uid?"You":((ppl[u]&&ppl[u].name)||"a member");
+    const teams=()=>[...new Set(S.col.opps.filter(o=>!o.cat||o.cat==="Serve").map(o=>o.title).concat(Object.values(S.self.profiles||{}).map(x=>x&&x.team)).filter(Boolean))];
+    const toLabel=()=>!to?"":to.uid?nm(to.uid):to.team;
+    const prev=()=>{const who=vis==="anon"?`<span class="av pw-anon">${prIc("anon")}</span><b>Someone</b>`:`<span class="av" data-uid="${esc(S.uid)}" data-as="img"></span><b>You</b>`;
+      r.querySelector("#sh-prev").innerHTML=`<span class="pv-k">How it will look on News</span><div class="pw-who">${who}${to?`<span class="sh-arrow">→ ${esc(toLabel())}</span>`:""}</div>${to&&to.uid?`<span class="pv-foot">${esc(toLabel())} gets a notification ${lead?"straight away":"once it's approved"}.</span>`:""}`;try{fillNames(r.querySelector("#sh-prev"))}catch(e){}};
+    const drawTo=()=>{const box=r.querySelector("#sh-to");
+      if(to){box.innerHTML=`<span class="sh-chip">${to.uid?`<span class="av" data-uid="${esc(to.uid)}" data-as="img"></span>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>`}<b>${esc(toLabel())}</b><button type="button" class="sh-x" aria-label="Remove">×</button></span>`;try{fillNames(box)}catch(e){}}
+      else box.innerHTML=`<input id="sh-q" type="search" autocomplete="off" placeholder="Search a name or team (optional)"><div class="sh-res" id="sh-res"></div>`;prev()};
+    const search=q=>{const res=r.querySelector("#sh-res");if(!res)return;q=q.trim().toLowerCase();if(!q){res.innerHTML="";return}
+      const people=Object.keys(ppl).filter(u=>u!==S.uid&&(ppl[u].name||"").toLowerCase().includes(q)).slice(0,5);
+      const tm=teams().filter(t=>t.toLowerCase().includes(q)).slice(0,3);
+      res.innerHTML=people.map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(ppl[u].name)}</button>`).join("")+tm.map(t=>`<button type="button" data-pt="${esc(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MEGA}</svg>${esc(t)}</button>`).join("")+(people.length||tm.length?"":`<button type="button" data-pt="${esc(q.replace(/^./,c=>c.toUpperCase()))}">Use “${esc(q)}”</button>`);try{fillNames(res)}catch(e){}};
+    r.addEventListener("input",e=>{if(e.target.id==="sh-q")search(e.target.value)});
+    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),pt=e.target.closest("[data-pt]"),v=e.target.closest("[data-v]");
+      if(pu){to={uid:pu.dataset.pu};drawTo();return}if(pt){to={team:pt.dataset.pt.slice(0,60)};drawTo();return}
+      if(e.target.closest(".sh-x")){to=null;drawTo();const q=r.querySelector("#sh-q");if(q)q.focus();return}
+      if(v){vis=v.dataset.v;r.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-checked",b===v));prev()}});
+    drawTo();
+    (async()=>{try{const ids=memberIds();if(to&&to.uid&&!ids.includes(to.uid))ids.push(to.uid);ppl=withPhotos(await S.user.profiles(ids))||{};if(to)drawTo()}catch(e){}})();
+    r.querySelector("#sh-go").addEventListener("click",async ev=>{const t=r.querySelector("#sh-t").value.trim();if(!t){toast("Write something first");return}if(!memberCanWrite()){toast("Your access is view-only.");return}
+      const tgt=to?(to.uid?{toId:to.uid}:{toTeam:to.team}):{};
+      if(lead){const bt=ev.currentTarget;bt.disabled=true;let ref;try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:t.slice(0,1200),createdAt:Date.now()},vis==="anon"?{anon:true}:{fromId:S.uid},tgt))}catch(err){bt.disabled=false;return}
+        closeSheet();S.route!=="news"?location.hash="#news":render();if(ref&&ref.id&&window.NL_PUSH)NL_PUSH.notifyPost("posts",ref.id).catch(()=>{});toast("Posted to News");return}
+      const cur=JSON.parse(JSON.stringify(mySelf("shoutouts")));cur.items=(cur.items||[]).concat([Object.assign({id:uidGen(),text:t.slice(0,1200),at:Date.now(),vis},tgt)]).slice(-10);
       S.self.shoutouts[S.uid]=cur;setDoc("shoutouts/"+S.uid,cur).then(()=>{toast("Sent. A leader will review it.");alertLeaders("shoutout")});closeSheet();render()});
   });
 }
@@ -2657,7 +2701,7 @@ document.addEventListener("click",async e=>{
   if(a==="bday"){if(S.uid)bdaySheet();return}
   if(a==="interests"){if(S.uid)interestsSheet(false);return}
   if(a==="viewmode"){S.leaderView=!S.leaderView;ls.set("leaderView",S.leaderView);closeSheet();render();toast(S.leaderView?"Leader view":"Member preview: this is what members see");return}
-  if(a==="shout"){shoutSheet();return}
+  if(a==="shout"){shoutSheet(d.u||null);return}
   if(a==="pray"){const t=$("#pr-text").value.trim();if(!t){toast("Write your request first");return}if(!memberCanWrite()){toast("Your access is view-only.");return}
     const cur=JSON.parse(JSON.stringify(mySelf("prayer")));const vis=S.prVis||"private";cur.items=(cur.items||[]).concat([{id:uidGen(),text:t.slice(0,1500),vis,share:vis!=="private",at:Date.now()}]).slice(-20);
     S.self.prayer[S.uid]=cur;$("#pr-text").value="";$("#pr-text").blur();S.prVis="private";setDoc("prayer/"+S.uid,cur).then(()=>{toast("Sent to the prayer team");alertLeaders("prayer")});render(true);return}
@@ -2665,7 +2709,7 @@ document.addEventListener("click",async e=>{
   if(a==="lhf"){S.lhF=d.k;render();return}
   if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
-    let ref=null;if(a==="approve"){try{ref=await addDoc("posts",{kind:"Shoutout",text:item.text,fromId:d.u,createdAt:Date.now()})}catch(err){return}}
+    let ref=null;if(a==="approve"){try{ref=await addDoc("posts",Object.assign({kind:"Shoutout",text:item.text,createdAt:Date.now()},item.vis==="anon"?{anon:true}:{fromId:d.u},item.toId?{toId:item.toId}:item.toTeam?{toTeam:item.toTeam}:{}))}catch(err){return}}
     S.self.shoutouts[d.u]=rest;setDoc("shoutouts/"+d.u,rest);render();let undone=false;
     undoToast(a==="approve"?"Approved. It's on News.":"Declined",()=>{undone=true;if(ref&&ref.id)delDoc("posts/"+ref.id);S.self.shoutouts[d.u]=before;setDoc("shoutouts/"+d.u,before);render()},()=>{if(!undone&&ref&&ref.id&&window.NL_PUSH)NL_PUSH.notifyPost("posts",ref.id).catch(()=>{})});return}
   if(a==="towall"||a==="prayed"||a==="prayback"){const p=S.self.prayer[d.u];const it=p&&(p.items||[]).find(i=>i.id===d.id);if(!it)return;const before=JSON.parse(JSON.stringify(p));let ref=null;
