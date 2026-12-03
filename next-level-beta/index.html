@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203184135";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261203184323";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -2617,7 +2617,7 @@ function checkClamps(root){(root||document).querySelectorAll("p[data-clamp]").fo
 addEventListener("resize",()=>checkClamps());if(document.fonts)document.fonts.ready.then(()=>checkClamps());
 function notifList(){return (S.col.notifications||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)}
 function unread(){const seen=S.mine.seenAt||0;return notifList().filter(n=>(n.at||0)>seen).length}
-function updateBell(){const b=$("#bellbtn");if(!b)return;const n0=S.mineLoaded?unread():0;b.hidden=!S.uid||(!!S.pushOn&&!n0);if(!b.dataset.ok){b.innerHTML=ic("bell")+'<i class="dot" hidden></i>';b.dataset.ok="1"}
+function updateBell(){const b=$("#bellbtn");if(!b)return;const n0=S.mineLoaded?unread():0;b.hidden=!S.uid;if(!b.dataset.ok){b.innerHTML=ic("bell")+'<i class="dot" hidden></i>';b.dataset.ok="1"}
   const n=S.mineLoaded?unread():0;b.querySelector(".dot").hidden=!n;b.setAttribute("aria-label",n?`Notifications, ${n} new`:"Notifications")}
 function pushStatus(){if(S.pushOn)return "On for this device";if(NP()&&NP().needsHomeScreen())return "Add the app to your Home Screen first";if(!pushAvail())return "Not available in this browser";if(S.pushPerm==="denied")return "Blocked in your browser settings";return "Off. Tap to turn on"}
 function pushBox(){
