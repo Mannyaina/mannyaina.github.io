@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261204101655";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261204233514";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1194,6 +1194,29 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 
 @keyframes nlflash{0%,30%{box-shadow:0 0 0 2px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 25%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 .flash{animation:nlflash 2.2s ease-out}
+
+/* committee */
+.cm-st{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cm-edit{height:34px;padding:0 13px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;letter-spacing:0;text-transform:none}
+.cm-edit svg{width:15px;height:15px}
+.cm-list{background:var(--surface);border-radius:22px;padding:4px 16px}
+.cm-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;color:var(--ink);text-decoration:none}
+.cm-r+.cm-r{border-top:1px solid var(--line)}
+.cm-av{width:44px;height:44px;font-size:15px}
+.cm-t{display:flex;flex-direction:column;min-width:0}.cm-t b{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cm-t small{font-size:13.5px;color:var(--muted)}
+.cm-r>svg{width:18px;height:18px;color:var(--muted)}
+.cm-ed{display:flex;flex-direction:column}
+.cm-er{display:grid;grid-template-columns:24px 40px minmax(0,1fr) 34px;gap:10px;align-items:center;padding:10px 0;background:var(--surface);position:relative}
+.cm-er+.cm-er{border-top:1px solid var(--line)}
+.cm-er.dragging{z-index:2;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);border-radius:14px;transition:none}
+.cm-grip{display:grid;place-items:center;height:40px;color:var(--muted);cursor:grab;touch-action:none}.cm-grip svg{width:18px;height:18px}
+.cm-er .av{width:40px;height:40px;font-size:14px}
+.cm-ef{display:flex;flex-direction:column;gap:4px;min-width:0}.cm-ef b{font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-sheet .cm-role,.cm-sheet .cm-role:focus{height:32px;padding:0 10px;border:0!important;border-radius:10px;background:var(--soft)!important;color:var(--ink);font:inherit;font-size:14px;width:100%;max-width:220px;box-sizing:border-box;box-shadow:inset 0 0 0 1.5px transparent;outline:none}
+.cm-sheet .cm-role:focus{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+.cm-rm{width:32px;height:32px;border:0;border-radius:50%;background:color-mix(in srgb,#E5826F 16%,transparent);color:#E5826F;font-size:20px;line-height:1;cursor:pointer}
+.cm-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.cm-sug button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -2300,9 +2323,54 @@ V.about=()=>`<div class="ph"><h1>About Next Level</h1></div>
   <div class="hero"><span class="k">Our mission</span><h2 style="font-size:26px">Raising a generation of kingdom leaders through Discipleship, Fellowship and Worship.</h2></div>
   <section class="sect"><div class="st">Vision</div><p style="margin:0;font-size:16px">Building a community of young professionals, trained to develop and maintain an intimate walk with God whilst demonstrating professional and relational excellence.</p></section>
   <section class="sect"><div class="st">Our values</div><div class="values">${[["Integrity","Consistent in character, faithful in responsibility."],["Accountability","Responsible for our actions, open to correction."],["Excellence","Our best to God and people; growth over perfection."],["Humility","A teachable spirit, glory to God."],["Teamwork","Better and stronger together."],["Growth Mindset","Challenges as opportunities."]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("")}</div></section>
-  <section class="sect"><div class="st">Committee</div><div class="rows">${[["Manny","Chairperson"],["Sharon Kushimo","Treasurer"],["Darasimi","Secretary"],["Simi Olayiwola","Committee"]].map(([n,r])=>`<div class="r" style="grid-template-columns:40px minmax(0,1fr);cursor:default"><span class="av" style="width:40px;height:40px">${initials(n)}</span><span><h3>${n}</h3><p>${r}</p></span></div>`).join("")}</div></section>
+  ${committeeHTML()}
   <p class="quiet-line">Part of House of Praise (HOP). <a href="privacy.html" style="color:var(--accent)">Privacy notice</a></p>
   <section class="opp"><div class="st" style="font-size:20px">Your privacy</div><p>Your birthday only shows if you add it. Prayer requests are seen by leaders only. Your personal notes and reminders are visible to you alone.</p>${S.uid?'<button class="btn quiet small" style="align-self:flex-start" data-act="bday">Manage my birthday</button>':""}</section>`;
+
+/* ---------- committee (About page; only the owner can edit) ---------- */
+const COMMITTEE_DEFAULT=[{name:"Manny",role:"Chairperson"},{name:"Sharon Kushimo",role:"Treasurer"},{name:"Darasimi",role:"Secretary"},{name:"Simi Olayiwola",role:"Committee"}];
+const isOwner=()=>isLeader()&&!!window.NL_ADMIN&&NL_ADMIN.role()==="owner";
+function committeeList(){const d=S.col.settings.find(x=>x.id==="committee");return d&&Array.isArray(d.list)?d.list:COMMITTEE_DEFAULT}
+function committeeHTML(){const list=committeeList();
+  const row=m=>{const inner=`${m.uid?`<span class="av cm-av" data-uid="${esc(m.uid)}" data-as="img"></span>`:`<span class="av cm-av">${esc(initials(m.name||"?"))}</span>`}<span class="cm-t"><b ${m.uid?`data-uid="${esc(m.uid)}"`:""}>${esc(m.name||"Member")}</b><small>${esc(m.role||"")}</small></span>${m.uid?ic("chev",2):""}`;
+    return m.uid?`<a class="cm-r" href="#member-${esc(m.uid)}">${inner}</a>`:`<div class="cm-r">${inner}</div>`};
+  return `<section class="sect"><div class="st cm-st">Committee${isOwner()?`<button class="cm-edit" data-act="cmedit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</button>`:""}</div>${list.length?`<div class="cm-list">${list.map(row).join("")}</div>`:'<p class="empty">No committee listed yet.</p>'}</section>`}
+function committeeSheet(){if(!isOwner())return;let list=JSON.parse(JSON.stringify(committeeList())),ppl={},lastRole=null;
+  const SUG=["Chairperson","Vice chair","Secretary","Treasurer","Worship lead","Media lead","Welfare","Committee"];
+  openSheet(`<div class="shs cm-sheet"><div class="shs-h"><h2>Edit committee</h2></div><p class="hint" style="margin:-12px 0 0">Drag to reorder. Tap a role to change it.</p>
+   <div class="cm-ed" id="cm-ed"></div>
+   <div class="shs-g"><div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cm-q" type="text" autocomplete="off" autocapitalize="words" placeholder="Add a member or type a name"></div><div class="sh-res" id="cm-res"></div></div>
+   <div class="cm-sug">${SUG.map(x=>`<button type="button" data-sug="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+   <button class="shs-go" id="cm-save">Save</button><p class="shs-note">Everyone sees the change straight away.</p></div>`,r=>{
+    const nm=m=>m.uid?((ppl[m.uid]&&ppl[m.uid].name)||m.name||"Member"):(m.name||"");
+    const draw=()=>{const ed=r.querySelector("#cm-ed");ed.innerHTML=list.length?list.map((m,i)=>`<div class="cm-er" data-i="${i}"><span class="cm-grip" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></span>${m.uid?`<span class="av" data-uid="${esc(m.uid)}" data-as="img"></span>`:`<span class="av">${esc(initials(m.name||"?"))}</span>`}<span class="cm-ef"><b>${esc(nm(m))}</b><input class="cm-role" data-i="${i}" value="${esc(m.role||"")}" placeholder="Role" aria-label="Role for ${esc(nm(m))}" autocapitalize="words"></span><button type="button" class="cm-rm" data-rm="${i}" aria-label="Remove ${esc(nm(m))}">−</button></div>`).join(""):'<p class="hint" style="margin:0">No one yet. Add someone below.</p>';try{fillNames(ed)}catch(e){}};
+    const search=q=>{const res=r.querySelector("#cm-res");q=q.trim().toLowerCase();if(!q){res.innerHTML="";return}
+      const have=new Set(list.map(m=>m.uid).filter(Boolean));const people=Object.keys(ppl).filter(u=>!have.has(u)&&(ppl[u].name||"").toLowerCase().includes(q)).slice(0,5);
+      res.innerHTML=people.map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(ppl[u].name)}</button>`).join("")+`<button type="button" data-pn="${esc(q.replace(/(^|\s)\S/g,c=>c.toUpperCase()))}">Add “${esc(q.replace(/(^|\s)\S/g,c=>c.toUpperCase()))}”</button>`;try{fillNames(res)}catch(e){}};
+    const add=m=>{if(list.length>=20){toast("That's the most you can add");return}list.push(m);const q=r.querySelector("#cm-q");q.value="";search("");draw();const inp=r.querySelector(`.cm-role[data-i="${list.length-1}"]`);if(inp){inp.focus();lastRole=list.length-1}};
+    r.addEventListener("input",e=>{if(e.target.id==="cm-q")search(e.target.value);else if(e.target.classList.contains("cm-role"))list[+e.target.dataset.i].role=e.target.value.slice(0,40)});
+    r.addEventListener("focusin",e=>{if(e.target.classList.contains("cm-role"))lastRole=+e.target.dataset.i});
+    r.addEventListener("keydown",e=>{if(e.target.id==="cm-q"&&e.key==="Enter"){e.preventDefault();const b=r.querySelector("#cm-res button");if(b)b.click()}});
+    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),pn=e.target.closest("[data-pn]"),rm=e.target.closest("[data-rm]"),sg=e.target.closest("[data-sug]");
+      if(pu){add({uid:pu.dataset.pu,name:(ppl[pu.dataset.pu]||{}).name||"",role:""});return}
+      if(pn){add({name:pn.dataset.pn.slice(0,60),role:""});return}
+      if(rm){list.splice(+rm.dataset.rm,1);lastRole=null;draw();return}
+      if(sg){const i=lastRole!=null&&list[lastRole]?lastRole:list.length-1;if(i<0){toast("Add someone first");return}list[i].role=sg.dataset.sug;draw();const inp=r.querySelector(`.cm-role[data-i="${i}"]`);if(inp)inp.focus();return}});
+    // drag to reorder by the dots
+    let drag=null;
+    r.addEventListener("pointerdown",e=>{const g=e.target.closest(".cm-grip");if(!g)return;e.preventDefault();const row=g.closest(".cm-er");drag={from:+row.dataset.i,row,y0:e.clientY,h:row.offsetHeight};row.classList.add("dragging");g.setPointerCapture&&g.setPointerCapture(e.pointerId)});
+    r.addEventListener("pointermove",e=>{if(!drag)return;const dy=e.clientY-drag.y0;drag.row.style.transform=`translateY(${dy}px)`;drag.to=Math.max(0,Math.min(list.length-1,drag.from+Math.round(dy/drag.h)))});
+    const end=()=>{if(!drag)return;const {from,to}=drag;drag.row.style.transform="";drag=null;if(to!=null&&to!==from){const [m]=list.splice(from,1);list.splice(to,0,m);lastRole=null}draw()};
+    r.addEventListener("pointerup",end);r.addEventListener("pointercancel",end);
+    draw();
+    (async()=>{try{ppl=withPhotos(await S.user.profiles(memberIds().concat(list.map(m=>m.uid).filter(Boolean))))||{};draw()}catch(e){}})();
+    r.querySelector("#cm-save").addEventListener("click",async ev=>{const clean=list.map(m=>{const o={role:String(m.role||"").trim().slice(0,40)};if(m.uid){o.uid=m.uid;o.name=nm(m)}else o.name=String(m.name||"").trim().slice(0,60);return o}).filter(m=>m.uid||m.name);
+      const bt=ev.currentTarget;bt.disabled=true;const body={list:clean,updatedAt:Date.now()};
+      try{await setDoc("settings/committee",body)}catch(err){bt.disabled=false;toast("Couldn't save. Only the owner can change the committee.");return}
+      const i=S.col.settings.findIndex(x=>x.id==="committee");const rowd=Object.assign({id:"committee"},body);if(i>=0)S.col.settings[i]=rowd;else S.col.settings.push(rowd);
+      closeSheet();render(true);toast("Committee saved")});
+  });
+}
 
 /* ---------- prayer visibility ---------- */
 const PR_VIS=[["private","Private"],["anon","No name"],["name","My name"]];
@@ -2827,6 +2895,7 @@ document.addEventListener("click",async e=>{
     S.self.prayer[S.uid]=cur;$("#pr-text").value="";$("#pr-text").blur();S.prVis="private";setDoc("prayer/"+S.uid,cur).then(()=>{toast("Sent to the prayer team");alertLeaders("prayer")});render(true);return}
   if(a==="praydel"){const cur=JSON.parse(JSON.stringify(mySelf("prayer")));cur.items=(cur.items||[]).filter(i=>i.id!==d.id);S.self.prayer[S.uid]=cur;setDoc("prayer/"+S.uid,cur);render();return}
   if(a==="lhf"){S.lhF=d.k;render();return}
+  if(a==="cmedit"){committeeSheet();return}
   if(a==="annread"){const x=S.col.announcements.find(y=>y.id===d.id);if(!x)return;openSheet(`<div class="nw-sheet"><span class="nw-k">${x.pinned?"📌 Pinned":"Announcement"}</span>${x.title?`<h2>${esc(x.title)}</h2>`:""}<p class="nw-full">${esc(x.body||"")}</p>${filesHTML(x.files)}<div class="nw-foot"><span>${esc(ago(x.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(x.id)}">Share</button></div></div>`,null,"detail");return}
   if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
