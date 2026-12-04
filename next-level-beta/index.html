@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261204101252";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261204101655";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1191,6 +1191,9 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 
 .nt-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.nt-h h2{margin:0}
 .nt-set{height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+
+@keyframes nlflash{0%,30%{box-shadow:0 0 0 2px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 25%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:nlflash 2.2s ease-out}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -1381,7 +1384,7 @@ const MG_COLS=["announcements","events","rhythm","posts","celebrations","opps","
 const ALLR=["manage","home","calendar","events","news","more","opportunities","notes","prayer","about","leaders","people","members","member","birthdays","give","mynotes","mynote"];
 const LEGACY={"whats-on":"calendar",community:"news",grow:"notes"};
 function readRoute(){let h=decodeURIComponent((location.hash||"").slice(1));if(LEGACY[h])h=LEGACY[h];
-  if(h.startsWith("event-")){S.deepEvent=h.slice(6);h="events"}else if(h.startsWith("notes-")){S.openNote=h.slice(6);S.notesMode="open";h="notes"}else if(h.startsWith("series-")){S.seriesSlug=h.slice(7);S.notesMode="folder";h="notes"}else if(h==="notes"){S.notesMode="index"}else if(h.startsWith("mynotes-")){S.jotFolder=h.slice(8);h="mynotes"}else if(h==="mynotes"){S.jotFolder=""}else if(h.startsWith("member-")){S.memberId=h.slice(7);h="member"}else if(h.startsWith("mynote-")){S.jotId=h.slice(7);h="mynote"}
+  if(h.startsWith("ann-")){S.focus={k:"ann",id:h.slice(4)};h="news"}else if(h.startsWith("post-")){S.focus={k:"post",id:h.slice(5)};S.newsKind="All";h="news"}else if(h.startsWith("cel-")){S.focus={k:"cel",id:h.slice(4)};h="news"}else if(h.startsWith("opp-")){S.focus={k:"opp",id:h.slice(4)};S.oppCat="All";h="opportunities"}else if(h.startsWith("leaders-")){S.lhF={pray:"pray",shout:"shout",serve:"all"}[h.slice(8)]||"all";h="leaders"}else if(h.startsWith("event-")){S.deepEvent=h.slice(6);h="events"}else if(h.startsWith("notes-")){S.openNote=h.slice(6);S.notesMode="open";h="notes"}else if(h.startsWith("series-")){S.seriesSlug=h.slice(7);S.notesMode="folder";h="notes"}else if(h==="notes"){S.notesMode="index"}else if(h.startsWith("mynotes-")){S.jotFolder=h.slice(8);h="mynotes"}else if(h==="mynotes"){S.jotFolder=""}else if(h.startsWith("member-")){S.memberId=h.slice(7);h="member"}else if(h.startsWith("mynote-")){S.jotId=h.slice(7);h="mynote"}
   S.route=ALLR.includes(h)?h:"home";if((S.route==="leaders"||S.route==="people"||S.route==="birthdays")&&S.ready&&!S.admin)S.route="home"}
 window.addEventListener("hashchange",()=>{if(S.route==="mynote"){const b=(S.mine.book||{})[S.jotId];if(b&&!String(b.title||"").trim()&&!String(b.body||"").trim()){delete S.mine.book[b.id];saveMine(true)}}if($("#sheet-root").innerHTML)closeSheet();S.openNote=null;readRoute();render(true);toTop()});
 
@@ -1847,8 +1850,8 @@ V.news=()=>{
     return c.uid?`<a class="nc" data-gone href="#member-${esc(c.uid)}">${inner}</a>`:(c.id&&isLeader()?`<button class="nc" data-act="edit" data-col="celebrations" data-id="${esc(c.id)}">${inner}</button>`:`<span class="nc">${inner}</span>`)};
   const badge=k=>k==="Shoutout"?'<span class="nf-badge gold">Shoutout</span>':k==="Recap"?'<span class="nf-badge">Recap</span>':k==="Milestone"?'<span class="nf-badge rose">Milestone</span>':"";
   const postCard=p=>{const who=p.anon?`<span class="av pw-anon">${prIc("anon")}</span><span class="nf-who"><b>Someone</b><small>${esc(ago(p.createdAt))}</small></span>`:`<span class="av" ${p.fromId?`data-uid="${p.fromId}" data-as="img"`:""}>${p.fromId?"":"NL"}</span><span class="nf-who"><b ${p.fromId?`data-uid="${p.fromId}"`:""}>${p.fromId?"Member":"Next Level"}</b><small>${esc(ago(p.createdAt))}</small></span>`;
-    return `<article class="nf post"><div class="nf-top">${who}${badge(p.kind)}</div>${shTo(p)}${p.title?`<h3 class="nf-t">${esc(p.title)}</h3>`:""}${clampText(p.text,"p:"+p.id)}${filesHTML(p.files)}${reactBar(p.id)}${isLeader()?`<div class="row">${editLink("posts",p.id)}</div>`:""}</article>`};
-  const annFeed=a=>`<article class="nf"><span class="nf-k${a.urgent?" urgent":""}">${a.urgent?"Urgent":"Announcement"}</span>${a.title?`<h3 class="nf-t">${esc(a.title)}</h3>`:""}${clampText(a.body,"a:"+a.id)}${filesHTML(a.files)}<div class="nf-foot"><span>${esc(ago(a.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(a.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share</button>${editLink("announcements",a.id)}</div></article>`;
+    return `<article class="nf post" data-pid="${esc(p.id)}"><div class="nf-top">${who}${badge(p.kind)}</div>${shTo(p)}${p.title?`<h3 class="nf-t">${esc(p.title)}</h3>`:""}${clampText(p.text,"p:"+p.id)}${filesHTML(p.files)}${reactBar(p.id)}${isLeader()?`<div class="row">${editLink("posts",p.id)}</div>`:""}</article>`};
+  const annFeed=a=>`<article class="nf" data-aid="${esc(a.id)}"><span class="nf-k${a.urgent?" urgent":""}">${a.urgent?"Urgent":"Announcement"}</span>${a.title?`<h3 class="nf-t">${esc(a.title)}</h3>`:""}${clampText(a.body,"a:"+a.id)}${filesHTML(a.files)}<div class="nf-foot"><span>${esc(ago(a.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(a.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share</button>${editLink("announcements",a.id)}</div></article>`;
   return `<div class="ph nw-ph"><h1>News</h1>${S.uid?`<button class="nw-shout" data-act="shout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEGA}</svg>Shoutout</button>`:""}</div>
   ${hero?`<article class="nw-hero"><span class="nw-k">📌 Pinned</span>${hero.title?`<h2>${esc(hero.title)}</h2>`:""}<p class="nw-body">${esc(hero.body||"")}</p>${filesHTML(hero.files)}<div class="nw-foot"><span>${esc(ago(hero.createdAt))}</span><span class="nw-acts">${isLeader()?editLink("announcements",hero.id):""}<button class="nw-read" data-act="annread" data-id="${esc(hero.id)}">Read</button></span></div></article>`:""}
   ${cele.length||(S.uid&&!mine.md)?`<section class="nw-sec"><div class="nw-h"><span>Birthdays &amp; celebrations</span>${S.uid?`<button data-act="bday">${mine.md?"My birthday":"Add mine"}</button>`:""}</div><div class="nc-row">${cele.map(circ).join("")}${S.uid&&!mine.md?`<button class="nc" data-act="bday"><span class="nc-ring add"><span class="av">+</span></span><b>Add yours</b><small>Birthday</small></button>`:""}</div></section>`:""}
@@ -2233,7 +2236,7 @@ V.opportunities=()=>{
   const shown=list.filter(o=>S.oppCat==="All"||o.cat===S.oppCat);
   return `<div class="ph"><h1>Opportunities</h1><p>${W("opps")}</p></div>
   ${cats.length>2?`<div class="chips scroll">${cats.map(c=>`<button class="chip" data-act="oc" data-k="${c}" aria-pressed="${S.oppCat===c}">${c}</button>`).join("")}</div>`:""}
-  ${shown.length?shown.map(o=>`<article class="opp">${teams.includes(o.id)?'<span class="foryou">For you</span>':""}<h3>${esc(o.title)}</h3>${o.desc?`<p>${esc(o.desc)}</p>`:""}${o.contact?`<p class="hint">Contact: ${esc(o.contact)}</p>`:""}${filesHTML(o.files)}
+  ${shown.length?shown.map(o=>`<article class="opp" data-oid="${esc(o.id)}">${teams.includes(o.id)?'<span class="foryou">For you</span>':""}<h3>${esc(o.title)}</h3>${o.desc?`<p>${esc(o.desc)}</p>`:""}${o.contact?`<p class="hint">Contact: ${esc(o.contact)}</p>`:""}${filesHTML(o.files)}
     <div class="row"><button class="btn small ${mineI[o.id]?"on":""}" data-act="interest" data-id="${esc(o.id)}">${mineI[o.id]?"Interest sent":"I'm interested"}</button>${editLink("opps",o.id)}</div></article>`).join(""):'<p class="empty">Nothing in this category yet.</p>'}
   ${S.uid?`<p class="quiet-line">${teams.length?"Your teams are shown first. ":""}<button class="edit" style="font-size:14px" data-act="interests">${teams.length?"Change your interests":"Tell us what you're interested in"}</button></p>`:""}`;
 };
@@ -2617,7 +2620,17 @@ function checkClamps(root){(root||document).querySelectorAll("p[data-clamp]").fo
 addEventListener("resize",()=>checkClamps());if(document.fonts)document.fonts.ready.then(()=>checkClamps());
 // Notification links are saved as "/#news". Keep only the "#news" part so they stay inside
 // this copy of the app (the beta lives in a sub-folder, where "/" is a different site).
+function notifLink(n){const r=String(n.ref||""),i=r.indexOf("/"),c=r.slice(0,i),id=r.slice(i+1);
+  if(i>0&&id){const k={announcements:"ann-",posts:"post-",events:"event-",notes:"notes-",opps:"opp-",celebrations:"cel-"}[c];if(k)return "#"+k+id}
+  return inAppLink(n.url)}
 function inAppLink(u){const i=String(u||"").indexOf("#");return i<0?"#home":String(u).slice(i)}
+// Open the exact thing a notification is about (an announcement, post, opportunity...).
+function applyFocus(){const f=S.focus;if(!f)return;S.focus=null;
+  const flash=el=>{if(!el){toast("That post isn't up any more");return}el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
+  if(f.k==="ann"){const x=S.col.announcements.find(y=>y.id===f.id);if(x){const b=document.createElement("button");b.dataset.act="annread";b.dataset.id=x.id;b.hidden=true;document.body.appendChild(b);b.click();b.remove()}else toast("That announcement has ended");return}
+  if(f.k==="post")return flash(document.querySelector(`[data-pid="${CSS.escape(f.id)}"]`));
+  if(f.k==="opp")return flash(document.querySelector(`[data-oid="${CSS.escape(f.id)}"]`));
+  if(f.k==="cel"){const r=document.querySelector(".nc-row");if(r)r.scrollIntoView({block:"center",behavior:"smooth"})}}
 function notifList(){return (S.col.notifications||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)}
 function unread(){const seen=S.mine.seenAt||0;return notifList().filter(n=>(n.at||0)>seen).length}
 function updateBell(){const b=$("#bellbtn");if(!b)return;const n0=S.mineLoaded?unread():0;b.hidden=!S.uid;if(!b.dataset.ok){b.innerHTML=ic("bell")+'<i class="dot" hidden></i>';b.dataset.ok="1"}
@@ -2634,7 +2647,7 @@ function notifSheet(showSet){
   const lead=isLeader()?`<div class="pushbox"><label class="cb" style="margin:0"><input type="checkbox" data-act="lead-alerts" ${S.mine.leaderAlerts!==false?"checked":""}> <span><b>Leader alerts</b><br><span class="hint">Get a notification straight away when someone sends a prayer request, a shoutout to approve, or says they're interested in serving.</span></span></label></div>`:"";
   const types=S.pushOn?`<div class="pushbox"><p><b>What to notify me about</b></p>${NTYPES.map(([k,l])=>`<label class="cb" style="margin:0"><input type="checkbox" data-act="ntype" data-k="${k}" ${wantsN(k)?"checked":""}> ${l}</label>`).join("")}<p class="hint" style="margin:0">Reminders you set with the bell always come through.</p></div>`:"";
   openSheet(`<div class="nt-h"><h2>Notifications</h2>${S.pushOn?`<button class="nt-set" data-act="nset" aria-expanded="${!hide}">${hide?"Settings":"Done"}</button>`:""}</div>${hide?"":pushBox()+types}${lead}
-   <div class="nlist">${list.length?list.map(n=>`<a href="${esc(inAppLink(n.url))}" data-act="close" class="${(n.at||0)>seen?"new":""}"><b>${esc(n.title||"Next Level")}</b><small>${esc(ago(n.at))}</small>${n.body?`<p>${esc(n.body)}</p>`:""}</a>`).join(""):'<p class="empty">Nothing yet. Announcements and new events will show here.</p>'}</div>`,null,"notifs");
+   <div class="nlist">${list.length?list.map(n=>`<a href="${esc(notifLink(n))}" data-act="close" class="${(n.at||0)>seen?"new":""}"><b>${esc(n.title||"Next Level")}</b><small>${esc(ago(n.at))}</small>${n.body?`<p>${esc(n.body)}</p>`:""}</a>`).join(""):'<p class="empty">Nothing yet. Announcements and new events will show here.</p>'}</div>`,null,"notifs");
   if(S.uid&&list.length&&(list[0].at||0)>seen){S.mine.seenAt=list[0].at;saveMine(true);updateBell()}}
 async function pushOn(){try{const r=await NP().enable();await refreshPush();if(r==="granted"){toast("Notifications on");try{await NP().test()}catch(e){}}else toast(r==="denied"?"Notifications blocked. You can allow them in your settings.":"Notifications not turned on")}catch(e){toast("Couldn't turn on notifications. Try again.")}if(S.sheetKind==="notifs")notifSheet(!!document.querySelector(".nt-set[aria-expanded=true]"))}
 let rq=0,lastScroll=0;
@@ -2695,6 +2708,7 @@ function doRender(force){
   const changed=setHTML(v,(S.timedOut&&!S.loaded.size?`<div class="banner">Still connecting. What you see may be out of date.</div>`:"")+(S.canWrite===false?`<div class="banner">Your account can read but not post. Ask a leader if that looks wrong.</div>`:"")+fn());
   if(changed){fillNames(v);checkClamps(v);if(S.route==="mynote")jwGrow()}
   if(S.deepEvent){const e=S.col.events.find(x=>x.id===S.deepEvent);if(e){S.deepEvent=null;setTimeout(()=>openDetail("e:"+e.id,e.date),50)}}
+  if(S.focus&&S.ready)setTimeout(applyFocus,80);
   if(S.route==="home"&&S.me&&S.me.name){const h=$("#hello-name");if(h)h.textContent=", "+S.me.name.split(" ")[0]}
   renderSide();autoBirthdays();
 }

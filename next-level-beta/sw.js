@@ -9,7 +9,7 @@ self.addEventListener("push", e => {
     body: d.body || "", tag: d.tag, renotify: !!d.tag,
     icon: "icons/icon-192.png", badge: "icons/badge-96.png",
     requireInteraction: !!d.lead, vibrate: d.lead ? [120, 60, 120, 60, 240] : undefined,
-    data: { url: d.url || "/" }
+    data: { url: d.go ? "#" + d.go : (d.url || "/") }
   }));
 });
 
