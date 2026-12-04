@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261203184323";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261204101252";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -2615,6 +2615,9 @@ function clampText(t,key){const o=OPEN.has(key);return `<p class="clamp${o?" ope
 function checkClamps(root){(root||document).querySelectorAll("p[data-clamp]").forEach(el=>{const b=el.nextElementSibling;if(!b||!b.classList.contains("more"))return;
   b.hidden=el.classList.contains("open")?false:!(el.scrollHeight>el.clientHeight+2)})}
 addEventListener("resize",()=>checkClamps());if(document.fonts)document.fonts.ready.then(()=>checkClamps());
+// Notification links are saved as "/#news". Keep only the "#news" part so they stay inside
+// this copy of the app (the beta lives in a sub-folder, where "/" is a different site).
+function inAppLink(u){const i=String(u||"").indexOf("#");return i<0?"#home":String(u).slice(i)}
 function notifList(){return (S.col.notifications||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)}
 function unread(){const seen=S.mine.seenAt||0;return notifList().filter(n=>(n.at||0)>seen).length}
 function updateBell(){const b=$("#bellbtn");if(!b)return;const n0=S.mineLoaded?unread():0;b.hidden=!S.uid;if(!b.dataset.ok){b.innerHTML=ic("bell")+'<i class="dot" hidden></i>';b.dataset.ok="1"}
@@ -2631,7 +2634,7 @@ function notifSheet(showSet){
   const lead=isLeader()?`<div class="pushbox"><label class="cb" style="margin:0"><input type="checkbox" data-act="lead-alerts" ${S.mine.leaderAlerts!==false?"checked":""}> <span><b>Leader alerts</b><br><span class="hint">Get a notification straight away when someone sends a prayer request, a shoutout to approve, or says they're interested in serving.</span></span></label></div>`:"";
   const types=S.pushOn?`<div class="pushbox"><p><b>What to notify me about</b></p>${NTYPES.map(([k,l])=>`<label class="cb" style="margin:0"><input type="checkbox" data-act="ntype" data-k="${k}" ${wantsN(k)?"checked":""}> ${l}</label>`).join("")}<p class="hint" style="margin:0">Reminders you set with the bell always come through.</p></div>`:"";
   openSheet(`<div class="nt-h"><h2>Notifications</h2>${S.pushOn?`<button class="nt-set" data-act="nset" aria-expanded="${!hide}">${hide?"Settings":"Done"}</button>`:""}</div>${hide?"":pushBox()+types}${lead}
-   <div class="nlist">${list.length?list.map(n=>`<a href="${esc(n.url||"#home")}" data-act="close" class="${(n.at||0)>seen?"new":""}"><b>${esc(n.title||"Next Level")}</b><small>${esc(ago(n.at))}</small>${n.body?`<p>${esc(n.body)}</p>`:""}</a>`).join(""):'<p class="empty">Nothing yet. Announcements and new events will show here.</p>'}</div>`,null,"notifs");
+   <div class="nlist">${list.length?list.map(n=>`<a href="${esc(inAppLink(n.url))}" data-act="close" class="${(n.at||0)>seen?"new":""}"><b>${esc(n.title||"Next Level")}</b><small>${esc(ago(n.at))}</small>${n.body?`<p>${esc(n.body)}</p>`:""}</a>`).join(""):'<p class="empty">Nothing yet. Announcements and new events will show here.</p>'}</div>`,null,"notifs");
   if(S.uid&&list.length&&(list[0].at||0)>seen){S.mine.seenAt=list[0].at;saveMine(true);updateBell()}}
 async function pushOn(){try{const r=await NP().enable();await refreshPush();if(r==="granted"){toast("Notifications on");try{await NP().test()}catch(e){}}else toast(r==="denied"?"Notifications blocked. You can allow them in your settings.":"Notifications not turned on")}catch(e){toast("Couldn't turn on notifications. Try again.")}if(S.sheetKind==="notifs")notifSheet(!!document.querySelector(".nt-set[aria-expanded=true]"))}
 let rq=0,lastScroll=0;
