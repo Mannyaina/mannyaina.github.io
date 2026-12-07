@@ -110,7 +110,7 @@ main{padding:18px 0 calc(env(safe-area-inset-bottom) + 110px)}
 .news .ic svg{width:18px;height:18px;stroke:var(--acc2);fill:none;stroke-width:2}
 .news b{display:block;font-size:15px}.news p{margin:2px 0 0;color:var(--muted);font-size:14px}.news small{color:var(--muted);font-size:12px}
 /* schedule */
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:10;background:var(--bg);padding:8px 0 12px;will-change:transform;transform:translate3d(0,0,0)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:10;background:var(--bg);padding:8px 0 12px;will-change:transform;transform:translate3d(0,0,0)}
 .days.snap{transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
 .day{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:10px 4px;text-align:center}
 .day small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
@@ -303,6 +303,24 @@ body.splash main{padding:0}
 .admbar{display:none;white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:40;background:var(--acc2);color:#1a1205;font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .admbar.on{display:block}
 .seg.one{grid-template-columns:minmax(0,1fr)}
+.sp .ph img,.sph img{width:100%;height:100%;object-fit:cover;display:block}
+.sph{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:4px 0 14px;display:grid;place-items:center;font-family:var(--display);font-weight:var(--dw);font-size:calc(44px * var(--ds))}
+.res{display:flex;flex-direction:column;gap:8px}
+.res a,.res span{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;font-weight:700}
+.res span{color:var(--muted);font-weight:600}
+.res a em{font-style:normal;color:var(--acc2);font-size:13px}
+.trav{display:flex;flex-direction:column;gap:10px}
+.trav .card{display:flex;gap:14px;align-items:flex-start}
+.trav .ic{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.trav svg{width:22px;height:22px;stroke:var(--acc2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trav b{display:block}.trav p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.conf{border-radius:24px;padding:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#000),color-mix(in srgb,var(--acc) 55%,#000));color:#fff}
+.conf h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls);font-size:calc(28px * var(--ds));margin-top:6px}
+.conf .k{color:rgba(255,255,255,.85)}
+.conf p{margin:6px 0 0;opacity:.92}
+.conf .btn{margin-top:14px;background:#fff;color:#111;border-color:#fff}
+.conf .btn[aria-disabled=true]{opacity:.7}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px;margin-top:14px;color:var(--muted)}
 @media(max-width:370px){.two,.pack{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:52px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero h1 em,.dayhead h2 em,.sech h2 .acc{font-style:normal}
@@ -335,6 +353,11 @@ body.splash main{padding:0}
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".8"/><circle cx="14.5" cy="14" r=".8"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></symbol>
 </svg>
 
@@ -393,14 +416,17 @@ body.splash main{padding:0}
     <div class="tiles">
       <a class="tile prepTile" data-sec="checklist" href="#prep" id="prepTile"><svg><use href="#i-star"/></svg><div style="flex:1"><b>Your checklist</b><span id="prepTileTxt"></span><div class="pbar"><i id="prepTileBar"></i></div></div></a>
       <a class="tile hot" data-sec="register" href="#tickets" id="tReg"><svg><use href="#i-pen"/></svg><div><b>Register</b><span>Free, two minutes</span></div></a>
-      <a class="tile" data-sec="pay" href="#tickets-pay"><svg><use href="#i-card"/></svg><div><b>Pay</b><span>In full or instalments</span></div></a>
+      <a class="tile" data-sec="pay" href="#tickets-pay"><svg><use href="#i-card"/></svg><div><b>Pay</b><span>£25 deposit secures your place</span></div></a>
       <a class="tile" data-sec="timetable" href="#schedule"><svg><use href="#i-cal"/></svg><div><b>Timetable</b><span>Four days, hour by hour</span></div></a>
       <a class="tile" data-sec="speakers" href="#speakers"><svg><use href="#i-mic"/></svg><div><b>Speakers</b><span>Who's ministering</span></div></a>
       <a class="tile prepTile" data-sec="room" href="#info-room" id="roomTile"><svg><use href="#i-home"/></svg><div style="flex:1"><b>My room</b><span id="roomTileTxt">Find your house and room</span></div></a>
+      <a class="tile" data-sec="travel" href="#info-travel"><svg><use href="#i-car"/></svg><div><b>Getting there</b><span>Car, train and lifts</span></div></a>
       <a class="tile" data-sec="locations" href="#info-places"><svg><use href="#i-pin"/></svg><div><b>Locations</b><span>Find your way around</span></div></a>
       <a class="tile" data-sec="bring" href="#info-pack"><svg><use href="#i-bag"/></svg><div><b>What to bring</b><span>Your packing list</span></div></a>
     </div>
   </div>
+
+  <div class="sec" data-sec="conference"><div class="conf" id="confCard"></div></div>
 
   <div class="sec" data-sec="updates">
     <div class="sech"><h2>Updates</h2></div>
@@ -491,7 +517,7 @@ body.splash main{padding:0}
     <div class="card">
       <div class="k" id="ebLine"></div>
       <div class="price" style="margin-top:6px"><strong id="priceNow"></strong><s id="priceWas"></s><span class="pill" id="ebPill" hidden>Early bird</span></div>
-      <p class="note" style="margin:6px 0 0">Covers accommodation, all meals and every session. Paid straight to the community account by bank transfer, so every penny goes to the retreat.</p>
+      <p class="note" style="margin:6px 0 0"><b style="color:var(--ink)">A £25 deposit secures your place.</b> Covers accommodation, all meals and every session. Paid straight to the community account by bank transfer, so every penny goes to the retreat.</p>
     </div>
     <label class="l" for="payRef">Your reference <small>(from registering)</small></label>
     <input id="payRef" placeholder="RC27-XXXX" autocapitalize="characters">
@@ -522,6 +548,10 @@ body.splash main{padding:0}
   <div class="sec" data-sec="room" id="info-room">
     <div class="sech"><h2>My room</h2></div>
     <div id="roomBox"></div>
+  </div>
+  <div class="sec" data-sec="travel" id="info-travel">
+    <div class="sech"><h2>Getting there</h2></div>
+    <div class="trav" id="trav"></div>
   </div>
   <div class="sec" data-sec="locations" id="info-places">
     <div class="sech"><h2>Locations</h2><a id="mapLink" href="#" target="_blank" rel="noopener">Directions →</a></div>
@@ -567,20 +597,28 @@ const CONFIG = {
   name: 'Recharge 2027',
   short: 'Recharge',
   kicker: 'Young adults retreat · 18+',
-  tagline: 'Four days to rest, worship, reset and return recharged.',
-  startDate: '2027-08-19',             // Day 1 (Thursday). Sample date – change me
+  tagline: 'Five days to rest, worship, reset and return recharged.',
+  startDate: '2027-08-18',             // Day 1 – Wednesday 18 August 2027 (camp runs 18–22 August)
   venue: 'Venue to be announced',
   address: 'Full address and parking info will go here',
   mapsQuery: '',                       // e.g. 'Royal Masonic School Bushey'
   accent: '#ff5a3c', accent2: '#ffc04d', // brand colours
   font: 'Unbounded',                  // headline font – see FONTS below, or pick one in the app with the Aa button
   sheetUrl: '',                        // Google Apps Script web app URL – empty = preview mode
-  bank: { accountName: 'Next Level', sortCode: '00-00-00', accountNumber: '00000000', bankName: '' }, // community account – placeholders
-  bankPayLink: '',                     // PASTE THE COMMUNITY ACCOUNT PAYMENT LINK HERE – the 'Pay with the payment link' button switches on
+  /* PAYMENTS – who the money goes to. payTo: 'nextLevel' or 'backup'. Empty sort code = details shown as "coming soon". */
+  payTo: 'nextLevel',
+  accounts: {
+    nextLevel: { accountName: 'Next Level', sortCode: '', accountNumber: '', bankName: '', payLink: '' },
+    backup:    { accountName: '', sortCode: '', accountNumber: '', bankName: '', payLink: '' }   // Plan B – added only if we switch to it
+  },
   groups: ['Next Level', 'Level Up', 'House of Praise', 'Guest / other church'],
-  fullPrice: 180, earlyPrice: 150, earlyBirdEnds: '2027-02-28',
-  depositAmount: 50, monthlyCount: 4, finalDeadline: 'by July 2027',
-  roomsReleased: true,                 // false until rooms are allocated; true shows the My room lookup
+  fullPrice: 250,                      // total price
+  depositAmount: 25,                   // secures your place
+  plans: [                             // the monthly plan you get depends on when you pay your deposit
+    {until: '2026-12-31', months: 6, label: 'Early bird'},   // deposit by 31 Dec: 6 × £37.50
+    {until: '2027-02-28', months: 4, label: 'Monthly'}       // deposit in Jan or Feb: 4 × £56.25
+  ],
+  roomsReleased: false,                 // false until rooms are allocated; true shows the My room lookup
   roomsFrom: 'early August',           // shown while rooms are still being allocated
   /* SECTIONS: true = show, false = hide. If the sheet is connected, the "App settings" tab overrides these. */
   show: {
@@ -589,9 +627,11 @@ const CONFIG = {
     countdown: true,   // countdown timers
     register: true,    // registration form
     pay: true,         // payments
-    timetable: true,   // timetable tab
-    live: true,        // Right now / Up next on home
-    speakers: true,    // speakers tab
+    timetable: false,  // timetable tab – switch on closer to camp
+    live: false,       // Right now / Up next on home – switch on with the timetable
+    speakers: false,   // speakers tab – switch on once speakers are confirmed
+    travel: true,      // Getting there
+    conference: true,  // Winter Conference card on home
     room: true,        // My room
     locations: true,   // venue and site locations
     bring: true,       // what to bring / packing list
@@ -602,6 +642,7 @@ const CONFIG = {
     fonts: false,      // the Aa font button (organisers only)
     livePreview: false // the Preview live mode switch
   },
+  conference: { name: 'Recharge Winter Conference', when: 'Saturday 20 February 2027', blurb: 'One day to recharge before summer. Tickets on Eventbrite.', link: '' }, // paste the Eventbrite link
   chatLink: '',                       // WhatsApp / group chat invite link
   sos: 'Find a team member in a lanyard, or go to the Welcome desk. Emergencies: call 999, then the duty leader on 07700 900000.'
 };
@@ -613,13 +654,26 @@ const LOCATIONS = [
   {id: 'lounge', name: 'The lounge', note: 'Chill space, snacks, prayer corner', c: '#c9a7ff'},
   {id: 'desk', name: 'Welcome desk', note: 'Check-in, lost property, first aid', c: '#f6f2ea'}
 ];
+/* SPEAKERS – photo: a file in the speakers folder (e.g. 'speakers/tayo-moyo.jpg') or a web link.
+   bio: use a blank line between paragraphs. resources: slides/notes for their session.
+   'from' (optional) keeps a resource hidden until that date, e.g. the day they preach. */
 const SPEAKERS = [
-  {id: 'host', name: 'Host pastors', role: 'Welcome and closing', bio: 'Replace with your hosts’ names, photo initials and a short bio.', c: '#ff5a3c'},
-  {id: 'main', name: 'Main speaker', role: 'Evening sessions', bio: 'Replace with your guest speaker’s name and a two-line bio.', c: '#ffc04d'},
-  {id: 'worship', name: 'Worship team', role: 'Every morning and night', bio: 'Replace with your worship leaders.', c: '#8ad1ff'},
-  {id: 'workshop', name: 'Workshop hosts', role: 'Afternoon breakouts', bio: 'Replace with each host and their topic.', c: '#59d68f'},
-  {id: 'panel', name: 'Panel guests', role: 'Saturday panel', bio: 'Replace with your panellists.', c: '#c9a7ff'},
-  {id: 'team', name: 'Leadership team', role: 'Here all weekend', bio: 'Your go-to people for anything.', c: '#f6f2ea'}
+  {id: 'host', name: 'Pastor Tayo & Pastor Moyo Olotu', role: 'Host pastors', photo: '', c: '#ff5a3c',
+   bio: 'Bio coming soon.',
+   resources: [ /* {label: 'Sunday slides', url: 'https://…', from: '2027-08-22'} */ ]},
+  {id: 'main', name: 'Guest speaker', role: 'To be announced', photo: '', c: '#ffc04d', bio: 'Announced soon.', resources: []},
+  {id: 'worship', name: 'Worship team', role: 'Every morning and night', photo: '', c: '#8ad1ff', bio: 'Announced soon.', resources: []},
+  {id: 'workshop', name: 'Workshop hosts', role: 'Afternoon breakouts', photo: '', c: '#59d68f', bio: 'Announced soon.', resources: []},
+  {id: 'panel', name: 'Panel guests', role: 'Panel discussion', photo: '', c: '#c9a7ff', bio: 'Announced soon.', resources: []},
+  {id: 'team', name: 'Leadership team', role: 'Here all week', photo: '', c: '#f6f2ea', bio: 'Your go-to people for anything.', resources: []}
+];
+/* GETTING THERE – icon, title, text */
+const TRAVEL = [
+  ['i-clock', 'Arriving', 'Camp starts on Wednesday 18 August. Arrival times will be confirmed with the venue.'],
+  ['i-car', 'By car', 'Parking details and the postcode will be shared once the venue is confirmed.'],
+  ['i-train', 'By train', 'Nearest station and how to get from there to the venue: coming soon.'],
+  ['i-bus', 'Church transport', 'If we run a minibus or coach from House of Praise, you\u2019ll be able to book a seat here.'],
+  ['i-users', 'Lift share', 'Driving with space, or need a lift? Post in the group chat and we\u2019ll help match you up.']
 ];
 /* type: worship | session | meal | social | free | travel */
 const DAYS = [
@@ -647,6 +701,14 @@ const DAYS = [
     ['15:45', '18:30', 'Free time', 'free', 'field', '', ''],
     ['19:00', '21:00', 'Themed dinner', 'social', 'dining', '', 'Dress code shared on the day.'],
     ['21:00', '23:00', 'Bonfire and testimony night', 'social', 'field', 'team', '']]},
+  {theme: 'Together', blurb: 'Stronger together.', s: [
+    ['08:00', '09:00', 'Breakfast', 'meal', 'dining', '', ''],
+    ['09:30', '10:30', 'Morning worship', 'worship', 'hall', 'worship', ''],
+    ['10:45', '12:30', 'Session three', 'session', 'hall', 'main', ''],
+    ['12:45', '13:45', 'Lunch', 'meal', 'dining', '', ''],
+    ['14:00', '17:30', 'Team games and free time', 'free', 'field', 'team', ''],
+    ['18:00', '19:30', 'Dinner', 'meal', 'dining', '', ''],
+    ['20:00', '22:30', 'Night of worship', 'worship', 'hall', 'worship', '']]},
   {theme: 'Home', blurb: 'Sent out recharged.', s: [
     ['08:00', '09:00', 'Breakfast and pack up', 'meal', 'dining', '', 'Rooms empty by 10am please.'],
     ['10:00', '12:00', 'Closing service', 'worship', 'hall', 'host', 'Commissioning and prayer.'],
@@ -655,17 +717,18 @@ const DAYS = [
 ];
 const TYPES = {worship: ['Worship', '#ff5a3c'], session: ['Session', '#ffc04d'], meal: ['Food', '#8ad1ff'], social: ['Social', '#c9a7ff'], free: ['Free time', '#59d68f'], travel: ['Logistics', '#a3a0ad']};
 const NEWS = [
-  ['i-bell', 'Registration is open', 'Register for free now, then pay in full or in instalments.', 'Pinned'],
-  ['i-card', 'Pay by bank transfer', 'No card fees, so everything goes to the retreat. Use your reference when you pay.', 'New'],
-  ['i-star', 'Early bird pricing', 'Save £30 when you pay before the early bird deadline.', 'This month'],
-  ['i-mic', 'Speakers announced soon', 'Keep an eye on this page and on Instagram.', 'Coming up']
+  ['i-bell', 'Registration is open', 'Register for free, then pay your £25 deposit to secure your place.', 'Pinned'],
+  ['i-star', 'Early bird: deposit by 31 December', 'Pay your £25 deposit by the end of December and the rest is just £37.50 a month.', 'This month'],
+  ['i-card', 'Pay by bank transfer', 'No card fees, so everything goes to the retreat. Use your reference when you pay.', 'Info'],
+  ['i-mic', 'Speakers and timetable coming soon', 'We\u2019ll add them here closer to camp.', 'Coming up']
 ];
 const FAQ = [
   ['Who can come?', 'Young adults aged 18 and over. Friends from other churches are very welcome.'],
-  ['Do I have to pay when I register?', 'No. Registering is free. Pay whenever you’re ready before the deadline, in full or in instalments.'],
-  ['Can I pay in instalments?', 'Yes. Pay a deposit now, then the rest in monthly bank transfers. The Pay tab shows exactly how much and when.'],
+  ['How much is it?', '£250 for the whole camp. Your place is secured with a £25 deposit, then you pay the rest monthly or all at once.'],
+  ['Do I have to pay when I register?', 'Registering is free, but your place is only secured once your £25 deposit is paid.'],
+  ['Can I pay in instalments?', 'Yes. Pay your £25 deposit by 31 December and the remaining £225 is 6 monthly payments of £37.50. Pay your deposit in January or February and it’s 4 monthly payments of £56.25. The Pay tab shows exactly how much and when.'],
   ['How do I pay?', 'By bank transfer straight to the community account. Always use your Recharge reference so we can match it to you.'],
-  ['What’s included?', 'Your bed for three nights, all meals from Thursday dinner to Sunday lunch, and every session.'],
+  ['What’s included?', 'Your bed for four nights, all meals from Wednesday dinner to Sunday lunch, and every session.'],
   ['How do rooms work?', 'Rooms are shared and split by gender, and the team allocates everyone. Once rooms are released you’ll see your house and room under My room, using your reference and surname.'],
   ['Can I choose who I share with?', 'Not this year. The team allocates rooms so everyone gets to meet new people.'],
   ['Can I arrive late or leave early?', 'Yes, just tell the team in advance so we know you’re safe.'],
@@ -722,7 +785,7 @@ function openFonts() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; applyFont(b.dataset.font); document.querySelectorAll('[data-font]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 
 /* header + hero */
-const dateRange = `${dayDate(0).getDate()}–${dayDate(3).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
+const dateRange = `${dayDate(0).getDate()}–${dayDate(DAYS.length - 1).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
 $('#hName').textContent = CONFIG.name; $('#hSub').textContent = dateRange;
 $('#heroKick').textContent = CONFIG.kicker;
 $('#heroTitle').innerHTML = `${esc(CONFIG.short)}<em>.</em>`;
@@ -767,7 +830,7 @@ $('#news').innerHTML = NEWS.map(n => `<div class="card"><div class="ic"><svg><us
 /* schedule */
 let curDay = 0, filter = 'all';
 const mine = new Set(store.get('mine').split('|').filter(Boolean));
-function pickDefaultDay() { const n = now(); for (let i = 0; i < 4; i++) { if (n < at(i, '23:59')) { curDay = n >= at(0, '00:00') ? i : 0; return; } } curDay = 3; }
+function pickDefaultDay() { const n = now(); for (let i = 0; i < DAYS.length; i++) { if (n < at(i, '23:59')) { curDay = n >= at(0, '00:00') ? i : 0; return; } } curDay = DAYS.length - 1; }
 function renderSchedule() {
   $('#dayTabs').innerHTML = DAYS.map((d, i) => `<button class="day" role="tab" aria-selected="${i === curDay}" data-i="${i}"><small>${dayDate(i).toLocaleDateString('en-GB', {weekday: 'short'}).toUpperCase()}</small><b>${dayDate(i).getDate()}</b><i>${esc(d.theme)}</i></button>`).join('');
   const d = DAYS[curDay];
@@ -793,12 +856,19 @@ $('#timeline').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.ke
 
 /* speakers */
 const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-$('#spk').innerHTML = SPEAKERS.map(s => `<button class="sp" data-sp="${s.id}"><div class="ph" style="background:${s.c}22;color:${s.c}">${esc(initials(s.name))}</div><div class="bd"><b>${esc(s.name)}</b><span>${esc(s.role)}</span></div></button>`).join('');
+const face = (s, cls) => s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">` : esc(initials(s.name));
+$('#spk').innerHTML = SPEAKERS.map(s => `<button class="sp" data-sp="${s.id}"><div class="ph" style="background:${s.c}22;color:${s.c}">${face(s)}</div><div class="bd"><b>${esc(s.name)}</b><span>${esc(s.role)}</span></div></button>`).join('');
 $('#spk').addEventListener('click', e => {
   const b = e.target.closest('[data-sp]'); if (!b) return;
   const s = spkBy(b.dataset.sp);
-  const their = sessions.filter(x => x.spk === s.id);
-  openSheet(`<div class="k">${esc(s.role)}</div><h3 id="shTitle" style="margin-top:6px">${esc(s.name)}</h3><p style="color:#d6d1c8">${esc(s.bio)}</p>${their.length ? `<div class="k" style="margin:18px 0 8px">Their sessions</div>` + their.map(x => `<div class="card" style="margin-top:8px"><div class="next" style="margin:0"><div class="tm">${dayDate(x.day).toLocaleDateString('en-GB', {weekday: 'short'})} ${fmt12(x.start)}</div><div><h4>${esc(x.title)}</h4><p>${esc(locBy(x.loc)?.name || '')}</p></div></div></div>`).join('') : ''}<button class="btn full" style="margin-top:18px" data-close>Close</button>`);
+  const their = on('timetable') ? sessions.filter(x => x.spk === s.id) : [];
+  const bio = String(s.bio || '').split(/\n\s*\n/).map(p => `<p style="color:#d6d1c8;margin:0 0 10px">${esc(p)}</p>`).join('');
+  const res = (s.resources || []).map(r => {
+    const from = r.from ? new Date(r.from + 'T00:00:00') : null;
+    if (from && new Date() < from) return `<span><span style="display:flex;gap:10px;align-items:center;border:0;padding:0;background:none"><svg width="20" height="20" style="stroke:currentColor;fill:none;stroke-width:1.8"><use href="#i-doc"/></svg>${esc(r.label)}</span><em style="font-style:normal;font-size:13px">From ${from.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}</em></span>`;
+    return `<a href="${esc(r.url)}" target="_blank" rel="noopener"><span style="display:flex;gap:10px;align-items:center;border:0;padding:0;background:none;color:var(--ink);font-weight:700"><svg width="20" height="20" style="stroke:var(--acc2);fill:none;stroke-width:1.8"><use href="#i-doc"/></svg>${esc(r.label)}</span><em>Open</em></a>`;
+  }).join('');
+  openSheet(`<div class="sph" style="background:${s.c}22;color:${s.c}">${face(s)}</div><div class="k">${esc(s.role)}</div><h3 id="shTitle" style="margin:6px 0 12px">${esc(s.name)}</h3>${bio}${their.length ? `<div class="k" style="margin:18px 0 8px">Their sessions</div>` + their.map(x => `<div class="card" style="margin-top:8px"><div class="next" style="margin:0"><div class="tm">${dayDate(x.day).toLocaleDateString('en-GB', {weekday: 'short'})} ${fmt12(x.start)}</div><div><h4>${esc(x.title)}</h4><p>${esc(locBy(x.loc)?.name || '')}</p></div></div></div>`).join('') : ''}${res ? `<div class="k" style="margin:18px 0 8px">Slides and notes</div><div class="res">${res}</div>` : ''}<button class="btn full" style="margin-top:18px" data-close>Close</button>`);
 });
 function openSheet(html) { $('#sheetIn').innerHTML = '<div class="grab"></div>' + html; $('#sheet').classList.add('on'); const i = $('#sheetIn'); i.setAttribute('tabindex', '-1'); i.scrollTop = 0; i.focus({preventScroll: true}); }
 function closeSheet() { $('#sheet').classList.remove('on'); }
@@ -809,6 +879,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 $('#sosText').textContent = CONFIG.sos;
 $('#venueName').textContent = CONFIG.venue; $('#venueAddr').textContent = CONFIG.address;
 if (CONFIG.mapsQuery) $('#mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.mapsQuery); else $('#mapLink').style.display = 'none';
+$('#trav').innerHTML = TRAVEL.map(t => `<div class="card"><div class="ic"><svg><use href="#${t[0]}"/></svg></div><div><b>${esc(t[1])}</b><p>${esc(t[2])}</p></div></div>`).join('') + (CONFIG.mapsQuery ? `<a class="btn pri full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONFIG.mapsQuery)}">Get directions</a>` : '');
+{ const c = CONFIG.conference; $('#confCard').innerHTML = `<div class="k">Also from Recharge</div><h3>${esc(c.name)}</h3><p><b>${esc(c.when)}</b></p><p>${esc(c.blurb)}</p>${c.link ? `<a class="btn" target="_blank" rel="noopener" href="${esc(c.link)}">Get tickets on Eventbrite</a>` : `<a class="btn" aria-disabled="true">Tickets coming soon</a>`}`; }
 $('#locs').innerHTML = LOCATIONS.map((l, i) => `<div class="card loc"><div class="n" style="background:${l.c}">${i + 1}</div><div><b>${esc(l.name)}</b><p>${esc(l.note)}</p></div></div>`).join('');
 $('#faq').innerHTML = FAQ.map(f => `<details class="acc-i"><summary>${esc(f[0])}</summary><div>${esc(f[1])}</div></details>`).join('');
 const packed = new Set(store.get('pack').split('|').filter(Boolean));
@@ -860,12 +932,20 @@ $('#regAgain').addEventListener('click', () => { form.reset(); step = 0; showSte
 if (store.get('ref')) showDone();
 
 /* tickets: pay */
-const early = new Date() <= new Date(CONFIG.earlyBirdEnds + 'T23:59:59');
-const price = early ? CONFIG.earlyPrice : CONFIG.fullPrice, tier = early ? 'Early' : 'Standard';
+const price = CONFIG.fullPrice;
+const acct = () => CONFIG.accounts[CONFIG.payTo] || CONFIG.accounts.nextLevel;
+const acctReady = () => !!(acct().sortCode && acct().accountNumber);
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const curMPlan = CONFIG.plans.find(p => todayISO() <= p.until) || null;
+const early = !!curMPlan && curMPlan === CONFIG.plans[0];
+const monthly = curMPlan ? (price - CONFIG.depositAmount) / curMPlan.months : 0;
+const monthNames = n => { const d = new Date(); d.setDate(1); const out = []; for (let i = 0; i < n; i++) { d.setMonth(d.getMonth() + 1); out.push(new Date(d)); } return out; };
 $('#priceNow').textContent = gbp(price);
-if (early) { $('#priceWas').textContent = gbp(CONFIG.fullPrice); $('#ebPill').hidden = false; $('#ebLine').textContent = 'Early bird until ' + new Date(CONFIG.earlyBirdEnds + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long'}); } else $('#ebLine').textContent = 'Your place';
-const monthly = (price - CONFIG.depositAmount) / CONFIG.monthlyCount;
-const plans = [['full', 'Pay in full', 'One transfer and you’re sorted.', gbp(price)], ['deposit', 'Deposit + monthly', `${gbp(CONFIG.depositAmount)} now, then ${CONFIG.monthlyCount} monthly transfers of ${gbp(monthly)}.`, gbp(CONFIG.depositAmount) + ' now']];
+$('#ebLine').textContent = early ? 'Early bird · deposit by 31 December' : 'Your place';
+$('#ebPill').hidden = !early;
+const plans = curMPlan
+  ? [['deposit', 'Deposit + monthly', (() => { const m = monthNames(curMPlan.months); return `${gbp(CONFIG.depositAmount)} now to secure your place, then ${curMPlan.months} monthly payments of ${gbp(monthly)} (${m[0].toLocaleDateString('en-GB', {month: 'short'})}–${m[m.length - 1].toLocaleDateString('en-GB', {month: 'short', year: 'numeric'})}).`; })(), gbp(CONFIG.depositAmount)], ['full', 'Pay in full', 'One transfer of £250 and you’re sorted.', gbp(price)]]
+  : [['full', 'Pay in full', 'Monthly plans have closed. Pay the full amount, or speak to the team if you need help.', gbp(price)]];
 $('#plans').innerHTML = plans.map((p, i) => `<label class="plan"><input type="radio" name="plan" value="${p[0]}" ${i ? '' : 'checked'}><div><b>${p[1]}</b><span>${p[2]}</span></div><em>${p[3]}</em></label>`).join('');
 $('#payRef').value = store.get('ref');
 const curPlan = () => document.querySelector('input[name=plan]:checked').value;
@@ -874,23 +954,24 @@ const cleanRef = () => $('#payRef').value.trim().toUpperCase().replace(/[^A-Z0-9
 function renderBank() {
   const ref = cleanRef();
   if (curPlan() === 'deposit') {
-    const rows = [['Today', 'Deposit', CONFIG.depositAmount]];
-    const d = new Date(); d.setDate(1);
-    for (let i = 0; i < CONFIG.monthlyCount; i++) { d.setMonth(d.getMonth() + 1); rows.push([d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), 'Instalment ' + (i + 1), monthly]); }
-    $('#schedBox').innerHTML = `<div class="sched">${rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span><b>${gbp(r[2])}</b></div>`).join('')}</div><p class="note" style="margin:8px 2px 0">Tip: set up a standing order in your banking app for the monthly payments.</p>`;
+    const rows = [['Today', 'Deposit · secures your place', CONFIG.depositAmount]];
+    monthNames(curMPlan.months).forEach((d, i) => rows.push([d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), 'Payment ' + (i + 1) + ' of ' + curMPlan.months, monthly]));
+    rows.push(['Total', '', price]);
+    $('#schedBox').innerHTML = (early ? `<div class="okbox" style="margin:0 0 12px"><b>Early bird price</b><div class="note">Pay your deposit by 31 December and the rest is just ${gbp(monthly)} a month. From January it\u2019s ${gbp((price - CONFIG.depositAmount) / CONFIG.plans[1].months)} a month.</div></div>` : '') + `<div class="sched">${rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span><b>${gbp(r[2])}</b></div>`).join('')}</div><p class="note" style="margin:8px 2px 0">Tip: set up a standing order in your banking app for the monthly payments.</p>`;
   } else $('#schedBox').innerHTML = '';
-  const b = CONFIG.bank;
+  const b = acct();
   const line = (label, val, key) => `<div class="ln"><div><small>${label}</small><b>${esc(val)}</b></div><button class="cp" data-copy="${esc(val)}" aria-label="Copy ${label}">Copy</button></div>`;
-  $('#bank').innerHTML = `<div class="amt"><span class="k">Send now</span><strong>${gbp(dueNow())}</strong></div>${line('Account name', b.accountName)}${line('Sort code', b.sortCode)}${line('Account number', b.accountNumber)}${line('Reference', ref || 'Register first to get one')}${b.bankName ? `<div class="note" style="color:#6c6874;margin-top:6px">${esc(b.bankName)}</div>` : ''}`;
+  $('#bank').innerHTML = acctReady() ? `<div class="amt"><span class="k">Send now</span><strong>${gbp(dueNow())}</strong></div>${line('Account name', b.accountName)}${line('Sort code', b.sortCode)}${line('Account number', b.accountNumber)}${line('Reference', ref || 'Register first to get one')}${b.bankName ? `<div class="note" style="color:#6c6874;margin-top:6px">${esc(b.bankName)}</div>` : ''}` : `<div class="amt"><span class="k">To pay now</span><strong>${gbp(dueNow())}</strong></div><div style="color:#55505e;font-size:15px">Account details are being finalised and will appear here very soon. Register now so you're ready.</div>`;
+  $('#sentBtn').hidden = !acctReady() && !b.payLink;
   $('#linkAmt').textContent = '· ' + gbp(dueNow());
-  if (CONFIG.bankPayLink) { $('#bankApp').href = CONFIG.bankPayLink; $('#bankApp').removeAttribute('aria-disabled'); $('#linkNote').innerHTML = `Takes you straight to the community account. Pay <b>${gbp(dueNow())}</b> and put <b>${esc(ref || 'your reference')}</b> as the reference.`; }
+  if (b.payLink) { $('#bankApp').href = b.payLink; $('#bankApp').removeAttribute('aria-disabled'); $('#linkNote').innerHTML = `Takes you straight to the community account. Pay <b>${gbp(dueNow())}</b> and put <b>${esc(ref || 'your reference')}</b> as the reference.`; }
   else { $('#bankApp').removeAttribute('href'); $('#bankApp').setAttribute('aria-disabled', 'true'); $('#linkNote').textContent = 'Payment link coming soon. For now, use the bank details below.'; }
   const st = store.get('paidInfo');
   $('#sentBox').innerHTML = st ? `<div class="okbox"><b>Thanks, we've got your note.</b><div class="note">You told us you sent ${esc(st)}. We'll confirm once it shows in the account.</div></div>` : '';
   $('#sentBtn').textContent = st ? 'I’ve sent another payment' : 'I’ve sent the payment';
 }
 $('#plans').addEventListener('change', () => { $('#payErr').textContent = ''; renderBank(); });
-$('#bankApp').addEventListener('click', e => { if (!CONFIG.bankPayLink) { e.preventDefault(); $('#linkNote').textContent = 'The payment link isn\u2019t live yet. Please use the bank details below for now.'; } });
+$('#bankApp').addEventListener('click', e => { if (!acct().payLink) { e.preventDefault(); $('#linkNote').textContent = 'The payment link isn\u2019t live yet. Please use the bank details below for now.'; } });
 $('#payRef').addEventListener('input', renderBank);
 $('#bank').addEventListener('click', async e => {
   const c = e.target.closest('[data-copy]'); if (!c) return;
@@ -904,7 +985,7 @@ $('#sentBtn').addEventListener('click', async () => {
   const what = `${gbp(dueNow())} (${curPlan() === 'full' ? 'full payment' : 'deposit or instalment'})`;
   $('#sentBtn').disabled = true;
   try {
-    if (CONFIG.sheetUrl) await fetch(CONFIG.sheetUrl, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({action: 'payment', Ref: ref, plan: curPlan() === 'full' ? 'Pay in full' : 'Deposit + monthly', amount: String(dueNow())})});
+    if (CONFIG.sheetUrl) await fetch(CONFIG.sheetUrl, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({action: 'payment', Ref: ref, plan: curPlan() === 'full' ? 'Pay in full' : `Deposit + ${curMPlan ? curMPlan.months : ''} monthly`, amount: String(dueNow())})});
     store.set('paid', '1'); store.set('paidInfo', what); renderBank(); renderPrep();
   } catch { $('#payErr').textContent = 'That didn’t send. Check your connection and try again.'; }
   finally { $('#sentBtn').disabled = false; }
@@ -926,9 +1007,9 @@ const PREP = [
   {id: 'reg', title: 'Register your place', sub: () => store.get('ref') ? 'Done · ' + store.get('ref') : 'Free, about two minutes',
    done: () => !!store.get('ref'),
    body: () => store.get('ref') ? `You're registered. Your reference is <b>${esc(store.get('ref'))}</b>.` : `Tell us who you are, your room preferences and anything we need to know to look after you.<div class="row"><a class="btn pri" href="#tickets">Register now</a></div>`},
-  {id: 'pay', title: 'Pay for your place', sub: () => store.get('paid') ? 'Payment sent, awaiting confirmation' : `${gbp(price)}${early ? ' early bird' : ''} · bank transfer, full or monthly`,
+  {id: 'pay', title: 'Pay your deposit', sub: () => store.get('paid') ? 'Payment sent, awaiting confirmation' : `£25 secures your place · £250 in total`,
    done: () => !!store.get('paid'),
-   body: () => `Pay in full, or a ${gbp(CONFIG.depositAmount)} deposit and the rest monthly, by bank transfer straight to the community account. No fees.<div class="row"><a class="btn pri" href="#tickets-pay">Pay now</a><button class="btn" data-mark="paid">${store.get('paid') ? 'Undo' : 'I’ve paid'}</button></div>`},
+   body: () => `Your place is secured once your ${gbp(CONFIG.depositAmount)} deposit is paid. ${early ? `Pay it by 31 December and the rest is just ${gbp(monthly)} a month.` : curMPlan ? `The rest is ${gbp(monthly)} a month.` : ''} Bank transfer straight to the community account, no fees.<div class="row"><a class="btn pri" href="#tickets-pay">Pay now</a><button class="btn" data-mark="paid">${store.get('paid') ? 'Undo' : 'I’ve paid'}</button></div>`},
   {id: 'pack', title: 'Pack your bag', sub: () => `${packed.size} of ${PACK.length} packed`,
    done: () => packed.size >= PACK.length || !!store.get('packDone'),
    body: () => `Your packing list ticks off as you go and saves on your phone.<div class="row"><a class="btn pri" href="#info-pack">Open packing list</a><button class="btn" data-mark="packDone">${store.get('packDone') ? 'Undo' : 'All packed'}</button></div>`},
@@ -938,9 +1019,9 @@ const PREP = [
   {id: 'chat', title: 'Join the group chat', sub: () => store.get('chat') ? 'Joined' : 'Updates, lifts and room news',
    done: () => !!store.get('chat'),
    body: () => `All the last-minute updates go here first.<div class="row">${CONFIG.chatLink ? `<a class="btn pri" target="_blank" rel="noopener" href="${esc(CONFIG.chatLink)}" data-mark-link="chat">Join on WhatsApp</a>` : `<span class="note">Chat link coming soon.</span>`}<button class="btn" data-mark="chat">${store.get('chat') ? 'Undo' : 'I’ve joined'}</button></div>`},
-  {id: 'travel', title: 'Check the venue and travel', sub: () => CONFIG.venue,
+  {id: 'travel', title: 'Plan how you\u2019re getting there', sub: () => CONFIG.venue,
    done: () => !!store.get('travel'),
-   body: () => `<b>${esc(CONFIG.venue)}</b><br>${esc(CONFIG.address)}<br>Arrival from ${fmt12(DAYS[0].s[0][0])} on ${dayDate(0).toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})}.<div class="row">${CONFIG.mapsQuery ? `<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}">Directions</a>` : ''}<a class="btn" href="#info-places">Site locations</a><button class="btn pri" data-mark="travel">${store.get('travel') ? 'Undo' : 'Got it'}</button></div>`}
+   body: () => `<b>${esc(CONFIG.venue)}</b><br>${esc(CONFIG.address)}<br>Arrival from ${fmt12(DAYS[0].s[0][0])} on ${dayDate(0).toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})}.<div class="row">${CONFIG.mapsQuery ? `<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}">Directions</a>` : ''}<a class="btn" href="#info-travel">Getting there</a><button class="btn pri" data-mark="travel">${store.get('travel') ? 'Undo' : 'Got it'}</button></div>`}
 ];
 let openStep = null;
 function prepDone() { return activePrep().filter(p => p.done()).length; }
@@ -1025,6 +1106,8 @@ const SECTIONS = [
   ['rules', 'House rules', 'Rules list and checklist step'],
   ['chat', 'Group chat', 'The Join the group chat checklist step'],
   ['updates', 'Updates', 'News cards on the home screen'],
+  ['travel', 'Getting there', 'Travel info, its home tile and checklist link'],
+  ['conference', 'Winter Conference', 'The conference card on the home screen'],
   ['fonts', 'Font button', 'The Aa button in the top bar'],
   ['livePreview', 'Preview live mode', 'The test switch at the bottom of Info']
 ];
@@ -1033,7 +1116,7 @@ try { const c = JSON.parse(localStorage.getItem('rt-settings') || 'null'); if (c
 let PREVIEW = null;
 try { const pv = JSON.parse(localStorage.getItem('rt-preview') || 'null'); if (pv) PREVIEW = pv; } catch {}
 const on = k => (PREVIEW && k in PREVIEW ? PREVIEW[k] : SHOW[k]) !== false;
-const STEP_SEC = {reg: 'register', pay: 'pay', pack: 'bring', rules: 'rules', chat: 'chat', travel: 'locations'};
+const STEP_SEC = {reg: 'register', pay: 'pay', pack: 'bring', rules: 'rules', chat: 'chat', travel: 'travel'};
 function applySections() {
   document.querySelectorAll('[data-sec]').forEach(el => {
     const k = el.dataset.sec;
