@@ -321,6 +321,14 @@ body.splash main{padding:0}
 .conf .btn{margin-top:14px;background:#fff;color:#111;border-color:#fff}
 .conf .btn[aria-disabled=true]{opacity:.7}
 .soon{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:16px;margin-top:14px;color:var(--muted)}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);z-index:25;transform:translate(-50%,-80px);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+.ptr .sp{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent}
+.ptr.busy .sp{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 66px);z-index:45;display:none;align-items:center;gap:10px;background:var(--acc2);color:#1a1205;font-weight:800;font-size:14px;padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+.upd.on{display:flex}
+.upd button{background:#1a1205;color:var(--acc2);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 66px);z-index:45;background:var(--ok);color:#0b1a10;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:in .3s ease both}
 @media(max-width:370px){.two,.pack{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:52px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero h1 em,.dayhead h2 em,.sech h2 .acc{font-style:normal}
@@ -578,6 +586,8 @@ body.splash main{padding:0}
   </div>
 </section>
 </main>
+<div class="ptr" id="ptr" aria-hidden="true"><span class="sp"></span><span id="ptrTxt">Pull to refresh</span></div>
+<div class="upd" id="upd" role="status"><span>New update ready</span><button id="updBtn">Refresh</button></div>
 <button class="admbar" id="admBar">Organiser preview · edit</button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="sheetIn"></div></div>
@@ -591,6 +601,7 @@ body.splash main{padding:0}
 </div></nav>
 
 <script>
+const APP_VERSION = '2026-12-07.2';   // bumped on every update; version.json must match
 {
 /* =================== SETTINGS: edit everything here =================== */
 const CONFIG = {
@@ -1161,6 +1172,50 @@ document.addEventListener('click', e => {
 /* organisers: tap the logo in the top bar 5 times, or open the link with #organiser */
 let taps = 0, tapT = 0;
 document.querySelector('header .logo').addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1200); if (taps >= 5) { taps = 0; openAdmin(); } });
+
+
+/* ---------- staying up to date ---------- */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function hardReload() {
+  try { sessionStorage.setItem('rt-justUpdated', '1'); } catch {}
+  location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+}
+function busyFilling() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+  return $('#v-tickets').classList.contains('on') && !$('#regWrap').hidden && [...$('#regForm').elements].some(el => el.value && el.type !== 'radio' && el.type !== 'checkbox' && el.tagName !== 'BUTTON');
+}
+let checking = false;
+async function checkForUpdate(force) {
+  if (checking) return; checking = true;
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'});
+    const v = (await r.json()).v;
+    if (v && v !== APP_VERSION) { if (force || !busyFilling()) hardReload(); else $('#upd').classList.add('on'); }
+  } catch {} finally { checking = false; }
+  if (typeof loadSettings === 'function') loadSettings();
+}
+$('#updBtn').addEventListener('click', hardReload);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(false); });
+window.addEventListener('focus', () => checkForUpdate(false));
+setInterval(() => { if (document.visibilityState === 'visible') checkForUpdate(false); }, 5 * 60 * 1000);
+setTimeout(() => checkForUpdate(false), 1500);
+try { if (sessionStorage.getItem('rt-justUpdated')) { sessionStorage.removeItem('rt-justUpdated'); const t = document.createElement('div'); t.className = 'toast'; t.textContent = 'Up to date'; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); history.replaceState(null, '', location.pathname + location.hash); } } catch {}
+
+/* pull down to refresh – home-screen app only (browsers already have their own) */
+if (standalone) {
+  const ptr = $('#ptr'), txt = $('#ptrTxt'), TH = 75;
+  let y0 = null, pull = 0, busy = false;
+  const can = () => !busy && window.scrollY <= 0 && !$('#sheet').classList.contains('on');
+  const paint = () => { const k = Math.min(1, pull / TH); ptr.style.opacity = k; ptr.style.transform = `translate(-50%,${-80 + Math.min(pull, 110)}px)`; txt.textContent = pull >= TH ? 'Release to refresh' : 'Pull to refresh'; };
+  window.addEventListener('touchstart', e => { y0 = can() && e.touches.length === 1 ? e.touches[0].clientY : null; pull = 0; }, {passive: true});
+  window.addEventListener('touchmove', e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy <= 0 || window.scrollY > 0) { pull = 0; paint(); return; } pull = dy * .55; paint(); }, {passive: true});
+  window.addEventListener('touchend', () => {
+    if (y0 === null) return; y0 = null;
+    if (pull >= TH) { busy = true; ptr.classList.add('busy'); txt.textContent = 'Updating…'; ptr.style.transform = 'translate(-50%,0)'; ptr.style.opacity = 1; setTimeout(hardReload, 350); }
+    else { pull = 0; ptr.style.transition = 'transform .2s, opacity .2s'; paint(); setTimeout(() => ptr.style.transition = '', 220); }
+  });
+}
 
 /* routing */
 function route() {
