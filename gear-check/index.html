@@ -226,6 +226,73 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 .kchip .ci{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center}
 .kchip b{font-size:12.5px;font-weight:700;white-space:nowrap}.kchip small{font-size:11.5px;color:var(--mute);margin-top:-5px}
 @media(prefers-color-scheme:dark){.kchip{--ico:#0b0b0b;--icw:#f2f0ea}.kchip .ci{background:#3a3631}}
+#pgprod{display:grid;gap:10px;padding-bottom:10px}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.ptitle{font:800 28px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.padd{width:44px;height:44px;border:0;border-radius:14px;background:var(--out);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(255,90,31,.3)}
+.plist{display:grid;gap:10px}
+.pcard{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;color:inherit;font:inherit;cursor:pointer}
+.pcard:active,.uph:active{transform:scale(.99)}
+.pdate{width:50px;flex:none;border-radius:14px;background:var(--outbg);text-align:center;padding:6px 0 5px}
+.pdate small{display:block;font:700 10.5px Inter,sans-serif;color:var(--out);letter-spacing:.08em}.pdate b{display:block;font:800 21px/1.1 Archivo,Inter,sans-serif}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ptop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.ptop b{font:800 17px/1.2 Archivo,Inter,sans-serif}
+.pmain>small{color:var(--mute);font-size:13px}
+.ppill{flex:none;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;padding:4px 8px;border-radius:9px;white-space:nowrap}
+.picons{display:flex;gap:5px;margin:6px 0 2px;flex-wrap:wrap}
+.pci{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;--ico:#1d140f;--icw:#fff}.pci svg{width:18px;height:18px}
+.pci.pmore{font:700 11.5px Inter,sans-serif;color:var(--mute)}
+#pgprod .prog,.upc .prog{display:flex;align-items:center;gap:10px;margin-top:4px}
+#pgprod .prog .pb,.upc .prog .pb{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}
+#pgprod .prog .pb i,.upc .prog .pb i{display:block;height:100%;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:4px}
+#pgprod .prog b,.upc .prog b{font:800 14px Archivo,Inter,sans-serif;white-space:nowrap}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px}.pnav>b{font-size:15px}
+.pbk{border:0;background:none;color:var(--out);font:700 15px Inter,sans-serif;display:flex;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.pref{color:var(--mute);font:600 13px Inter,sans-serif;margin-top:4px}
+.pipe{display:flex;gap:4px;margin:6px 0 4px}.pipe span{flex:1;text-align:center;font:600 11px Inter,sans-serif;color:var(--mute);opacity:.7}
+.pipe span i{display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px}.pipe span.on{opacity:1;color:var(--ink)}.pipe span.on i{background:var(--out)}.pipe span.cur{font-weight:800}
+.prows{padding:0!important;overflow:hidden}.prows>div{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}.prows>div:last-child{border:0}
+.prows span{width:70px;flex:none;color:var(--mute);font-size:13.5px;padding-top:1px}.prows b{font-weight:600}
+.pnotes{font-size:14.5px;color:var(--ink);white-space:pre-wrap}
+#pgprod .lbl{margin:10px 6px 0}
+.pkit{padding:0!important;margin:0;list-style:none;overflow:hidden}.pkit li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}.pkit li:last-child{border:0}
+.pkit li.todo{background:color-mix(in srgb,var(--outbg) 55%,var(--card))}
+.ico2{width:38px;height:38px;flex:none;border-radius:11px;background:var(--soft);display:grid;place-items:center;--ico:#1d140f;--icw:#fff}.ico2 svg{width:22px;height:22px}
+.ico2.sm{width:30px;height:30px;border-radius:9px}.ico2.sm svg{width:18px;height:18px}.ico2.xs{width:20px;height:20px;border-radius:6px;background:none}.ico2.xs svg{width:18px;height:18px}
+@media(prefers-color-scheme:dark){.ico2,.pci{--ico:#0b0b0b;--icw:#f2f0ea;background:#3a3631}}
+.pk{flex:1;min-width:0;display:flex;flex-direction:column}.pk b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk small{font-size:12.5px;color:var(--mute)}
+.pk small.good{color:var(--in);font-weight:600}.pk small.bad{color:var(--rep);font-weight:700}.pk small.warn{color:#c88a00;font-weight:700}
+.tick2{width:26px;height:26px;flex:none;border-radius:50%;background:var(--in);color:#fff;display:grid;place-items:center}.tick2.big{width:34px;height:34px}
+.pfoot{display:flex;gap:10px;margin-top:6px}.pfoot.sticky{position:fixed;left:16px;right:16px;max-width:608px;margin:0 auto;bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 6px)) + 76px);z-index:25}
+#pgprod:has(.pfoot.sticky){padding-bottom:84px}
+.pfoot.pbarx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.08)}.pfoot.pbarx>span{flex:1;display:flex;flex-direction:column}.pfoot.pbarx b{font:800 17px Archivo,Inter,sans-serif}.pfoot.pbarx small{font-size:12px;color:var(--mute)}
+.pbtn{flex:1;height:52px;border:0;border-radius:16px;font:700 15.5px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pbtn.o{flex:2;background:var(--out);color:#fff;box-shadow:0 8px 20px rgba(255,90,31,.3)}.pbtn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}.pfoot.pbarx .pbtn{flex:none;padding:0 26px}
+.pdel{border:0;background:none;color:var(--rep);font:600 14px Inter,sans-serif;padding:12px;cursor:pointer}
+.packhd{background:var(--hero);color:#f6f4ef;border-radius:26px;padding:14px 18px 18px;display:grid;gap:4px}
+.packhd .pbk{color:#ff8a5c}.packhd small{color:var(--hmute);font-size:13px}.packhd h2{font:800 26px/1.1 Archivo,Inter,sans-serif;margin:0}
+.packhd .prog .pb{background:rgba(255,255,255,.12)!important;height:10px!important}
+.plast{display:flex;gap:12px;align-items:center;background:var(--inbg);border-radius:18px;padding:11px 14px}.plast b{display:block;font-size:14.5px}.plast small{color:var(--mute);font-size:12.5px}
+.ptin{width:100%;border:0;border-bottom:2px solid var(--line);background:none;font:800 26px Archivo,Inter,sans-serif;color:var(--ink);padding:8px 2px;border-radius:0}.ptin:focus{outline:0;border-color:var(--out)}
+.pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.pchips.scroll::-webkit-scrollbar{display:none}
+.pchips button{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;--ico:#1d140f;--icw:#fff}
+.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pchips button em{font-style:normal;color:var(--out);font-weight:800}
+.pform{padding:0!important;overflow:hidden}.pform label{display:flex;align-items:center;gap:12px;padding:4px 16px;border-bottom:1px solid var(--line);min-height:52px}.pform label:last-child{border:0}
+.pform span{width:62px;flex:none;color:var(--mute);font-size:13.5px}.pform input{flex:1;min-width:0;border:0!important;background:none!important;height:44px!important;padding:0!important;font:600 15.5px Inter,sans-serif;color:var(--ink)}.pform input:focus{outline:0}
+.pkitsum{padding:4px 0 0!important;overflow:hidden}.pkitsum>div{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:15px}.pkitsum>div span:nth-child(2){flex:1}.pkitsum b{font-weight:700}
+.padd2{width:100%;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--out);font:700 15px Inter,sans-serif;padding:14px 16px;cursor:pointer}.padd2 svg{width:18px;height:18px}
+.mute2{color:var(--mute);font-size:13.5px}.pkitsum .mute2{padding:12px 16px}
+.pnote{width:100%;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px 14px;font:15px/1.45 Inter,sans-serif;color:var(--ink);resize:vertical}
+.pdraft{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mute);padding:4px 6px}.pdraft input{width:20px;height:20px;accent-color:var(--out)}
+.psub{margin:-4px 0 0;color:var(--mute);font-size:13.5px}
+.psearch{display:flex;align-items:center;gap:10px;height:48px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px;color:var(--mute)}.psearch input{flex:1;border:0!important;background:none!important;height:44px!important;padding:0!important;font-size:16px;color:var(--ink)}.psearch input:focus{outline:0}
+.pbx{width:28px;height:28px;flex:none;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;color:#fff}.pbx.on{background:var(--out);border-color:var(--out)}
+.pickl li{cursor:pointer}
+#upnext{display:grid}
+.upc{display:flex;flex-direction:column;gap:6px;padding:14px 16px!important}
+.uph{display:flex;gap:12px;align-items:flex-start;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.upc .lbtn{display:flex;gap:8px;margin-top:8px}.upc .lbtn button{flex:1;height:46px;border:0;border-radius:14px;font:700 14.5px Inter,sans-serif;cursor:pointer;background:var(--soft);color:var(--ink)}.upc .lbtn button.go{background:var(--out);color:#fff}
+
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
 html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.splashing{background:#0e0e0e}
@@ -328,6 +395,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
  <div id="typebox" hidden style="margin-bottom:4px"><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AHP-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
  <div id="result" hidden></div>
  <div id="ljwrap" hidden><div class="lbl"><span>Live now</span><button type="button" id="ljall" data-go="out"></button></div><div id="ljobs"></div></div>
+ <div id="upnext" hidden></div>
  <div class="bento">
   <button type="button" class="bt" id="bjobs"></button>
   <button type="button" class="bt" id="bkit" data-go="all"></button>
@@ -345,10 +413,11 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small style="margin-left:auto;color:var(--mute);font-size:11.5px">Tagged v26</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small style="margin-left:auto;color:var(--mute);font-size:11.5px">Tagged v27</small></div>
 </section>
+<section id="pgprod" hidden></section>
 </main>
-<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-label="Home" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="tl">Home</span></button><button data-tab="out" aria-label="Out" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><b class="nb" id="outbadge" hidden></b></span><span class="tl">Out</span></button><button id="fab" type="button" aria-label="Scan with camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button data-tab="all" aria-label="All gear" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="tl">All gear</span></button><button data-tab="hist" aria-label="History" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tl">History</span></button></nav>
+<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-label="Home" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="tl">Home</span></button><button data-tab="prod" aria-label="Productions" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b class="nb" id="outbadge" hidden></b></span><span class="tl">Productions</span></button><button id="fab" type="button" aria-label="Scan with camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button data-tab="all" aria-label="All gear" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="tl">All gear</span></button><button data-tab="hist" aria-label="History" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tl">History</span></button></nav>
 
 <dialog id="dlg">
  <div class="big" id="dlgname"></div><div class="meta" id="dlgsub"></div>
@@ -389,6 +458,235 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
 let gear = new Map(), recent = [], mode = 'Auto', tab = 'scan', lastScan = {id:'', t:0};
+/* ---------- productions ---------- */
+let prods = [], prodsOn = false; try { const c = JSON.parse(localStorage.getItem('cache') || 'null'); if (c && c.prods) { prods = c.prods; prodsOn = true; } } catch (e) {}
+if (location.hash.indexOf('#owner=') === 0) { try { localStorage.setItem('ownerKey', location.hash.slice(7)); history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(() => toast('Owner mode on: you can create productions'), 2600); }
+const isOwner = () => !!ls('ownerKey') && (prodsOn || DEMO);
+let pv = {view:'list', id:'', draft:null, pickCat:'', pickQ:'', back:'list'};
+const PTYPES = ['Service','Shoot','Event','Gig','Rehearsal','Loan'];
+const PTEAMS = ['Media','Sound','Lighting','Stage'];
+const pdt = v => { if (!v) return null; const d = new Date(v); return isNaN(d) ? null : d; };
+const fDay = v => { const d = pdt(v); return d ? d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}) : ''; };
+const fTime = v => { const d = pdt(v); return d ? d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit'}) : ''; };
+const toLocalInput = v => { const d = pdt(v); return d ? new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,16) : ''; };
+const winOf = p => { const a = pdt(p.out), b = pdt(p.ret); if (!a) return null; return [a.getTime() - 6*36e5, (b ? b.getTime() : a.getTime() + 18*36e5)]; };
+function prodState(p){
+  const kit = (p.kit||[]).map(id => gear.get(id)).filter(Boolean);
+  const outWith = kit.filter(i => i.status === 'Out' && i.job === p.title);
+  const returning = recent.some(e => e.action === 'In' && e.job === p.title);
+  const everOut = outWith.length > 0 || recent.some(e => e.action === 'Out' && e.job === p.title);
+  let st;
+  if (p.status === 'Draft') st = 'Draft';
+  else if (kit.length && outWith.length === kit.length) st = 'Out';
+  else if (outWith.length && returning) st = 'Returning';
+  else if (outWith.length) st = 'Packing';
+  else if (everOut) st = 'Returned';
+  else st = 'Confirmed';
+  return {kit, outWith, st, packed: outWith.length, total: kit.length, back: kit.length - outWith.length};
+}
+const ST_STYLE = {Draft:['#f3ebe1','var(--mute)'], Confirmed:['var(--inbg)','var(--in)'], Packing:['var(--outbg)','var(--out)'], Out:['var(--out)','#fff'], Returning:['var(--outbg)','var(--out)'], Returned:['var(--soft)','var(--mute)']};
+const stPill = st => `<span class="ppill" style="background:${ST_STYLE[st][0]};color:${ST_STYLE[st][1]}">${st==='Out'?'● ':''}${st.toUpperCase()}</span>`;
+function clashFor(itemId, p){
+  const w = winOf(p); if (!w) return null;
+  for (const o of prods) {
+    if (o.id === p.id || o.status === 'Draft' || !(o.kit||[]).includes(itemId)) continue;
+    if (prodState(o).st === 'Returned') continue;
+    const w2 = winOf(o); if (w2 && w2[0] < w[1] && w[0] < w2[1]) return o;
+  }
+  return null;
+}
+function catIcons(ids, max){ const cs = [...new Set(ids.map(id => (gear.get(id)||{}).cat).filter(Boolean))]; const more = cs.length - max;
+  return cs.slice(0, max).map(c => `<span class="pci" style="--cc:${CC[c]||'#9a8a7c'}">${cicon2(c)}</span>`).join('') + (more > 0 ? `<span class="pci pmore">+${more}</span>` : ''); }
+function prodCard(p){
+  const s = prodState(p), d = pdt(p.out);
+  return `<button type="button" class="pcard" data-pid="${esc(p.id)}">
+    <span class="pdate"><small>${d ? d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase() : '—'}</small><b>${d ? d.getDate() : ''}</b></span>
+    <span class="pmain"><span class="ptop"><b>${esc(p.title)}</b>${stPill(s.st)}</span>
+      <small>${esc([p.type, p.venue, d ? fTime(p.out) : ''].filter(Boolean).join(' · '))}</small>
+      ${s.total ? `<span class="prog" style="margin-top:8px"><span class="pb"><i style="width:${s.st==='Returned'?100:(s.st==='Returning'?s.back/s.total*100:s.packed/s.total*100)}%;${s.st==='Returned'||s.st==='Returning'?'background:var(--in)':''}"></i></span><b>${s.st==='Returning'?s.back+'/'+s.total+' back':s.st==='Returned'?'All back':s.packed+'/'+s.total}</b></span>` : '<small style="color:var(--out)">No kit picked yet</small>'}
+    </span></button>`;
+}
+function sortProds(){
+  const now = Date.now(), live = [], up = [], past = [];
+  prods.forEach(p => { const st = prodState(p).st, t = (pdt(p.out)||new Date(0)).getTime();
+    if (['Packing','Out','Returning'].includes(st)) live.push(p);
+    else if (st === 'Returned' || (pdt(p.ret)||pdt(p.out)||new Date(0)).getTime() < now - 864e5) past.push(p);
+    else up.push(p); });
+  const byT = (a,b) => (pdt(a.out)||0) - (pdt(b.out)||0);
+  return {live: live.sort(byT), up: up.sort(byT), past: past.sort((a,b) => byT(b,a))};
+}
+function renderProds(){
+  const el = $('#pgprod'); if (!el || tab !== 'prod') return;
+  const p = prods.find(x => x.id === pv.id);
+  if (pv.view === 'view' && p) return renderProdView(p);
+  if (pv.view === 'pack' && p) return renderPack(p);
+  if (pv.view === 'edit' && pv.draft) return renderEdit();
+  if (pv.view === 'pick' && pv.draft) return renderPick();
+  pv.view = 'list';
+  const g = sortProds();
+  const sec = (t, arr, empty) => arr.length ? `<div class="lbl"><span>${t}</span><span>${arr.length}</span></div><div class="plist">${arr.map(prodCard).join('')}</div>` : (empty || '');
+  el.innerHTML = `<div class="phead"><h2 class="ptitle">Productions</h2>${isOwner() ? `<button type="button" class="padd" data-pact="new" aria-label="New production">${PICO.plus}</button>` : ''}</div>
+    ${!prodsOn && !DEMO ? `<div class="estate"><span class="ei o">${PICO.cal}</span><span><b>Productions are almost ready</b><small>This switches on by itself once setup is finished.</small></span></div>` : ''}
+    ${(prodsOn || DEMO) && !prods.length ? `<div class="estate"><span class="ei o">${PICO.cal}</span><span><b>Nothing planned yet</b><small>${isOwner() ? 'Tap + to plan your first production.' : 'When a production is planned, it shows up here.'}</small></span></div>` : ''}
+    ${sec('Live now', g.live)}${sec('Upcoming', g.up)}${sec('Past', g.past.slice(0, 8))}`;
+}
+const PICO = {
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  cal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  scan:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>',
+  ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'
+};
+const STAGES = ['Draft','Confirmed','Packing','Out','Returned'];
+function renderProdView(p){
+  const s = prodState(p), stIdx = STAGES.indexOf(s.st === 'Returning' ? 'Out' : s.st);
+  const rows = s.kit.slice().sort((a,b) => a.id.localeCompare(b.id)).map(i => {
+    let sub, cls = '';
+    if (i.status === 'Out' && i.job === p.title) { sub = s.st === 'Returning' ? 'Still out' : 'Packed'; cls = s.st === 'Returning' ? 'warn' : 'good'; }
+    else if (i.status === 'Out') { sub = `Out on ${i.job || 'another job'}`; cls = 'bad'; }
+    else if (i.status === 'Repair') { sub = 'In repair'; cls = 'bad'; }
+    else { const c = clashFor(i.id, p); sub = c ? `Also booked · ${c.title} · ${fDay(c.out)}` : (s.st === 'Returning' || s.st === 'Returned' ? 'Back in' : 'In · ready'); cls = c ? 'warn' : (s.st === 'Returning' || s.st === 'Returned' ? 'good' : ''); }
+    return `<li data-id="${esc(i.id)}"><span class="ico2" style="--cc:${CC[i.cat]||'#9a8a7c'}">${cicon2(i.cat)}</span><span class="pk"><b>${esc(i.name)}</b><small class="${cls}">${cls==='good'?'✓ ':cls==='bad'||cls==='warn'?'⚠ ':''}${esc(sub)}${i.with ? ' · + ' + esc(i.with) : ''}</small></span></li>`; }).join('');
+  const main = s.st === 'Out' || s.st === 'Returning' ? `<button type="button" class="pbtn o" data-pact="return">${PICO.scan}Scan back in</button>`
+    : s.st === 'Returned' ? '' : s.total ? `<button type="button" class="pbtn o" data-pact="pack">${PICO.scan}${s.packed ? 'Carry on packing' : 'Start packing'}</button>` : '';
+  $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="list">${PICO.back}Productions</button>${stPill(s.st)}</div>
+    <div class="pref">${esc(p.id)}${p.type ? ' · ' + esc(p.type) : ''}${p.teams ? ' · ' + esc(p.teams) : ''}</div>
+    <h2 class="ptitle">${esc(p.title)}</h2>
+    <div class="pipe">${STAGES.map((n,i) => `<span class="${i <= stIdx ? 'on' : ''}${i === stIdx ? ' cur' : ''}"><i></i>${n}</span>`).join('')}</div>
+    <div class="prows card">
+      <div><span>Out</span><b>${esc(fDay(p.out) || 'Not set')}${p.out ? ' · ' + esc(fTime(p.out)) : ''}</b></div>
+      <div><span>Return</span><b>${esc(fDay(p.ret) || 'Not set')}${p.ret ? ' · ' + esc(fTime(p.ret)) : ''}</b></div>
+      ${p.venue ? `<div><span>Venue</span><b>${esc(p.venue)}</b></div>` : ''}
+      ${p.lead ? `<div><span>Lead</span><b>${esc(p.lead)}</b></div>` : ''}
+      ${p.crew ? `<div><span>Crew</span><b>${esc(p.crew)}</b></div>` : ''}
+    </div>
+    ${p.notes ? `<div class="lbl"><span>Notes for crew</span></div><div class="card pnotes">${esc(p.notes)}</div>` : ''}
+    <div class="lbl"><span>Kit · ${s.total} item${s.total===1?'':'s'}</span>${isOwner() ? '<button type="button" data-pact="edit">Edit</button>' : ''}</div>
+    ${s.total ? `<ul class="card pkit">${rows}</ul>` : '<div class="estate"><span class="ei o">'+PICO.cal+'</span><span><b>No kit picked yet</b><small>'+(isOwner()?'Tap Edit to pick the kit.':'The lead will add the kit.')+'</small></span></div>'}
+    <div class="pfoot"><button type="button" class="pbtn s" data-pact="share">Share</button>${main}</div>
+    ${isOwner() ? '<button type="button" class="pdel" data-pact="del">Delete this production</button>' : ''}`;
+}
+function renderPack(p){
+  const s = prodState(p), ret = s.st === 'Out' || s.st === 'Returning';
+  const done = ret ? s.back : s.packed, need = s.kit.filter(i => ret ? (i.status === 'Out' && i.job === p.title) : !(i.status === 'Out' && i.job === p.title));
+  const have = s.kit.filter(i => !need.includes(i));
+  const li = (i, ok) => `<li data-id="${esc(i.id)}" class="${ok ? '' : 'todo'}"><span class="ico2" style="--cc:${CC[i.cat]||'#9a8a7c'}">${cicon2(i.cat)}</span><span class="pk"><b>${esc(i.name)}</b>${i.with ? `<small>+ ${esc(i.with)}</small>` : ''}${!ok && !ret && i.status === 'Out' ? `<small class="bad">⚠ Out on ${esc(i.job||'another job')}</small>` : ''}</span>${ok ? `<span class="tick2">${PICO.ok}</span>` : `<span class="ppill" style="background:var(--outbg);color:var(--out)">${ret ? 'TO RETURN' : 'TO PACK'}</span>`}</li>`;
+  const last = lastScan.id && s.kit.find(i => i.id === lastScan.id) && Date.now() - lastScan.t < 120000 ? gear.get(lastScan.id) : null;
+  $('#pgprod').innerHTML = `<div class="packhd"><div class="pnav"><button type="button" class="pbk" data-pact="view">${PICO.back}Production</button><span class="ppill" style="background:#ff5a1f;color:#fff">● ${ret ? 'RETURNING' : 'PACKING'}</span></div>
+    <small>${esc([fDay(p.out), p.venue].filter(Boolean).join(' · '))}</small><h2>${esc(p.title)}</h2>
+    <div class="prog"><span class="pb"><i style="width:${s.total ? done/s.total*100 : 0}%;${ret ? 'background:#3ccf7e' : ''}"></i></span><b>${done}/${s.total}</b></div>
+    <small>${need.length ? `${need.length} still to ${ret ? 'scan back in' : 'pack'} · ${ret ? 'scan each item as it comes back' : 'scan each item as it goes in the bag'}` : (ret ? 'Everything is back. Nice one.' : 'All packed. Have a great one!')}</small></div>
+    ${last ? `<div class="plast"><span class="tick2 big">${PICO.ok}</span><span><b>${esc(last.name)} ${ret ? 'back in' : 'packed'}</b><small>Just now · ${esc(last.by || who())}</small></span></div>` : ''}
+    ${need.length ? `<div class="lbl"><span>${ret ? 'Still out' : 'To pack'}</span><span>${need.length}</span></div><ul class="card pkit">${need.map(i => li(i,false)).join('')}</ul>` : ''}
+    ${have.length ? `<div class="lbl"><span>${ret ? 'Back in' : 'Packed'}</span><span>${have.length}</span></div><ul class="card pkit">${have.map(i => li(i,true)).join('')}</ul>` : ''}
+    <div class="pfoot sticky">${need.length ? `<button type="button" class="pbtn o" data-pact="${ret ? 'return' : 'packscan'}">${PICO.scan}Scan next item</button>` : ''}<button type="button" class="pbtn s" data-pact="view">Done</button></div>`;
+}
+function newDraft(p){
+  if (p) return {...p, kit:[...(p.kit||[])], teams: p.teams ? p.teams.split(',').map(x => x.trim()).filter(Boolean) : []};
+  const t = new Date(); t.setDate(t.getDate() + 1); t.setHours(9,0,0,0); const r = new Date(t); r.setHours(18);
+  return {id:'', title:'', type:'Service', teams:['Media'], out: toLocalInput(t), ret: toLocalInput(r), venue:'', lead: who() || '', crew:'', notes:'', status:'Confirmed', kit:[]};
+}
+function renderEdit(){
+  const d = pv.draft, cats = {};
+  d.kit.forEach(id => { const c = (gear.get(id)||{}).cat || 'Other'; cats[c] = (cats[c]||0) + 1; });
+  const others = prods.filter(p => p.id !== d.id && (p.kit||[]).length).slice(0, 6);
+  $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="cancel">${PICO.back}Cancel</button><b>${d.id ? 'Edit production' : 'New production'}</b><span style="width:60px"></span></div>
+    <input class="ptin" id="pf_title" placeholder="Name it, e.g. Sunday service" value="${esc(d.title)}" autocomplete="off">
+    <div class="lbl"><span>Type</span></div><div class="pchips" data-pf="type">${PTYPES.map(t => `<button type="button" aria-pressed="${d.type===t}">${t}</button>`).join('')}</div>
+    <div class="lbl"><span>Teams</span></div><div class="pchips" data-pf="teams">${PTEAMS.map(t => `<button type="button" aria-pressed="${d.teams.includes(t)}">${t}</button>`).join('')}</div>
+    <div class="card pform">
+      <label><span>Out</span><input type="datetime-local" id="pf_out" value="${esc(d.out ? toLocalInput(d.out) : '')}"></label>
+      <label><span>Return</span><input type="datetime-local" id="pf_ret" value="${esc(d.ret ? toLocalInput(d.ret) : '')}"></label>
+      <label><span>Venue</span><input id="pf_venue" placeholder="Where is it?" value="${esc(d.venue)}"></label>
+      <label><span>Lead</span><input id="pf_lead" value="${esc(d.lead)}"></label>
+      <label><span>Crew</span><input id="pf_crew" placeholder="Names, comma separated" value="${esc(d.crew)}"></label>
+    </div>
+    <div class="lbl"><span>Kit · ${d.kit.length} item${d.kit.length===1?'':'s'}</span></div>
+    <div class="card pkitsum">${Object.keys(cats).length ? Object.entries(cats).map(([c,n]) => `<div><span class="ico2 sm" style="--cc:${CC[c]||'#9a8a7c'}">${cicon2(c)}</span><span>${esc(catLabel(c))}</span><b>${n}</b></div>`).join('') : '<div class="mute2">No kit picked yet</div>'}
+      <button type="button" class="padd2" data-pact="pick">${PICO.plus}${d.kit.length ? 'Change the kit' : 'Pick the kit'}</button></div>
+    ${others.length && !d.kit.length ? `<div class="lbl"><span>Or copy the kit from</span></div><div class="pchips">${others.map(o => `<button type="button" data-copy="${esc(o.id)}">${esc(o.title)} · ${(o.kit||[]).length}</button>`).join('')}</div>` : ''}
+    <div class="lbl"><span>Notes for crew</span></div><textarea id="pf_notes" class="pnote" rows="3" placeholder="Load-in time, parking, anything the crew should know">${esc(d.notes)}</textarea>
+    <label class="pdraft"><input type="checkbox" id="pf_draft" ${d.status==='Draft'?'checked':''}> Save as draft (crew can't see the kit as booked yet)</label>
+    <div class="pfoot sticky"><button type="button" class="pbtn o" data-pact="save">Save production</button></div>`;
+}
+function readForm(){
+  const d = pv.draft; if (!$('#pf_title')) return;
+  d.title = $('#pf_title').value.trim(); d.out = $('#pf_out').value; d.ret = $('#pf_ret').value; d.venue = $('#pf_venue').value.trim();
+  d.lead = $('#pf_lead').value.trim(); d.crew = $('#pf_crew').value.trim(); d.notes = $('#pf_notes').value.trim(); d.status = $('#pf_draft').checked ? 'Draft' : 'Confirmed';
+}
+function renderPick(){
+  const d = pv.draft, q = pv.pickQ.toLowerCase(), all = [...gear.values()].sort((a,b) => a.id.localeCompare(b.id));
+  const cats = [...new Set(all.map(i => i.cat || 'Other'))];
+  const list = all.filter(i => (!pv.pickCat || i.cat === pv.pickCat) && (!q || i.name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
+  const fake = {...d, out: d.out, ret: d.ret};
+  const rows = list.map(i => { const on = d.kit.includes(i.id), c = clashFor(i.id, fake);
+    return `<li data-pick="${esc(i.id)}"><span class="ico2" style="--cc:${CC[i.cat]||'#9a8a7c'}">${cicon2(i.cat)}</span><span class="pk"><b>${esc(i.name)}</b><small>${esc(i.id)}</small>${c ? `<small class="bad">⚠ Booked · ${esc(c.title)} · ${esc(fDay(c.out))}</small>` : i.status === 'Repair' ? '<small class="bad">⚠ In repair</small>' : ''}</span><span class="pbx${on ? ' on' : ''}">${on ? PICO.ok : ''}</span></li>`; }).join('');
+  $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="editback">${PICO.back}Back</button><b>${esc(d.title || 'New production')}</b><span style="width:50px"></span></div>
+    <h2 class="ptitle">Pick the kit</h2><p class="psub">Tap to add or remove. Covers and caps come with their camera or lens.</p>
+    <div class="psearch">${PICO.search}<input id="pk_q" placeholder="Search gear" value="${esc(pv.pickQ)}" autocomplete="off"></div>
+    <div class="pchips scroll" data-pf="pickcat"><button type="button" aria-pressed="${!pv.pickCat}" data-c="">All <em>${d.kit.length}</em></button>${cats.map(c => { const n = d.kit.filter(id => (gear.get(id)||{}).cat === c).length; return `<button type="button" aria-pressed="${pv.pickCat===c}" data-c="${esc(c)}"><span class="ico2 xs" style="--cc:${CC[c]||'#9a8a7c'}">${cicon2(c)}</span>${esc(catLabel(c))}${n ? ` <em>${n}</em>` : ''}</button>`; }).join('')}</div>
+    <ul class="card pkit pickl">${rows || '<li><span class="pk"><small>Nothing matches</small></span></li>'}</ul>
+    <div class="pfoot sticky pbarx"><span><b>${d.kit.length} item${d.kit.length===1?'':'s'}</b><small>Covers & caps included</small></span><button type="button" class="pbtn o" data-pact="editback">Done</button></div>`;
+}
+async function saveDraft(){
+  readForm(); const d = pv.draft;
+  if (!d.title) { toast('Give it a name first'); $('#pf_title') && $('#pf_title').focus(); return; }
+  if (!d.out) { toast('Add the out date'); return; }
+  const data = {id:d.id, title:d.title, type:d.type, teams:d.teams.join(', '), out: pdt(d.out) ? pdt(d.out).toISOString() : '', ret: pdt(d.ret) ? pdt(d.ret).toISOString() : '', venue:d.venue, lead:d.lead, crew:d.crew, notes:d.notes, status:d.status, kit:d.kit};
+  const b = document.querySelector('[data-pact="save"]'); if (b) { b.disabled = true; b.textContent = 'Saving…'; }
+  try {
+    const r = await api({action:'saveProd', key: ls('ownerKey'), data: JSON.stringify(data)});
+    if (!r.ok) throw new Error(r.error === 'owner' ? 'Only the owner can save productions' : 'Could not save');
+    prods = r.prods || prods; cacheProds(); pv = {view:'view', id:r.id, draft:null, pickCat:'', pickQ:''}; toast('Saved ✓'); renderProds(); window.scrollTo(0,0); renderHome();
+  } catch (e) { toast(e.message || 'No signal, try again'); if (b) { b.disabled = false; b.textContent = 'Save production'; } }
+}
+function cacheProds(){ try { const c = JSON.parse(ls('cache') || '{}'); c.prods = prods; ls('cache', JSON.stringify(c)); } catch (e) {} }
+function openProd(id, view){ pv = {view: view || 'view', id, draft:null, pickCat:'', pickQ:''}; if (tab !== 'prod') showTab('prod'); else { renderProds(); window.scrollTo(0,0); } }
+$('#pgprod').addEventListener('click', async e => {
+  const card = e.target.closest('[data-pid]'); if (card) { openProd(card.dataset.pid); return; }
+  const chip = e.target.closest('.pchips button');
+  if (chip) { const box = chip.parentElement.dataset.pf, d = pv.draft;
+    if (chip.dataset.copy) { const o = prods.find(x => x.id === chip.dataset.copy); if (o) { readForm(); d.kit = [...o.kit]; renderEdit(); toast(`Copied ${o.kit.length} items`); } return; }
+    if (box === 'type') { readForm(); d.type = chip.textContent; renderEdit(); return; }
+    if (box === 'teams') { readForm(); const t = chip.textContent; d.teams = d.teams.includes(t) ? d.teams.filter(x => x !== t) : [...d.teams, t]; renderEdit(); return; }
+    if (box === 'pickcat') { pv.pickCat = chip.dataset.c; renderPick(); return; } }
+  const pk = e.target.closest('[data-pick]');
+  if (pk) { const id = pk.dataset.pick, d = pv.draft; d.kit = d.kit.includes(id) ? d.kit.filter(x => x !== id) : [...d.kit, id]; const y = window.scrollY; renderPick(); window.scrollTo(0, y); return; }
+  const li = e.target.closest('.pkit li[data-id]'); if (li && pv.view !== 'pick') { openItem(li.dataset.id); return; }
+  const a = e.target.closest('[data-pact]'); if (!a) return;
+  const p = prods.find(x => x.id === pv.id), act = a.dataset.pact;
+  if (act === 'list') { pv.view = 'list'; renderProds(); window.scrollTo(0,0); }
+  else if (act === 'view') { pv.view = 'view'; renderProds(); window.scrollTo(0,0); }
+  else if (act === 'new') { pv = {view:'edit', id:'', draft:newDraft(), pickCat:'', pickQ:''}; renderEdit(); window.scrollTo(0,0); setTimeout(() => $('#pf_title') && $('#pf_title').focus(), 50); }
+  else if (act === 'edit' && p) { pv.view = 'edit'; pv.draft = newDraft(p); renderEdit(); window.scrollTo(0,0); }
+  else if (act === 'cancel') { pv.view = pv.id ? 'view' : 'list'; pv.draft = null; renderProds(); window.scrollTo(0,0); }
+  else if (act === 'pick') { readForm(); pv.view = 'pick'; renderPick(); window.scrollTo(0,0); }
+  else if (act === 'editback') { pv.view = 'edit'; renderEdit(); window.scrollTo(0,0); }
+  else if (act === 'save') saveDraft();
+  else if (act === 'pack' && p) { pv.view = 'pack'; $('#job').value = p.title; ls('job', p.title); renderProds(); window.scrollTo(0,0); }
+  else if (act === 'packscan' && p) { scanFor(p.title, 'Out'); }
+  else if (act === 'return' && p) { if (pv.view !== 'pack') { pv.view = 'pack'; renderProds(); } scanFor(p.title, 'In'); }
+  else if (act === 'share' && p) { const txt = `${p.title}\n${fDay(p.out)} ${fTime(p.out)}${p.venue ? ' · ' + p.venue : ''}\n${p.kit.length} items booked${p.notes ? '\n\n' + p.notes : ''}\n\nOpen Tagged: ${location.origin + location.pathname}`;
+    try { if (navigator.share) await navigator.share({title: p.title, text: txt}); else { await navigator.clipboard.writeText(txt); toast('Copied, paste it to the crew'); } } catch (e2) {} }
+  else if (act === 'del' && p) { if (!confirm(`Delete "${p.title}"? The gear stays as it is.`)) return;
+    try { const r = await api({action:'delProd', key: ls('ownerKey'), id: p.id}); if (!r.ok) throw 0; prods = r.prods || prods.filter(x => x.id !== p.id); cacheProds(); pv.view = 'list'; renderProds(); renderHome(); toast('Deleted'); } catch (e3) { toast('Could not delete, try again'); } }
+});
+$('#pgprod').addEventListener('input', e => { if (e.target.id === 'pk_q') { pv.pickQ = e.target.value; const pos = e.target.selectionStart; renderPick(); const q = $('#pk_q'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } });
+function upcomingCard(){
+  const g = sortProds(), p = g.live[0] || g.up.find(x => x.status !== 'Draft') || g.up[0]; const el = $('#upnext'); if (!el) return;
+  if (!p) { el.hidden = !isOwner(); el.innerHTML = isOwner() ? `<div class="lbl"><span>Productions</span></div><button type="button" class="estate" data-goprod="new" style="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="ei o">${PICO.cal}</span><span><b>Plan a production</b><small>Book the kit ahead, then scan it out on the day</small></span></button>` : ''; return; }
+  const s = prodState(p), d = pdt(p.out), days = d ? Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 864e5) : null;
+  const when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days > 1 ? `in ${days} days` : '';
+  const live = ['Packing','Out','Returning'].includes(s.st);
+  el.hidden = false;
+  el.innerHTML = `<div class="lbl"><span>${live ? 'Live production' : 'Next up'}</span><button type="button" data-goprod="list">All ›</button></div>
+    <div class="card upc"><button type="button" class="uph" data-goprod="${esc(p.id)}"><span class="pdate"><small>${d ? d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase() : ''}</small><b>${d ? d.getDate() : ''}</b></span>
+      <span class="pmain"><span class="ptop"><b>${esc(p.title)}</b>${stPill(s.st)}</span><small>${esc([p.venue, d ? fTime(p.out) : '', when].filter(Boolean).join(' · '))}</small></span></button>
+      ${s.total ? `<span class="prog"><span class="pb"><i style="width:${(s.st==='Returning'?s.back:s.packed)/s.total*100}%${s.st==='Returning'?';background:var(--in)':''}"></i></span><b>${s.st==='Returning'?s.back+'/'+s.total+' back':s.packed+'/'+s.total}</b></span><small class="mute2">${s.st==='Returning'?'Scanning back in':s.packed?'Packing in progress':`${s.total} items booked · none packed yet`}</small>` : ''}
+      <span class="lbtn">${s.total ? `<button type="button" class="go" data-goprod="${esc(p.id)}" data-v="pack">${s.st==='Out'||s.st==='Returning'?'Scan back in':s.packed?'Carry on packing':'Start packing'}</button>` : ''}<button type="button" data-goprod="${esc(p.id)}">Details</button></span></div>`;
+}
+
 let queue = JSON.parse(ls('queue') || '[]');
 const pin = () => ls('pin') || '', who = () => ls('who') || '';
 const fmt = iso => { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); };
@@ -397,6 +695,7 @@ function beep(ok){ try{ const a=beep.a||(beep.a=new (window.AudioContext||window
 function setSync(cls, t){ $('#sync').className=cls; $('#synctxt').textContent=t; const a=$('#asbtn'); if(a) a.dataset.s=cls; }
 
 const DEMO = API === 'DEMO';
+const demoProds = (location.hash.includes('empty')) ? [] : (()=>{ const d=n=>{ const t=new Date(); t.setDate(t.getDate()+n); t.setHours(13,0,0,0); return t.toISOString(); }; return [{id:'PRD-0001',title:'Gospel Night Live',type:'Gig',teams:'Media, Sound',out:d(3),ret:d(4),venue:'Symphony Hall',lead:'Manny',crew:'Tobi, Kemi',notes:'Load-in 2pm. Bring the long XLRs.',status:'Confirmed',kit:['AS-CAM-001','AS-CAM-002','AS-LEN-003','AS-AUD-001','AS-BAT-003','AS-BAT-004','AS-CBL-002','AS-CBL-003','AS-SUP-003']},{id:'PRD-0002',title:'Sunday service',type:'Service',teams:'Media',out:d(4),ret:d(4),venue:'Main auditorium',lead:'Manny',crew:'',notes:'',status:'Confirmed',kit:['AS-CAM-002','AS-VID-001','AS-CBL-004']}]; })();
 const DEMO_CAT = [["AS-CAM-001", "FX30 Camera #1", "Camera"], ["AS-CAM-002", "FX30 Camera #2", "Camera"], ["AS-CAM-003", "EOS R6 Mark II", "Camera"], ["AS-LEN-001", "Canon 70-200mm", "Lens"], ["AS-LEN-002", "Tamron 70-300mm", "Lens"], ["AS-LEN-003", "Tamron 28-75mm G2", "Lens"], ["AS-BAT-001", "V-Mount 99Wh", "Battery"], ["AS-BAT-002", "V-Mount Battery", "Battery"], ["AS-BAT-003", "V-Mount Battery #1", "Battery"], ["AS-BAT-004", "V-Mount Battery #2", "Battery"], ["AS-BAT-005", "V-Mount Battery #3", "Battery"], ["AS-BAT-006", "NP-FZ100 #1", "Battery"], ["AS-BAT-007", "NP-FZ100 #2", "Battery"], ["AS-BAT-008", "NP-FZ100 #3", "Battery"], ["AS-BAT-009", "NP-FZ100 #4", "Battery"], ["AS-PWR-001", "Dummy Batt D-Tap #1", "Power"], ["AS-PWR-002", "Dummy Batt D-Tap #2", "Power"], ["AS-PWR-003", "Dummy Batt D-Tap #3", "Power"], ["AS-PWR-004", "Dummy Batt D-Tap #4", "Power"], ["AS-PWR-005", "Dummy Batt D-Tap #5", "Power"], ["AS-PWR-006", "V-Mount Plate #1", "Power"], ["AS-PWR-007", "V-Mount Plate #2", "Power"], ["AS-PWR-008", "V-Mount Plate #3", "Power"], ["AS-PWR-009", "V-Mount Plate #4", "Power"], ["AS-PWR-010", "V-Mount Plate #5", "Power"], ["AS-PWR-011", "8-Bay Charger", "Power"], ["AS-SUP-001", "Side Handle #1", "Support"], ["AS-SUP-002", "Side Handle #2", "Support"], ["AS-SUP-003", "Top Handle", "Support"], ["AS-SUP-004", "Crab Clamp", "Support"], ["AS-SUP-005", "Swivel Mount 1/4\"", "Support"], ["AS-SUP-006", "Cold Shoe Mount #1", "Support"], ["AS-SUP-007", "Cold Shoe Mount #2", "Support"], ["AS-SUP-008", "Cold Shoe Mount #3", "Support"], ["AS-AUD-001", "DJI Mic Kit", "Audio"], ["AS-AUD-002", "DJI Mic TX1", "Audio"], ["AS-AUD-003", "DJI Mic TX2", "Audio"], ["AS-AUD-004", "DJI Mic RX", "Audio"], ["AS-VID-001", "HDMI-SDI Converter #1", "Video"], ["AS-VID-002", "HDMI-SDI Converter #2", "Video"], ["AS-CBL-001", "HDMI-Micro HDMI", "Cable"], ["AS-CBL-002", "HDMI Cable #2", "Cable"], ["AS-CBL-003", "HDMI Cable #3", "Cable"], ["AS-CBL-004", "HDMI Cable #4", "Cable"], ["AS-CBL-005", "HDMI Cable #5", "Cable"], ["AS-CBL-006", "HDMI Cable #6", "Cable"], ["AS-CBL-007", "HDMI Cable #7", "Cable"], ["AS-CBL-008", "HDMI 8K Cable", "Cable"], ["AS-MED-001", "WD 5TB Drive", "Media"], ["AS-TLS-001", "Multi-Tool #1", "Tools"], ["AS-TLS-002", "Multi-Tool #2", "Tools"]];
 const demoLog = [];
 (function(){ const now=Date.now(), h=3600e3;
@@ -405,10 +704,12 @@ const demoLog = [];
   demoLog.sort((x,y)=>x.at.localeCompare(y.at));
 })();
 function demoState(){ const s={}; demoLog.forEach(l=>{ s[l.id]={status:l.action,job:l.action==='In'&&s[l.id]?s[l.id].job:l.job,at:l.at,by:l.note.replace('Scanned by ','')}; });
-  return {ok:true,items:DEMO_CAT.map(([id,name,cat])=>Object.assign({id,name,cat},s[id]||{status:'In',job:'',at:'',by:''})),recent:demoLog.slice(-60).reverse()}; }
+  return {ok:true,prods:JSON.parse(JSON.stringify(demoProds)),items:DEMO_CAT.map(([id,name,cat])=>Object.assign({id,name,cat},s[id]||{status:'In',job:'',at:'',by:''})),recent:demoLog.slice(-60).reverse()}; }
 async function demoApi(p){ await new Promise(r=>setTimeout(r,250));
   if(p.action==='scan'){ const cur=demoState().items.find(i=>i.id===p.id); const a=p.mode; demoLog.push({at:p.at||new Date().toISOString(),id:p.id,action:a,job:a==='Out'?(p.job||'No job name'):(cur?.job||p.job||''),note:'Scanned by '+p.by}); return {ok:true}; }
   if(p.action==='add'){ DEMO_CAT.push([p.id,p.name,p.cat]); return {ok:true}; }
+  if(p.action==='saveProd'){ const d=JSON.parse(p.data); d.kit=d.kit||[]; if(!d.id){ d.id='PRD-'+String(demoProds.length+1).padStart(4,'0'); demoProds.push(d);} else { const i=demoProds.findIndex(x=>x.id===d.id); demoProds[i]=d; } return {ok:true,id:d.id,prods:JSON.parse(JSON.stringify(demoProds))}; }
+  if(p.action==='delProd'){ const i=demoProds.findIndex(x=>x.id===p.id); if(i>=0) demoProds.splice(i,1); return {ok:true,prods:JSON.parse(JSON.stringify(demoProds))}; }
   return demoState(); }
 
 async function api(params){
@@ -441,6 +742,7 @@ function apply(d){
   gear = new Map(d.items.map(i => [i.id, i]));
   queue.forEach(q => { const it = gear.get(q.id); if (it) Object.assign(it, {status: q.mode, job: q.mode==='Out' ? (q.job || 'No job name') : (it.job || q.job), at: q.at, by: q.by}); });
   recent = d.recent || [];
+  if (d.prods) { prods = d.prods; prodsOn = true; }
   ls('cache', JSON.stringify(d));
   render();
   if (!$('#splash').hidden && who()) { const out=[...gear.values()].filter(i=>i.status==='Out').length; $('#splashmsg').textContent=`Welcome back, ${who()} · ${out} item${out===1?'':'s'} out`; }
@@ -646,9 +948,9 @@ function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id;
 document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $('#dlg').close(); if (b.dataset.set && dlgId) send(dlgId, b.dataset.set); refocus(); });
 
 /* ---------- render ---------- */
-const TITLES = {out:'Out now', in:'In', all:'All gear', hist:'History'};
+const TITLES = {prod:'Productions', out:'Out now', in:'In', all:'All gear', hist:'History'};
 function showTab(t){ tab=t; document.querySelectorAll('#tabbar button[data-tab]').forEach(x=>x.setAttribute('aria-current', x.dataset.tab===t ? 'page' : 'false'));
-  $('#pgscan').hidden = t!=='scan'; $('#hero').hidden = t!=='scan'; $('#pglist').hidden = t==='scan'; $('#signoutrow').hidden = t!=='hist'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
+  $('#pgscan').hidden = t!=='scan'; $('#hero').hidden = t!=='scan'; $('#pglist').hidden = t==='scan' || t==='prod'; $('#pgprod').hidden = t!=='prod'; if (t==='prod' && !['view','pack','edit','pick'].includes(pv.view)) pv.view='list'; $('#signoutrow').hidden = t!=='hist'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
   window.scrollTo(0,0); render(); }
 document.querySelectorAll('#tabbar button[data-tab]').forEach(b => b.onclick = () => { $('#search').value=''; catF=''; showAllList=false; showTab(b.dataset.tab); });
 $('#fab').onclick = () => { if (tab!=='scan') showTab('scan'); $('#cambtn').click(); };
@@ -675,7 +977,8 @@ function render(){
   const q=$('#search').value.trim().toLowerCase();
   const m = it => (!catF || it.cat===catF) && (!q || it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || (it.by||'').toLowerCase().includes(q) || (it.job||'').toLowerCase().includes(q) || (it.cat||'').toLowerCase().includes(q));
   const everything=[...gear.values()].sort((a,b)=>a.id.localeCompare(b.id));
-  { const o=everything.filter(i=>i.status==='Out').length, ob=$('#outbadge'); if (ob) { ob.hidden = !o; ob.textContent = o; } }
+  { const o=prods.filter(p=>['Packing','Out','Returning'].includes(prodState(p).st)).length, ob=$('#outbadge'); if (ob) { ob.hidden = !o; ob.textContent = o; } }
+  if (tab==='prod' && !['edit','pick'].includes(pv.view)) renderProds();
   const all = catF ? everything.filter(i=>i.cat===catF) : everything;
   const n={all:all.length,In:0,Out:0,Repair:0}; all.forEach(i=>n[i.status]=(n[i.status]||0)+1);
   $('#stats').innerHTML=`<div class="stat"><b>${n.all}</b><span>${catF?esc(catLabel(catF)):'Total'}</span></div><div class="stat i"><b>${n.In}</b><span>In</span></div><div class="stat o"><b>${n.Out}</b><span>Out</span></div><div class="stat r"><b>${n.Repair}</b><span>Repair</span></div>`;
@@ -787,11 +1090,13 @@ function renderHome(){
   $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span class="d ${a.c}">${a.c==='r'?ICW:ICC}</span><span><b>${esc(a.i.name)}</b><small>${esc(a.t)}</small></span><span class="ch">${CHEV}</span></li>`).join('') : '<li style="cursor:default"><span class="d" style="background:var(--inbg);color:var(--in)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>All good</b><small>Nothing in repair or out too long.</small></span></li>';
 }
 function renderJob(){}
+const _rh = renderHome; renderHome = function(){ _rh(); try { upcomingCard(); } catch(e) { console.error(e); } };
 const jl0 = () => liveJobs();
 $('#catchips').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; render(); });
 $('#catgrid').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; if(catF==='*'){ catF=''; showAllList=true; } render(); window.scrollTo(0,0); });
 $('#backcat').onclick = () => { catF=''; showAllList=false; $('#search').value=''; render(); window.scrollTo(0,0); };
 $('#pgscan').addEventListener('click', e => {
+  const gp=e.target.closest('[data-goprod]'); if (gp) { const v=gp.dataset.goprod; if (v==='list') { pv.view='list'; showTab('prod'); } else if (v==='new') { pv={view:'edit',id:'',draft:newDraft(),pickCat:'',pickQ:''}; showTab('prod'); } else openProd(v, gp.dataset.v==='pack' ? 'pack' : 'view'); if (gp.dataset.v==='pack') { const p=prods.find(x=>x.id===v); if (p) { $('#job').value=p.title; ls('job',p.title); } } return; }
   if (e.target.closest('#bjobs')) { if (jl0().length) { $('#ljwrap').scrollIntoView({behavior:'smooth',block:'start'}); } else { window.scrollTo({top:0,behavior:'smooth'}); $('#job').focus(); } return; }
   if (e.target.closest('#batt')) { if (!$('#attwrap').hidden) $('#attwrap').scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if (e.target.closest('#blast')) { showTab('hist'); return; }
