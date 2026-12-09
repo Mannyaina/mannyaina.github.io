@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#2a1a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tagged">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Tagged by AHP Media</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f1ea;--card:#fff;--ink:#1d140f;--mute:#7a6a5c;--line:#eadfd2;--soft:#f3ebe1;--hero:#2a1a12;--hfield:#3a281e;--hline:#4d372a;--hmute:#c2ad9c;--glow:rgba(255,120,50,.45);--out:#ff5a1f;--outbg:#fff0e8;--in:#0f8a4a;--inbg:#e6f6ec;--rep:#c62828;--repbg:#fdeaea}
 @media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1c1c1c;--ink:#f2f0ea;--mute:#a39f96;--line:#2a2a2a;--soft:#262626;--hero:#000;--hfield:#232323;--hline:#353535;--hmute:#a39f96;--glow:rgba(255,90,31,.38);--outbg:#3a1d10;--in:#3ccf7e;--inbg:#10301e;--rep:#ff6b6b;--repbg:#3a1414}}
@@ -116,8 +117,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sheet button{height:50px;border-radius:14px;font-weight:700;border:0}
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
-#hero{background:var(--hero);color:#f6f4ef;padding:4px max(4vw,16px) 22px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;margin-top:-1px}
-#hero:after{content:"";position:absolute;right:-110px;top:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+#hero{background:var(--hero);color:#f6f4ef;padding:6px max(4vw,16px) 20px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;margin-top:-1px}
+#hero:after{content:"";position:absolute;right:-130px;top:40px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
 #hero>*{position:relative;z-index:1;max-width:608px;margin-left:auto;margin-right:auto}
 #hero small{display:block;color:var(--hmute);font-weight:600;font-size:13px}
 #hero h2{font:800 32px/1.04 Archivo,Inter,sans-serif;letter-spacing:-.03em;margin:4px auto 16px}#hero h2 span{color:#ff5a1f}
@@ -136,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #hero .modes button[aria-pressed=true]{background:#f3efe6;border-color:#f3efe6;color:#141414}
 #hero .hint{color:var(--hmute)}
 .scancard{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--mute);padding:12px 16px}
-.shd{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}.shd h2{font-size:20px;margin:0}.shd button{border:0;background:none;color:var(--out);font:700 14px Inter,sans-serif;cursor:pointer;padding:0}
+.shd{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}#pgscan>.shd:first-of-type{margin-top:6px}.shd h2{font-size:20px;margin:0}.shd button{border:0;background:none;color:var(--out);font:700 14px Inter,sans-serif;cursor:pointer;padding:0}
 .ljob{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
 .ljt{display:flex;justify-content:space-between;align-items:center;gap:10px}.ljt b{font:800 20px/1.15 Archivo,Inter,sans-serif}
 .live{flex:none;font:700 11px Inter,sans-serif;background:var(--outbg);color:var(--out);padding:4px 9px;border-radius:10px;letter-spacing:.06em}
@@ -161,24 +162,33 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .att2 .d{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}.att2 .d.r{background:var(--repbg);color:var(--rep)}.att2 .d.l{background:var(--outbg);color:var(--out)}
 .att2 b{display:block;font-size:14.5px}.att2 small{font-size:12.5px;color:var(--mute)}.att2 .ch{margin-left:auto;color:var(--mute);flex:none}
 #pglist{border-radius:24px}
+#asbtn .av{width:28px;height:28px;border-radius:50%;background:#ff5a1f;color:#fff;display:grid;place-items:center;font:800 12px Archivo,Inter,sans-serif;flex:none}
+header{border:0}
+.hfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--hmute)}
+.hfoot button{border:0;background:none;color:#ff8a5c;font:700 13px Inter,sans-serif;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hfoot .ml{display:flex;align-items:center;gap:6px}
+.hfoot .ml i{width:7px;height:7px;border-radius:50%;background:#3ccf7e;display:inline-block}
+.estate{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.estate .ei{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.estate b{display:block;font:800 16px/1.25 Archivo,Inter,sans-serif}.estate small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ei.g{background:var(--inbg);color:var(--in)}.ei.o{background:var(--outbg);color:var(--out)}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
-#ptr{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-70px);z-index:40;display:flex;align-items:center;gap:10px;background:#141414;color:#fff;font:700 13.5px Inter,sans-serif;padding:8px 16px 8px 10px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;white-space:nowrap}
-@media(prefers-color-scheme:dark){#ptr{background:#262626;border:1px solid #3a3a3a}}
-#ptr.anim{transition:transform .25s,opacity .25s}
-#ptr .pq{position:relative;width:26px;height:26px;flex:none}
-#ptr .pq svg{width:26px;height:26px;display:block}
-#ptr .pl{position:absolute;left:4px;right:4px;top:12px;height:2px;border-radius:2px;background:#ff5a1f;box-shadow:0 0 6px #ff5a1f;opacity:0}
-#ptr.busy .pl{opacity:1;animation:ptrsweep .9s ease-in-out infinite alternate}
-@keyframes ptrsweep{from{top:4px}to{top:20px}}
-#ptr .pk{display:none;width:26px;height:26px;flex:none}
-#ptr.done .pq{display:none}#ptr.done .pk{display:block}
-#ptr.fail .pk path{stroke:#ff6b6b}
+#hline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:0 3px 3px 0;opacity:0;pointer-events:none}
+#hline.busy{width:40%!important;opacity:1;animation:hsweep 1s ease-in-out infinite alternate;border-radius:3px}
+@keyframes hsweep{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
+#hline.fade{transition:opacity .4s,width .3s}
+#syncchip{height:36px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;border-radius:18px;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.5);color:#fff;font:700 13.5px Inter,sans-serif;white-space:nowrap}
+#syncchip .sq{position:relative;width:22px;height:22px;flex:none}#syncchip .sq svg{width:22px;height:22px;display:block}
+#syncchip .sl{position:absolute;left:3px;right:3px;top:10px;height:2px;border-radius:2px;background:#ff5a1f;box-shadow:0 0 6px #ff5a1f;animation:ptrsweep .9s ease-in-out infinite alternate}
+@keyframes ptrsweep{from{top:3px}to{top:17px}}
+#syncchip.done{background:rgba(60,207,126,.14);border-color:rgba(60,207,126,.5)}#syncchip.fail{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.5)}
+#syncchip .sk{display:none}#syncchip.done .sq,#syncchip.fail .sq{display:none}#syncchip.done .sk,#syncchip.fail .sk{display:block}#syncchip.fail .sk path{stroke:#ff6b6b}
 #app.pulling{transition:none}#app.settle{transition:transform .25s}
 .asrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .asrow span{font-size:13px;font-weight:600;color:var(--mute)}
 .hr{display:flex;align-items:center;gap:10px;flex:none}
-#asbtn{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #3a3a3a;background:#232323;color:#f6f4ef;font-weight:600;font-size:14px;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#asbtn{height:36px;padding:0 13px 0 4px;display:flex;align-items:center;gap:8px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#f6f4ef;font-weight:600;font-size:14px;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:480px){header h1{font-size:22px}#synctxt{display:none}}
 .kit{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .kit input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--out);flex:none}
@@ -229,7 +239,7 @@ html,body{overscroll-behavior-y:contain}
  <div class="sg">by AHP Media</div>
  <div id="splashmsg"></div>
 </div>
-<header><h1>Tagged <span class="by">by AHP Media</span></h1><div class="hr"><button id="asbtn" type="button" hidden>Name</button><span id="sync" class="wait" title="Sync status"><i></i><span id="synctxt">Loading</span></span></div></header>
+<header><h1>Tagged <span class="by">by AHP Media</span></h1><div class="hr"><button id="asbtn" type="button" hidden>Name</button><span id="sync" class="wait" title="Sync status"><i></i><span id="synctxt">Loading</span></span><span id="syncchip" hidden aria-live="polite"><span class="sq"><svg viewBox="0 0 26 26" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V4a1 1 0 0 1 1-1h5M17 3h5a1 1 0 0 1 1 1v5M23 17v5a1 1 0 0 1-1 1h-5M9 23H4a1 1 0 0 1-1-1v-5"/></svg><i class="sl"></i></span><svg class="sk" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3ccf7e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="synctx">Syncing…</span></span></div><i id="hline"></i></header>
 
 <section id="login" hidden>
  <div class="card">
@@ -246,7 +256,7 @@ html,body{overscroll-behavior-y:contain}
  <h2>What are we<br><span>shooting</span> today?</h2>
  <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="text" id="job" placeholder="Job or client name…" autocomplete="off" aria-label="Job or client"><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
  <div class="jchips" id="jchips"></div>
- <div class="modeline"><span id="modelbl">Scanning: Auto</span><button type="button" id="modetog">Change</button></div>
+ <div class="hfoot"><span class="ml"><i></i><span id="modelbl">Auto mode</span> · <button type="button" id="modetog">Change</button></span><button type="button" id="typebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type an ID</button></div>
  <div id="modebox" hidden>
   <div class="modes" role="group" aria-label="Scan mode">
    <button data-mode="Auto" aria-pressed="true">Auto</button>
@@ -259,8 +269,8 @@ html,body{overscroll-behavior-y:contain}
 </section>
 <main id="app" hidden>
 <section id="pgscan">
- <div class="card scancard"><span>Scanner connected? Just scan.</span><button class="link" id="typebtn" type="button">Type an ID</button><button id="cambtn" type="button" hidden>Scan with camera</button></div>
- <div id="typebox" hidden><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AHP-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
+ <button id="cambtn" type="button" hidden>Scan with camera</button>
+ <div id="typebox" hidden style="margin-bottom:4px"><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AHP-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
  <div id="result" hidden></div>
  <div class="shd"><h2>Live jobs</h2><button type="button" id="ljall" data-go="out"></button></div>
  <div id="ljobs"></div>
@@ -310,7 +320,6 @@ html,body{overscroll-behavior-y:contain}
  <div id="camguide"></div>
  <div id="cambar"><div id="camres"><span>Point the camera at a QR label</span></div><button id="camclose" type="button">Done scanning</button></div>
 </div>
-<div id="ptr" aria-live="polite"><span class="pq"><svg viewBox="0 0 26 26" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V4a1 1 0 0 1 1-1h5M17 3h5a1 1 0 0 1 1 1v5M23 17v5a1 1 0 0 1-1 1h-5M9 23H4a1 1 0 0 1-1-1v-5"/></svg><i class="pl"></i></span><svg class="pk" viewBox="0 0 26 26" fill="none"><path d="M6.5 13.5l4.5 4.5 8.5-9" stroke="#3ccf7e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="ptrtxt">Pull to sync</span></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -426,7 +435,7 @@ $('#job').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefa
 function setMode(m){
   mode=m; document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode===m));
   $('#modehint').textContent = mode==='Auto' ? "Auto: gear that's in goes out on this job. Gear that's out comes back in." : `Every scan marks the item ${mode==='Repair'?'for repair':mode.toLowerCase()}.`;
-  $('#modelbl').textContent = 'Scanning: '+(mode==='Auto'?'Auto':mode==='Repair'?'Repair':'Always '+mode.toLowerCase());
+  $('#modelbl').textContent = mode==='Auto'?'Auto mode':mode==='Repair'?'Repair mode':'Always '+mode.toLowerCase();
 }
 document.querySelectorAll('.modes button').forEach(b => b.onclick = () => { setMode(b.dataset.mode); document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
 $('#modetog').onclick = () => { const h=$('#modebox').hidden; $('#modebox').hidden=!h; $('#modetog').textContent = h ? 'Done' : 'Change'; };
@@ -488,7 +497,7 @@ async function addItem(id){
 /* ---------- scanning as ---------- */
 function crewList(){ try { return JSON.parse(ls('crew') || '[]'); } catch(e){ return []; } }
 function addCrew(n){ n=String(n||'').trim(); if(!n) return; const c=crewList().filter(x=>x.toLowerCase()!==n.toLowerCase()); c.unshift(n); ls('crew', JSON.stringify(c.slice(0,20))); }
-function showWho(){ const b=$('#asbtn'); b.hidden=false; b.textContent = who() || 'Choose name'; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
+function showWho(){ const b=$('#asbtn'); b.hidden=false; const n=who()||''; b.innerHTML = `<span class="av">${esc((n[0]||'?').toUpperCase())}</span>${esc(n||'Choose name')}`; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
 function renderNames(){ const w=who(); $('#namelist').innerHTML = crewList().map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${n===w}">${esc(n)}</button>`).join(''); }
 function openNames(){ renderNames(); $('#newname').value=''; const k = ls('kit')==='1'; $('#kitmode').checked = k; $('.kit').hidden = !k; $('#asdlg').showModal(); }
 $('#asbtn').onclick = openNames;
@@ -543,10 +552,10 @@ async function camLoop(){
 
 /* ---------- pull to refresh ---------- */
 let ptrY=null, ptrD=0, ptrBusy=false;
-const ptr=$('#ptr');
-const ptrTxt=$('#ptrtxt'), movers=[$('#hero'),$('#app')];
-function ptrShow(d, txt){ ptr.classList.remove('anim'); const y=Math.min(d,90); ptr.style.opacity=Math.min(1,d/40); ptr.style.transform=`translate(-50%,${y-70}px)`; movers.forEach(el=>{ el.style.transition='none'; el.style.transform=`translateY(${y*0.8}px)`; }); if(txt) ptrTxt.textContent=txt; }
-function ptrHide(){ ptr.classList.add('anim'); ptr.style.opacity=0; ptr.style.transform='translate(-50%,-70px)'; movers.forEach(el=>{ el.style.transition='transform .25s'; el.style.transform=''; }); setTimeout(()=>{ ptr.classList.remove('busy','done','fail'); movers.forEach(el=>{ if(!el.style.transform){ el.style.removeProperty('transform'); el.style.removeProperty('transition'); } }); },300); }
+const hline=$('#hline'), schip=$('#syncchip'), stx=$('#synctx');
+function ptrShow(d){ hline.classList.remove('fade','busy'); hline.style.opacity=Math.min(1,d/25); hline.style.width=Math.min(100,d/70*100)+'%'; hline.style.background = d>70 ? '#3ccf7e' : ''; }
+function ptrHide(){ hline.classList.add('fade'); hline.style.opacity=0; hline.style.width='0'; }
+function chip(on, cls, txt){ schip.className=cls||''; if(txt) stx.textContent=txt; schip.hidden=!on; $('#asbtn').hidden=on; $('#sync').hidden=on; }
 document.addEventListener('touchstart', e => {
   if (ptrBusy || $('#app').hidden || !$('#cam').hidden || document.querySelector('dialog[open]') || window.scrollY > 0) { ptrY=null; return; }
   ptrY=e.touches[0].clientY; ptrD=0;
@@ -555,18 +564,17 @@ document.addEventListener('touchmove', e => {
   if (ptrY===null) return;
   ptrD=(e.touches[0].clientY-ptrY)*0.6;
   if (ptrD<=0 || window.scrollY>0) { ptrHide(); return; }
-  ptrShow(ptrD, ptrD>70 ? 'Release to sync' : 'Pull to sync');
+  ptrShow(ptrD);
 }, {passive:true});
 document.addEventListener('touchend', async () => {
   if (ptrY===null) return; ptrY=null;
   if (ptrD>70) {
-    ptrBusy=true; ptr.classList.add('busy'); ptrShow(70,'Syncing gear…');
+    ptrBusy=true; hline.style.background=''; hline.style.width=''; hline.style.opacity=''; hline.classList.add('busy'); chip(true,'','Syncing…');
     try { await flush(); await load(); } finally {
-      ptrBusy=false; ptr.classList.remove('busy');
+      ptrBusy=false; hline.classList.remove('busy'); ptrHide();
       const bad = $('#sync').className==='bad';
-      ptr.classList.add('done'); if (bad) ptr.classList.add('fail');
-      ptrTxt.textContent = bad ? 'No signal · will retry' : `Up to date · ${gear.size} item${gear.size===1?'':'s'}`;
-      setTimeout(ptrHide, 1100); }
+      chip(true, bad?'fail':'done', bad ? 'No signal' : 'Up to date');
+      setTimeout(()=>chip(false), 1300); }
   } else ptrHide();
   ptrD=0;
 });
@@ -670,10 +678,11 @@ function renderHome(){
   // job chips: live jobs first, then recent job names
   const names=[]; jl.forEach(j=>names.push(j.name)); recent.forEach(e=>{ if(e.job && e.job!=='No job name') names.push(e.job); });
   const uniq=[...new Set(names)].filter(n=>n && n!=='No job name').slice(0,4);
-  $('#jchips').innerHTML = uniq.map(n=>`<button type="button" data-job="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('') + '<button type="button" class="new">+ New job</button>';
+  $('#jchips').innerHTML = uniq.map(n=>`<button type="button" data-job="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('') ;
+  $('#jchips').hidden = !uniq.length;
   // live jobs
   $('#ljall').textContent = jl.length ? `${jl.length} on` : '';
-  if (!jl.length) $('#ljobs').innerHTML='<div class="empty2"><i></i>No jobs on. All gear is in.</div>';
+  if (!jl.length) $('#ljobs').innerHTML='<div class="estate"><span class="ei o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>No jobs on right now</b><small>Type a job above, then scan the kit out.</small></span></div>';
   else {
     const main = jl.find(j=>j.name===cur) || jl[0];
     const crew=[...main.crew];
@@ -689,12 +698,12 @@ function renderHome(){
     $('#ljobs').innerHTML=html;
   }
   // kit ring
-  const tot=all.length||1, C=2*Math.PI*48, fi=c.In/tot*C, fo=(c.Out+c.Repair)/tot*C;
-  $('#kring').innerHTML=`<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--soft)" stroke-width="14"/>${c.In?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--in)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fi-8,0.1)} ${C}" transform="rotate(-90 60 60)"/>`:''}${(c.Out+c.Repair)?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--out)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fo-8,0.1)} ${C}" stroke-dashoffset="${-fi}" transform="rotate(-90 60 60)"/>`:''}<text x="60" y="70" text-anchor="middle" fill="var(--ink)" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="30">${c.In}</text></svg><span><b>${c.In} of ${all.length} in the studio</b><span class="kp i">${c.In} in</span><span class="kp o">${c.Out} out</span><span class="kp r">${c.Repair} repair</span></span>`;
+  const tot=all.length||1, C=2*Math.PI*48, fi=c.In/tot*C, fo=(c.Out+c.Repair)/tot*C, full=c.In===all.length&&all.length>0;
+  $('#kring').innerHTML=`<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--soft)" stroke-width="14"/>${full?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--in)" stroke-width="14"/>`:c.In?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--in)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fi-8,0.1)} ${C}" transform="rotate(-90 60 60)"/>`:''}${(c.Out+c.Repair)?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--out)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fo-8,0.1)} ${C}" stroke-dashoffset="${-fi}" transform="rotate(-90 60 60)"/>`:''}<text x="60" y="70" text-anchor="middle" fill="var(--ink)" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="30">${c.In}</text></svg><span><b>${full?'Everything is in':c.In+' of '+all.length+' in the studio'}</b><span class="kp i">${c.In} in</span><span class="kp o">${c.Out} out</span><span class="kp r">${c.Repair} repair</span></span>`;
   // attention
   const now=Date.now(), att=[];
   all.forEach(i=>{ if(i.status==='Repair') att.push({i,t:'In repair'+(i.at?' · '+Math.max(0,Math.floor((now-new Date(i.at))/864e5))+' days':''),c:'r'}); else if(i.status==='Out' && i.at && now-new Date(i.at)>3*864e5) att.push({i,t:`Out ${Math.floor((now-new Date(i.at))/864e5)} days`+(i.by?' · '+i.by:''),c:'l'}); });
-  $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span class="d ${a.c}">${a.c==='r'?ICW:ICC}</span><span><b>${esc(a.i.name)}</b><small>${esc(a.t)}</small></span><span class="ch">${CHEV}</span></li>`).join('') : '<li class="empty2" style="cursor:default;border:0"><i></i>All good. Nothing needs attention.</li>';
+  $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span class="d ${a.c}">${a.c==='r'?ICW:ICC}</span><span><b>${esc(a.i.name)}</b><small>${esc(a.t)}</small></span><span class="ch">${CHEV}</span></li>`).join('') : '<li style="cursor:default"><span class="d" style="background:var(--inbg);color:var(--in)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>All good</b><small>Nothing in repair or out too long.</small></span></li>';
 }
 function renderJob(){}
 $('#catchips').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; render(); });
