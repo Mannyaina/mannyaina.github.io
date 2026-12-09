@@ -27,14 +27,20 @@ header h1 .by{font:600 12px Inter,sans-serif;color:#ff5a1f}
 #sync i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
 #sync.ok i{background:#3ccf7e}#sync.bad i{background:#ff6b6b}#sync.wait i{background:#ffb020}
 main{display:grid;gap:16px;padding:16px max(4vw,16px) calc(40px + env(safe-area-inset-bottom));max-width:1240px;margin:auto}
-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;max-width:640px!important}
-#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;max-width:640px!important}
+#tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:rgba(20,20,20,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);color:#b9b4aa}
+@media(prefers-color-scheme:dark){#tabbar{background:rgba(38,38,38,.92);border:1px solid #333;box-shadow:0 10px 30px rgba(0,0,0,.5);color:#a39f96}}
 #tabbar[hidden]{display:none}
-#tabbar button{border:0;background:none;color:var(--mute);font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:52px;cursor:pointer}
-#tabbar button[aria-current=page]{color:var(--out)}
-#tabbar .ni{position:relative;display:block;width:26px;height:26px}
-#tabbar svg{width:26px;height:26px}
-#tabbar .nb{position:absolute;top:-4px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--out);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
+#tabbar button{border:0;background:none;color:inherit;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;min-width:46px;padding:0;border-radius:25px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,padding .25s}
+#tabbar button .tl{display:none}
+#tabbar button[aria-current=page]{background:#f3efe6;color:#141414;padding:0 16px 0 13px}
+#tabbar button[aria-current=page] .tl{display:inline}
+#tabbar #fab{width:56px;height:56px;min-width:56px;border-radius:50%;background:var(--out);color:#fff;box-shadow:0 6px 18px rgba(255,90,31,.45);padding:0}
+#tabbar #fab:active{transform:scale(.94)}
+#tabbar #fab svg{width:28px;height:28px}
+#tabbar .ni{position:relative;display:block;width:24px;height:24px}
+#tabbar svg{width:24px;height:24px;display:block}
+#tabbar .nb{position:absolute;top:-6px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--out);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
 #pgtitle{font-size:24px;margin:2px 0 12px}
 .withchk{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card);font-size:14px;color:var(--ink);border:1px solid var(--line)}.withchk b{font-weight:700}
 .catchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -108,12 +114,22 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 dialog::backdrop{background:rgba(0,0,0,.45)}
 .sheet{display:grid;gap:8px;margin-top:12px}
 .sheet button{height:48px;border-radius:10px;font-weight:700;border:0}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
-#ptr{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-60px);z-index:40;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 14px;border-radius:20px;opacity:0;pointer-events:none;white-space:nowrap}
-#ptr.anim{transition:transform .2s,opacity .2s}
+#ptr{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-70px);z-index:40;display:flex;align-items:center;gap:10px;background:#141414;color:#fff;font:700 13.5px Inter,sans-serif;padding:8px 16px 8px 10px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;white-space:nowrap}
+@media(prefers-color-scheme:dark){#ptr{background:#262626;border:1px solid #3a3a3a}}
+#ptr.anim{transition:transform .25s,opacity .25s}
+#ptr .pq{position:relative;width:26px;height:26px;flex:none}
+#ptr .pq svg{width:26px;height:26px;display:block}
+#ptr .pl{position:absolute;left:4px;right:4px;top:12px;height:2px;border-radius:2px;background:#ff5a1f;box-shadow:0 0 6px #ff5a1f;opacity:0}
+#ptr.busy .pl{opacity:1;animation:ptrsweep .9s ease-in-out infinite alternate}
+@keyframes ptrsweep{from{top:4px}to{top:20px}}
+#ptr .pk{display:none;width:26px;height:26px;flex:none}
+#ptr.done .pq{display:none}#ptr.done .pk{display:block}
+#ptr.fail .pk path{stroke:#ff6b6b}
+#app.pulling{transition:none}#app.settle{transition:transform .25s}
 .asrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .asrow span{font-size:13px;font-weight:600;color:var(--mute)}
 .hr{display:flex;align-items:center;gap:10px;flex:none}
@@ -219,7 +235,7 @@ html,body{overscroll-behavior-y:contain}
  <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button></div>
 </section>
 </main>
-<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span>Scan</button><button data-tab="out" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><b class="nb" id="outbadge" hidden></b></span>Out</button><button data-tab="in" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></span>In</button><button data-tab="all" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>All gear</button><button data-tab="hist" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>History</button></nav>
+<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-label="Home" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="tl">Home</span></button><button data-tab="out" aria-label="Out" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><b class="nb" id="outbadge" hidden></b></span><span class="tl">Out</span></button><button id="fab" type="button" aria-label="Scan with camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button data-tab="all" aria-label="All gear" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="tl">All gear</span></button><button data-tab="hist" aria-label="History" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tl">History</span></button></nav>
 
 <dialog id="dlg">
  <div class="big" id="dlgname"></div><div class="meta" id="dlgsub"></div>
@@ -251,7 +267,7 @@ html,body{overscroll-behavior-y:contain}
  <div id="camguide"></div>
  <div id="cambar"><div id="camres"><span>Point the camera at a QR label</span></div><button id="camclose" type="button">Done scanning</button></div>
 </div>
-<div id="ptr" aria-live="polite">Pull to refresh</div>
+<div id="ptr" aria-live="polite"><span class="pq"><svg viewBox="0 0 26 26" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V4a1 1 0 0 1 1-1h5M17 3h5a1 1 0 0 1 1 1v5M23 17v5a1 1 0 0 1-1 1h-5M9 23H4a1 1 0 0 1-1-1v-5"/></svg><i class="pl"></i></span><svg class="pk" viewBox="0 0 26 26" fill="none"><path d="M6.5 13.5l4.5 4.5 8.5-9" stroke="#3ccf7e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="ptrtxt">Pull to sync</span></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -472,8 +488,9 @@ async function camLoop(){
 /* ---------- pull to refresh ---------- */
 let ptrY=null, ptrD=0, ptrBusy=false;
 const ptr=$('#ptr');
-function ptrShow(d, txt){ ptr.classList.remove('anim'); ptr.style.opacity=Math.min(1,d/40); ptr.style.transform=`translate(-50%,${Math.min(d,90)-60}px)`; ptr.textContent=txt; }
-function ptrHide(){ ptr.classList.add('anim'); ptr.style.opacity=0; ptr.style.transform='translate(-50%,-60px)'; }
+const ptrTxt=$('#ptrtxt'), appEl=$('#app');
+function ptrShow(d, txt){ ptr.classList.remove('anim'); appEl.classList.remove('settle'); const y=Math.min(d,90); ptr.style.opacity=Math.min(1,d/40); ptr.style.transform=`translate(-50%,${y-70}px)`; appEl.style.transform=`translateY(${y*0.8}px)`; if(txt) ptrTxt.textContent=txt; }
+function ptrHide(){ ptr.classList.add('anim'); appEl.classList.add('settle'); ptr.style.opacity=0; ptr.style.transform='translate(-50%,-70px)'; appEl.style.transform=''; setTimeout(()=>{ ptr.classList.remove('busy','done','fail'); appEl.classList.remove('settle'); if(!appEl.style.transform) appEl.style.removeProperty('transform'); },300); }
 document.addEventListener('touchstart', e => {
   if (ptrBusy || $('#app').hidden || !$('#cam').hidden || document.querySelector('dialog[open]') || window.scrollY > 0) { ptrY=null; return; }
   ptrY=e.touches[0].clientY; ptrD=0;
@@ -482,13 +499,18 @@ document.addEventListener('touchmove', e => {
   if (ptrY===null) return;
   ptrD=(e.touches[0].clientY-ptrY)*0.6;
   if (ptrD<=0 || window.scrollY>0) { ptrHide(); return; }
-  ptrShow(ptrD, ptrD>70 ? 'Release to refresh' : 'Pull to refresh');
+  ptrShow(ptrD, ptrD>70 ? 'Release to sync' : 'Pull to sync');
 }, {passive:true});
 document.addEventListener('touchend', async () => {
   if (ptrY===null) return; ptrY=null;
   if (ptrD>70) {
-    ptrBusy=true; ptrShow(80,'Refreshing…');
-    try { await flush(); await load(); } finally { ptrBusy=false; ptr.textContent = $('#sync').className==='bad' ? 'No connection' : 'Up to date'; setTimeout(ptrHide, 700); }
+    ptrBusy=true; ptr.classList.add('busy'); ptrShow(70,'Syncing gear…');
+    try { await flush(); await load(); } finally {
+      ptrBusy=false; ptr.classList.remove('busy');
+      const bad = $('#sync').className==='bad';
+      ptr.classList.add('done'); if (bad) ptr.classList.add('fail');
+      ptrTxt.textContent = bad ? 'No signal · will retry' : `Up to date · ${gear.size} item${gear.size===1?'':'s'}`;
+      setTimeout(ptrHide, 1100); }
   } else ptrHide();
   ptrD=0;
 });
@@ -501,10 +523,11 @@ document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $(
 
 /* ---------- render ---------- */
 const TITLES = {out:'Out now', in:'In', all:'All gear', hist:'History'};
-function showTab(t){ tab=t; document.querySelectorAll('#tabbar button').forEach(x=>x.setAttribute('aria-current', x.dataset.tab===t ? 'page' : 'false'));
+function showTab(t){ tab=t; document.querySelectorAll('#tabbar button[data-tab]').forEach(x=>x.setAttribute('aria-current', x.dataset.tab===t ? 'page' : 'false'));
   $('#pgscan').hidden = t!=='scan'; $('#pglist').hidden = t==='scan'; $('#signoutrow').hidden = t!=='hist'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
   window.scrollTo(0,0); render(); }
-document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => { $('#search').value=''; catF=''; showTab(b.dataset.tab); });
+document.querySelectorAll('#tabbar button[data-tab]').forEach(b => b.onclick = () => { $('#search').value=''; catF=''; showTab(b.dataset.tab); });
+$('#fab').onclick = () => { if (tab!=='scan') showTab('scan'); $('#cambtn').click(); };
 $('#search').addEventListener('input', render);
 const base = n => /#\d+\s*$/.test(String(n||'')) ? String(n).replace(/\s*#\d+\s*$/,'').trim() : '\u0001'+n;
 let groups = new Map();
