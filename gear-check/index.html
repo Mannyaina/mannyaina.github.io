@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" style="background:#0e0e0e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12,6 +12,18 @@
 <meta name="apple-mobile-web-app-title" content="Tagged">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1080x2340.png">
+<script>try{if(sessionStorage.getItem('splash')!=='1')document.documentElement.className='splashing'}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <title>Tagged by AHP Media</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -237,7 +249,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 .kit input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--out);flex:none}
 .kit small{display:block;color:var(--mute);font-size:13px}
 #splash{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
-#splash.out{opacity:0;visibility:hidden}
+#splash.out{opacity:0;visibility:hidden;transition:opacity .3s ease .16s,visibility 0s linear .46s}#splash>*{transition:opacity .16s ease,transform .2s ease}#splash.out>*{opacity:0!important;transform:scale(.94)!important;animation:none!important}
 #splash svg{width:min(42vw,170px);height:auto;overflow:visible}
 #splash .fp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
 #splash .fp:nth-of-type(2){animation-delay:.12s}#splash .fp:nth-of-type(3){animation-delay:.24s}
@@ -797,15 +809,15 @@ try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.items) { gear = ne
 if (location.hash === '#kitphone') { ls('kit', '1'); try { history.replaceState(null, '', location.pathname); } catch(e){} setTimeout(() => toast('This phone is now the kit phone'), 2600); }
 /* ---------- intro ---------- */
 let splashSeen = false; try { splashSeen = sessionStorage.getItem('splash')==='1'; } catch(e){}
-function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; document.documentElement.classList.remove('splashing'); afterSplash(); }, 460); }
+function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; document.documentElement.classList.remove('splashing'); document.documentElement.style.background=''; afterSplash(); }, 470); }
 function afterSplash(){ if (!$('#app').hidden && ls('kit')==='1') openNames(); else refocus(); }
-if (splashSeen) { $('#splash').hidden = true; }
+if (splashSeen) { $('#splash').hidden = true; document.documentElement.style.background=''; }
 else {
   document.documentElement.classList.add('splashing');
   const out = [...gear.values()].filter(i=>i.status==='Out').length;
   $('#splashmsg').textContent = pin() && who() ? `Welcome back, ${who()}${gear.size ? ` · ${out} item${out===1?'':'s'} out` : ''}` : 'Scan it out. Scan it back.';
   $('#splash').addEventListener('click', hideSplash);
-  setTimeout(hideSplash, 2300);
+  setTimeout(hideSplash, 1700);
 }
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (ls('kit')==='1' && hiddenAt && Date.now()-hiddenAt > 10*60e3 && !$('#app').hidden) openNames(); });
