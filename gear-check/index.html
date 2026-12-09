@@ -810,14 +810,25 @@ else {
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (ls('kit')==='1' && hiddenAt && Date.now()-hiddenAt > 10*60e3 && !$('#app').hidden) openNames(); });
 if (pin()) start(); else { $('#login').hidden = false; $('#who').value = who(); setSync('wait', 'Sign in'); }
-let swReg = null;
+let swReg = null; let lastTouch = Date.now(); ['touchstart','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now();},{passive:true}));
 if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { swReg = r; r.update().catch(()=>{}); }).catch(()=>{});
   let reloaded = false;
-  const safeReload = () => { if (reloaded) return; if (!$('#cam').hidden || document.querySelector('dialog[open]') || queue.length) { setTimeout(safeReload, 3000); return; } reloaded = true; try{ sessionStorage.setItem('justUpdated','1'); }catch(e){} location.reload(); };
+  const busy = () => !$('#cam').hidden || !!document.querySelector('dialog[open]') || queue.length>0 || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  const doReload = () => { if (reloaded) return; reloaded = true; try{ sessionStorage.setItem('justUpdated','1'); }catch(e){} location.reload(); };
+  // Apply an update without a visible jump: during the intro, or the moment the app goes to the background.
+  const safeReload = () => {
+    const sp=$('#splash');
+    if (document.hidden || (sp && !sp.hidden && !sp.classList.contains('out'))) { doReload(); return; }
+    const onHide = () => { if (document.hidden && !busy()) { document.removeEventListener('visibilitychange', onHide); doReload(); } };
+    document.addEventListener('visibilitychange', onHide);
+    // if they stay in the app, apply when idle on Home for a while
+    const idle = () => { if (reloaded) return; if (busy() || tab!=='scan' || Date.now()-lastTouch<8000) { setTimeout(idle, 4000); return; } doReload(); };
+    setTimeout(idle, 4000);
+  };
   setInterval(() => { if (!document.hidden && swReg) swReg.update().catch(()=>{}); }, 30000);
-  try { if (sessionStorage.getItem('justUpdated')==='1') { sessionStorage.removeItem('justUpdated'); setTimeout(()=>toast('Tagged updated ✓'), 800); } } catch(e){}
+  try { if (sessionStorage.getItem('justUpdated')==='1') { sessionStorage.removeItem('justUpdated'); } } catch(e){}
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) safeReload(); });
 }
 }
