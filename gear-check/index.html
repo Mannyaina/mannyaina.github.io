@@ -236,7 +236,7 @@ html{background:var(--bg)}html.splashing{background:#0e0e0e}
 .kit{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .kit input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--out);flex:none}
 .kit small{display:block;color:var(--mute);font-size:13px}
-#splash{position:fixed;top:0;left:0;right:0;bottom:auto;height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom));min-height:calc(100% + 120px);z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash svg{width:min(42vw,170px);height:auto;overflow:visible}
 #splash .fp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
@@ -799,8 +799,9 @@ if (location.hash === '#kitphone') { ls('kit', '1'); try { history.replaceState(
 let splashSeen = false; try { splashSeen = sessionStorage.getItem('splash')==='1'; } catch(e){}
 function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; document.documentElement.classList.remove('splashing'); afterSplash(); }, 460); }
 function afterSplash(){ if (!$('#app').hidden && ls('kit')==='1') openNames(); else refocus(); }
-if (splashSeen) { $('#splash').hidden = true; } else { document.documentElement.classList.add('splashing'); }
+if (splashSeen) { $('#splash').hidden = true; }
 else {
+  document.documentElement.classList.add('splashing');
   const out = [...gear.values()].filter(i=>i.status==='Out').length;
   $('#splashmsg').textContent = pin() && who() ? `Welcome back, ${who()}${gear.size ? ` · ${out} item${out===1?'':'s'} out` : ''}` : 'Scan it out. Scan it back.';
   $('#splash').addEventListener('click', hideSplash);
