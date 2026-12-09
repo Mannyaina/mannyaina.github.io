@@ -216,6 +216,7 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 @media(prefers-color-scheme:dark){.kchip{--ico:#0b0b0b;--icw:#f2f0ea}.kchip .ci{background:#3a3631}}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
+html{background:var(--bg)}html.splashing{background:#0e0e0e}
 #hline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:0 3px 3px 0;opacity:0;pointer-events:none}
 #hline.busy{width:40%!important;opacity:1;animation:hsweep 1s ease-in-out infinite alternate;border-radius:3px}
 @keyframes hsweep{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
@@ -235,7 +236,7 @@ html,body{overscroll-behavior-y:contain}
 .kit{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .kit input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--out);flex:none}
 .kit small{display:block;color:var(--mute);font-size:13px}
-#splash{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
+#splash{position:fixed;top:0;left:0;right:0;bottom:auto;height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom));min-height:calc(100% + 120px);z-index:100;background:#0e0e0e;color:#f6f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,visibility .45s;cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash svg{width:min(42vw,170px);height:auto;overflow:visible}
 #splash .fp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
@@ -796,9 +797,9 @@ try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.items) { gear = ne
 if (location.hash === '#kitphone') { ls('kit', '1'); try { history.replaceState(null, '', location.pathname); } catch(e){} setTimeout(() => toast('This phone is now the kit phone'), 2600); }
 /* ---------- intro ---------- */
 let splashSeen = false; try { splashSeen = sessionStorage.getItem('splash')==='1'; } catch(e){}
-function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; afterSplash(); }, 460); }
+function hideSplash(){ const sp=$('#splash'); if (sp.classList.contains('out')) return; sp.classList.add('out'); try{ sessionStorage.setItem('splash','1'); }catch(e){} setTimeout(()=>{ sp.hidden=true; document.documentElement.classList.remove('splashing'); afterSplash(); }, 460); }
 function afterSplash(){ if (!$('#app').hidden && ls('kit')==='1') openNames(); else refocus(); }
-if (splashSeen) { $('#splash').hidden = true; }
+if (splashSeen) { $('#splash').hidden = true; } else { document.documentElement.classList.add('splashing'); }
 else {
   const out = [...gear.values()].filter(i=>i.status==='Out').length;
   $('#splashmsg').textContent = pin() && who() ? `Welcome back, ${who()}${gear.size ? ` · ${out} item${out===1?'':'s'} out` : ''}` : 'Scan it out. Scan it back.';
