@@ -21,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.stamp,.big{font-family:Archivo,Inter,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;background:var(--hero);color:#f6f4ef;position:relative;z-index:2}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) max(4vw,16px) 10px;background:var(--hero);color:#f6f4ef;position:relative;z-index:2}
 header h1{margin:0;font-size:24px;font-weight:800;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 header h1 .by{font:600 12px Inter,sans-serif;color:#ff5a1f}
 #sync{font-size:13px;display:flex;align-items:center;gap:6px}
@@ -117,17 +117,17 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sheet button{height:50px;border-radius:14px;font-weight:700;border:0}
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
-#hero{background:var(--hero);color:#f6f4ef;padding:6px max(4vw,16px) 20px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;margin-top:-1px}
-#hero:after{content:"";position:absolute;right:-130px;top:40px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+#hero{background:var(--hero);color:#f6f4ef;padding:0 max(4vw,16px) 16px;border-radius:0 0 28px 28px!important;border-radius:0 0 30px 30px;position:relative;overflow:hidden;margin-top:-1px}
+#hero:after{content:"";position:absolute;right:-110px;top:-10px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
 #hero>*{position:relative;z-index:1;max-width:608px;margin-left:auto;margin-right:auto}
 #hero small{display:block;color:var(--hmute);font-weight:600;font-size:13px}
-#hero h2{font:800 32px/1.04 Archivo,Inter,sans-serif;letter-spacing:-.03em;margin:4px auto 16px}#hero h2 span{color:#ff5a1f}
+#hero h2{font:800 24px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:2px auto 12px}#hero h2 span{color:#ff5a1f}
 .jfield{display:flex;align-items:center;gap:10px;background:var(--hfield);border:1px solid var(--hline);border-radius:18px;padding:5px 6px 5px 14px}
 .jfield svg{flex:none;color:var(--hmute)}
 .jfield input[type=text]{flex:1;border:0;background:none;height:44px;padding:0;color:#f6f4ef;font-size:16px}.jfield input::placeholder{color:var(--hmute)}
 .jfield input:focus-visible{outline:0}
 .jfield button{flex:none;width:44px;height:44px;border:0;border-radius:13px;background:#ff5a1f;color:#fff;display:grid;place-items:center;cursor:pointer}
-.jchips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.jchips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .jchips button{border:1px solid var(--hline);background:rgba(255,255,255,.05);color:#efe9e1;border-radius:20px;padding:7px 13px;font:600 13.5px Inter,sans-serif;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jchips button[aria-pressed=true]{background:#ff5a1f;border-color:#ff5a1f;color:#fff}
 .jchips button.new{border-style:dashed;border-color:#ff8a5c;color:#ff8a5c;background:none}
@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #pglist{border-radius:24px}
 #asbtn .av{width:28px;height:28px;border-radius:50%;background:#ff5a1f;color:#fff;display:grid;place-items:center;font:800 12px Archivo,Inter,sans-serif;flex:none}
 header{border:0}
-.hfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--hmute)}
+.hfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--hmute)}
 .hfoot button{border:0;background:none;color:#ff8a5c;font:700 13px Inter,sans-serif;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .hfoot .ml{display:flex;align-items:center;gap:6px}
 .hfoot .ml i{width:7px;height:7px;border-radius:50%;background:#3ccf7e;display:inline-block}
@@ -253,7 +253,7 @@ html,body{overscroll-behavior-y:contain}
 
 <section id="hero" hidden>
  <small id="hdate"></small>
- <h2>What are we<br><span>shooting</span> today?</h2>
+ <h2>What are we <span>shooting</span>?</h2>
  <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="text" id="job" placeholder="Job or client name…" autocomplete="off" aria-label="Job or client"><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
  <div class="jchips" id="jchips"></div>
  <div class="hfoot"><span class="ml"><i></i><span id="modelbl">Auto mode</span> · <button type="button" id="modetog">Change</button></span><button type="button" id="typebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type an ID</button></div>
@@ -672,7 +672,7 @@ function liveJobs(){
 function renderHome(){
   if (!$('#hdate')) return;
   const h=new Date().getHours(), first=(who()||'').split(' ')[0];
-  $('#hdate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}) + ' · ' + (h<12?'Good morning':h<18?'Good afternoon':'Good evening') + (first?`, ${first}`:'');
+  $('#hdate').textContent = (h<12?'Good morning':h<18?'Good afternoon':'Good evening') + (first?`, ${first}`:'');
   const all=[...gear.values()]; const c={In:0,Out:0,Repair:0}; all.forEach(i=>c[i.status]=(c[i.status]||0)+1);
   const cur=$('#job').value.trim(), jl=liveJobs();
   // job chips: live jobs first, then recent job names
