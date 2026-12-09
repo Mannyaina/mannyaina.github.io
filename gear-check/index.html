@@ -29,7 +29,7 @@ header h1 .by{font:600 12px Inter,sans-serif;color:#ff5a1f}
 #sync.ok i{background:#3ccf7e}#sync.bad i{background:#ff6b6b}#sync.wait i{background:#ffb020}
 main{display:grid;gap:16px;padding:16px max(4vw,16px) calc(40px + env(safe-area-inset-bottom));max-width:1240px;margin:auto}
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;max-width:640px!important}
-#tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:rgba(42,26,18,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);color:#b9b4aa}
+#tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));z-index:30;max-width:520px;margin:0 auto;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:rgba(42,26,18,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);color:#b9b4aa}
 @media(prefers-color-scheme:dark){#tabbar{background:rgba(38,38,38,.92);border:1px solid #333;box-shadow:0 10px 30px rgba(0,0,0,.5);color:#a39f96}}
 #tabbar[hidden]{display:none}
 #tabbar button{border:0;background:none;color:inherit;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;min-width:46px;padding:0;border-radius:25px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,padding .25s}
@@ -216,7 +216,7 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 @media(prefers-color-scheme:dark){.kchip{--ico:#0b0b0b;--icw:#f2f0ea}.kchip .ci{background:#3a3631}}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
-html{background:var(--bg)}html.splashing{background:#0e0e0e}
+html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.splashing{background:#0e0e0e}
 #hline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:0 3px 3px 0;opacity:0;pointer-events:none}
 #hline.busy{width:40%!important;opacity:1;animation:hsweep 1s ease-in-out infinite alternate;border-radius:3px}
 @keyframes hsweep{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
