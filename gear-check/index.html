@@ -188,6 +188,24 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 .allrow b{display:block;font:800 17px Archivo,Inter,sans-serif}.allrow small{color:var(--hmute);font-size:12.5px}.allrow .ch{margin-left:auto;color:var(--hmute)}
 .backbtn{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--out);font:700 14.5px Inter,sans-serif;padding:0 0 6px;cursor:pointer}
 #pglist.gridmode{background:none;border:0;padding:4px 0 0}
+#pgscan{display:grid;gap:12px;margin-top:2px}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:4px 6px 8px;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lbl button{border:0;background:none;color:var(--out);font:700 12px Inter,sans-serif;letter-spacing:.06em;cursor:pointer;padding:0}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:152px;padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;min-width:0;position:relative;overflow:hidden}
+.bt:active{transform:scale(.98)}
+.bt .k{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bt .v{font:800 23px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin-top:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.bt .v small{font-size:17px;color:var(--mute)}
+.bt .s{font-size:13px;color:var(--mute);margin-top:auto;padding-top:8px;line-height:1.35;max-width:100%}
+.bt .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-top:10px}
+.bt .bar2{width:100%;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:12px;display:flex}.bt .bar2 i{display:block;height:100%}
+#bjobs{background:var(--hero);border:0;color:#f6f4ef}#bjobs .k,#bjobs .s{color:var(--hmute)}
+#bjobs:after{content:"";position:absolute;right:-60px;bottom:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%)}
+#bjobs>*{position:relative;z-index:1}
+.pill2{display:inline-block;font:700 11.5px Inter,sans-serif;padding:3px 8px;border-radius:9px;margin-right:4px}
+.ctile{--ico:#1d140f;--icw:#fff}.ctile .ci{width:44px!important;height:44px!important}
+@media(prefers-color-scheme:dark){.ctile{--ico:#0b0b0b;--icw:#f2f0ea}.ctile .ci{background:#3a3631!important}}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
 #hline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:0 3px 3px 0;opacity:0;pointer-events:none}
@@ -288,12 +306,14 @@ html,body{overscroll-behavior-y:contain}
  <button id="cambtn" type="button" hidden>Scan with camera</button>
  <div id="typebox" hidden style="margin-bottom:4px"><input type="text" id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AHP-CAM-001" aria-label="Type an asset ID, then press Enter"></div>
  <div id="result" hidden></div>
- <div class="shd"><h2>Live jobs</h2><button type="button" id="ljall" data-go="out"></button></div>
- <div id="ljobs"></div>
- <div class="shd"><h2>Kit</h2><button type="button" data-go="all">All gear</button></div>
- <button type="button" class="kring" id="kring" data-go="all"></button>
- <div class="shd"><h2>Needs attention</h2></div>
- <ul id="attn" class="att2"></ul>
+ <div id="ljwrap" hidden><div class="lbl"><span>Live now</span><button type="button" id="ljall" data-go="out"></button></div><div id="ljobs"></div></div>
+ <div class="bento">
+  <button type="button" class="bt" id="bjobs"></button>
+  <button type="button" class="bt" id="bkit" data-go="all"></button>
+  <button type="button" class="bt" id="batt"></button>
+  <button type="button" class="bt" id="blast"></button>
+ </div>
+ <div id="attwrap" hidden><div class="lbl"><span>Needs attention</span></div><ul id="attn" class="att2"></ul></div>
 </section>
 <section class="card" id="pglist" hidden>
  <button type="button" class="backbtn" id="backcat" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All gear</button>
@@ -624,6 +644,9 @@ const CATS = [['Camera','Cameras'],['Lens','Lenses'],['Battery','Batteries'],['P
 const catLabel = c => (CATS.find(x=>x[0]===c)||[c,c||'Other'])[1];
 let catF = '', showAllList=false;
 const CI={Camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',Lens:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',Battery:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M10 3h4"/>',Power:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',Support:'<path d="M12 3v7M5 21l7-11 7 11M12 10v11"/>',Audio:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',Video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',Cable:'<path d="M7 4v5a5 5 0 0 0 10 0V4M12 14v6"/>',Lighting:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',Drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',Media:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 7v3M12 7v3M15 9v1"/>',Tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>','Case / Bag':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'};
+const CC={Camera:'#ff5e00',Lens:'#00b2ff',Battery:'#39ff14',Power:'#ffee00',Support:'#c64dff',Audio:'#ff1f8f',Video:'#00fff0',Cable:'#5b5bff',Lighting:'#fff200',Drone:'#00d9ff',Media:'#ffa000',Tools:'#ff2a2a','Case / Bag':'#9fd3ff'};
+const CI2={"Camera": "<path fill=\"var(--cc)\" d=\"M3 8.5a1.5 1.5 0 0 1 1.5-1.5H7l1.6-2.4A1.5 1.5 0 0 1 9.9 4h4.2a1.5 1.5 0 0 1 1.3.6L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12.5\" r=\"3.6\"/>", "Lens": "<circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"8.5\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12\" r=\"4.5\"/><circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"1.6\"/>", "Battery": "<rect fill=\"var(--cc)\" x=\"6\" y=\"5\" width=\"12\" height=\"16\" rx=\"2\"/><path fill=\"none\" d=\"M10 2.5h4\"/><path fill=\"none\" d=\"M12 10v5M9.5 12.5h5\"/>", "Power": "<path fill=\"var(--cc)\" d=\"M13.5 2.5L4.5 14h6.5l-1 7.5 9-11.5H12.5z\"/>", "Support": "<rect fill=\"var(--cc)\" x=\"7.5\" y=\"2.5\" width=\"9\" height=\"6\" rx=\"1.5\"/><path fill=\"none\" d=\"M12 8.5V21M12 11.5L5 21M12 11.5l7 9.5\"/>", "Audio": "<rect fill=\"var(--cc)\" x=\"8.5\" y=\"2.5\" width=\"7\" height=\"12\" rx=\"3.5\"/><path fill=\"none\" d=\"M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7\"/>", "Video": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"6\" width=\"13.5\" height=\"12\" rx=\"2\"/><path fill=\"var(--cc)\" d=\"M16 10.5l5.5-3v9l-5.5-3z\"/>", "Cable": "<path fill=\"var(--cc)\" d=\"M7 7h10v4a5 5 0 0 1-10 0z\"/><path fill=\"none\" d=\"M9.5 7V3M14.5 7V3M12 16v5.5\"/>", "Lighting": "<path fill=\"var(--cc)\" d=\"M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z\"/><path fill=\"none\" d=\"M9 19h6M10 21.5h4\"/>", "Drone": "<path fill=\"none\" d=\"M8 8l2 2M16 8l-2 2M8 16l2-2M16 16l-2-2\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"18\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"18\" r=\"3\"/><rect fill=\"var(--cc)\" x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/>", "Media": "<path fill=\"var(--cc)\" d=\"M7 2.5h8.5L19 6v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.5a2 2 0 0 1 2-2z\"/><path fill=\"none\" stroke=\"var(--icw)\" d=\"M9 6v3.5M12 6v3.5M15 6.5v3\"/>", "Tools": "<path fill=\"var(--cc)\" d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5v3h3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "Case / Bag": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"7\" width=\"19\" height=\"13.5\" rx=\"2\"/><path fill=\"none\" d=\"M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M2.5 12.5h19\"/>"};
+const cicon2 = c => `<svg width="24" height="24" viewBox="0 0 24 24" stroke="var(--ico)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI2[c]||'<rect fill="var(--cc)" x="4" y="4" width="16" height="16" rx="3"/>'}</svg>`;
 const cicon = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI[c]||'<rect x="4" y="4" width="16" height="16" rx="3"/>'}</svg>`;
 function render(){
   buildGroups();
@@ -646,7 +669,7 @@ function render(){
   if (tab==='all') $('#pgtitle').textContent = catF ? catLabel(catF) : 'All gear';
   if (gridMode) {
     const ti=everything.filter(i=>i.status==='In').length, to=everything.length-ti;
-    $('#catgrid').innerHTML = `<button type="button" class="allrow" data-cat="*"><span><b>All ${everything.length} items</b><small>${ti} in${to?` · ${to} out or in repair`:''}</small></span><span class="ch">${CHEV}</span></button><div class="cgrid">`+order.map(c=>{ const it=everything.filter(i=>(i.cat||'Other')===c), o=it.filter(i=>i.status!=='In').length; return `<button type="button" class="ctile" data-cat="${esc(c)}"><span class="ci">${cicon(c)}</span><span><b>${esc(catLabel(c))}</b><small>${it.length-o} in${o?` · <em>${o} out</em>`:''}</small></span></button>`; }).join('')+'</div>';
+    $('#catgrid').innerHTML = `<button type="button" class="allrow" data-cat="*"><span><b>All ${everything.length} items</b><small>${ti} in${to?` · ${to} out or in repair`:''}</small></span><span class="ch">${CHEV}</span></button><div class="cgrid">`+order.map(c=>{ const it=everything.filter(i=>(i.cat||'Other')===c), o=it.filter(i=>i.status!=='In').length; return `<button type="button" class="ctile" data-cat="${esc(c)}" style="--cc:${CC[c]||'#7a6a5c'}"><span class="ci">${cicon2(c)}</span><span><b>${esc(catLabel(c))}</b><small>${it.length-o} in${o?` · <em>${o} out</em>`:''}</small></span></button>`; }).join('')+'</div>';
   }
   $('#catchips').hidden = tab==='hist' || gridMode;
   $('#catchips').innerHTML = `<button data-cat="" aria-pressed="${!catF}">All <span>${everything.filter(inTab).length}</span></button>` + order.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${catF===c}">${esc(catLabel(c))} <span>${cnt(c)}</span></button>`).join('');
@@ -710,9 +733,8 @@ function renderHome(){
   $('#jchips').innerHTML = uniq.map(n=>`<button type="button" data-job="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('') ;
   $('#jchips').hidden = !uniq.length;
   // live jobs
-  $('#ljall').textContent = jl.length ? `${jl.length} on` : '';
-  if (!jl.length) $('#ljobs').innerHTML='<div class="estate"><span class="ei o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>No jobs on right now</b><small>Type a job above, then scan the kit out.</small></span></div>';
-  else {
+  $('#ljall').textContent = jl.length>1 ? `All ${jl.length}` : ''; $('#ljwrap').hidden = !jl.length;
+  if (jl.length) {
     const main = jl.find(j=>j.name===cur) || jl[0];
     const crew=[...main.crew];
     const its=[...main.out.map(i=>({i,m:1})), ...main.back.map(i=>({i,m:0}))];
@@ -726,19 +748,29 @@ function renderHome(){
     html+=jl.filter(j=>j!==main).map(j=>`<button type="button" class="ljrow" data-pick="${esc(j.name)}"><span><b>${esc(j.name)}</b><small>${esc([...j.crew].join(', ')||'')}${j.crew.size?' · ':''}${j.out.length} item${j.out.length===1?'':'s'} out${j.since?' · since '+esc(hhmm(j.since)):''}</small></span><span class="ch">${CHEV}</span></button>`).join('');
     $('#ljobs').innerHTML=html;
   }
-  // kit ring
-  const tot=all.length||1, C=2*Math.PI*48, fi=c.In/tot*C, fo=(c.Out+c.Repair)/tot*C, full=c.In===all.length&&all.length>0;
-  $('#kring').innerHTML=`<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--soft)" stroke-width="14"/>${full?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--in)" stroke-width="14"/>`:c.In?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--in)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fi-8,0.1)} ${C}" transform="rotate(-90 60 60)"/>`:''}${(c.Out+c.Repair)?`<circle cx="60" cy="60" r="48" fill="none" stroke="var(--out)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(fo-8,0.1)} ${C}" stroke-dashoffset="${-fi}" transform="rotate(-90 60 60)"/>`:''}<text x="60" y="70" text-anchor="middle" fill="var(--ink)" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="30">${c.In}</text></svg><span><b>${full?'Everything is in':c.In+' of '+all.length+' in the studio'}</b><span class="kp i">${c.In} in</span><span class="kp o">${c.Out} out</span><span class="kp r">${c.Repair} repair</span></span>`;
+  // bento tiles
+  const crewOut=new Set(); jl.forEach(j=>j.crew.forEach(n=>crewOut.add(n)));
+  $('#bjobs').innerHTML = jl.length ? `<span class="k">Jobs</span><span class="v">${jl.length} live</span><span class="s">${c.Out} item${c.Out===1?'':'s'} out${crewOut.size?' · '+esc([...crewOut].slice(0,3).join(', ')):''}</span>` : `<span class="k">Jobs</span><span class="v">None live</span><span class="s">Type a job above to start one</span>`;
+  const pi=all.length?c.In/all.length*100:0, po=all.length?c.Out/all.length*100:0, pr=all.length?c.Repair/all.length*100:0;
+  $('#bkit').innerHTML = `<span class="k">Kit</span><span class="v">${c.In}<small>/${all.length}</small></span><span class="s">${c.In===all.length&&all.length?'Everything is in':c.Out+' out'+(c.Repair?' · '+c.Repair+' repair':'')}</span><span class="bar2"><i style="width:${pi}%;background:var(--in)"></i><i style="width:${po}%;background:var(--out)"></i><i style="width:${pr}%;background:var(--rep)"></i></span>`;
   // attention
   const now=Date.now(), att=[];
   all.forEach(i=>{ if(i.status==='Repair') att.push({i,t:'In repair'+(i.at?' · '+Math.max(0,Math.floor((now-new Date(i.at))/864e5))+' days':''),c:'r'}); else if(i.status==='Out' && i.at && now-new Date(i.at)>3*864e5) att.push({i,t:`Out ${Math.floor((now-new Date(i.at))/864e5)} days`+(i.by?' · '+i.by:''),c:'l'}); });
+  $('#attwrap').hidden = !att.length;
+  $('#batt').innerHTML = att.length ? `<span class="k">Attention</span><span class="ico" style="background:var(--outbg);color:var(--out)">${ICC}</span><span class="v" style="font-size:20px">${att.length} item${att.length===1?'':'s'}</span><span class="s">${att.filter(a=>a.c==='r').length} in repair · ${att.filter(a=>a.c==='l').length} overdue</span>` : `<span class="k">Attention</span><span class="ico" style="background:var(--inbg);color:var(--in)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="v" style="font-size:20px">All good</span><span class="s">Nothing overdue or broken</span>`;
+  const ls=recent[0], lg=ls&&gear.get(ls.id);
+  $('#blast').innerHTML = ls ? `<span class="k">Last scan</span><span class="v" style="font-size:18px;line-height:1.2;white-space:normal">${esc(lg?lg.name:ls.id)}</span><span class="s"><span class="pill2" style="background:var(--${ls.action==='Out'?'outbg':ls.action==='In'?'inbg':'repbg'});color:var(--${ls.action==='Out'?'out':ls.action==='In'?'in':'rep'})">${esc(ls.action)}</span>${esc((ls.note||'').replace('Scanned by ',''))}${ls.at?' · '+esc(hhmm(ls.at)):''}</span>` : `<span class="k">Last scan</span><span class="v" style="font-size:18px">No scans yet</span><span class="s">Scans show up here</span>`;
   $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span class="d ${a.c}">${a.c==='r'?ICW:ICC}</span><span><b>${esc(a.i.name)}</b><small>${esc(a.t)}</small></span><span class="ch">${CHEV}</span></li>`).join('') : '<li style="cursor:default"><span class="d" style="background:var(--inbg);color:var(--in)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>All good</b><small>Nothing in repair or out too long.</small></span></li>';
 }
 function renderJob(){}
+const jl0 = () => liveJobs();
 $('#catchips').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; render(); });
 $('#catgrid').addEventListener('click', e => { const b=e.target.closest('[data-cat]'); if (!b) return; catF=b.dataset.cat; if(catF==='*'){ catF=''; showAllList=true; } render(); window.scrollTo(0,0); });
 $('#backcat').onclick = () => { catF=''; showAllList=false; $('#search').value=''; render(); window.scrollTo(0,0); };
 $('#pgscan').addEventListener('click', e => {
+  if (e.target.closest('#bjobs')) { if (jl0().length) { $('#ljwrap').scrollIntoView({behavior:'smooth',block:'start'}); } else { window.scrollTo({top:0,behavior:'smooth'}); $('#job').focus(); } return; }
+  if (e.target.closest('#batt')) { if (!$('#attwrap').hidden) $('#attwrap').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if (e.target.closest('#blast')) { showTab('hist'); return; }
   const g=e.target.closest('[data-go]'); if (g) { catF=''; showAllList=false; $('#search').value=''; showTab(g.dataset.go); return; }
   const sc=e.target.closest('[data-scan]'); if (sc) { scanFor(sc.dataset.job, sc.dataset.scan); return; }
   const pk=e.target.closest('[data-pick]'); if (pk) { $('#job').value=pk.dataset.pick; ls('job', pk.dataset.pick); renderHome(); window.scrollTo({top:0,behavior:'smooth'}); return; }
