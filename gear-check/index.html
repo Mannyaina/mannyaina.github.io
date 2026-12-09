@@ -815,7 +815,9 @@ if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { swReg = r; r.update().catch(()=>{}); }).catch(()=>{});
   let reloaded = false;
-  const safeReload = () => { if (reloaded) return; if (!$('#cam').hidden || document.querySelector('dialog[open]') || queue.length) { setTimeout(safeReload, 3000); return; } reloaded = true; location.reload(); };
+  const safeReload = () => { if (reloaded) return; if (!$('#cam').hidden || document.querySelector('dialog[open]') || queue.length) { setTimeout(safeReload, 3000); return; } reloaded = true; try{ sessionStorage.setItem('justUpdated','1'); }catch(e){} location.reload(); };
+  setInterval(() => { if (!document.hidden && swReg) swReg.update().catch(()=>{}); }, 30000);
+  try { if (sessionStorage.getItem('justUpdated')==='1') { sessionStorage.removeItem('justUpdated'); setTimeout(()=>toast('Tagged updated ✓'), 800); } } catch(e){}
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) safeReload(); });
 }
 }
