@@ -36,6 +36,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;max-width
 #tabbar svg{width:26px;height:26px}
 #tabbar .nb{position:absolute;top:-4px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--out);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
 #pgtitle{font-size:24px;margin:2px 0 12px}
+.withchk{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card);font-size:14px;color:var(--ink);border:1px solid var(--line)}.withchk b{font-weight:700}
 .catchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .catchips::-webkit-scrollbar{display:none}
 .catchips button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:600 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
@@ -392,7 +393,7 @@ function send(id, action){
 }
 function show(it, action){
   const r=$('#result'); r.hidden=false; r.className=action;
-  r.innerHTML=`<div class="stamp">${esc(action==='Repair'?'Repair':action.toUpperCase())}</div><div class="big">${esc(it.name)}</div><div class="meta">${esc(it.id)}${it.job?' · '+esc(it.job):''} · ${esc(fmt(it.at))}</div>`;
+  r.innerHTML=`<div class="stamp">${esc(action==='Repair'?'Repair':action.toUpperCase())}</div><div class="big">${esc(it.name)}</div><div class="meta">${esc(it.id)}${it.job?' · '+esc(it.job):''} · ${esc(fmt(it.at))}</div>${it.with?`<div class="withchk">${action==='In'?'Check it came back with':'Make sure it goes with'}: <b>${esc(it.with)}</b></div>`:''}`;
 }
 function warn(id){
   beep(false);
@@ -495,7 +496,7 @@ document.addEventListener('touchend', async () => {
 /* ---------- manual change ---------- */
 let dlgId = null;
 function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id;
-  $('#dlgname').textContent=it.name; $('#dlgsub').textContent=`${id} · ${it.status}${it.job?' · '+it.job:''}${it.at?' · '+fmt(it.at):''}`; $('#dlg').showModal(); }
+  $('#dlgname').textContent=it.name; $('#dlgsub').textContent=`${id} · ${it.status}${it.job?' · '+it.job:''}${it.at?' · '+fmt(it.at):''}${it.with?' · Comes with: '+it.with:''}`; $('#dlg').showModal(); }
 document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $('#dlg').close(); if (b.dataset.set && dlgId) send(dlgId, b.dataset.set); refocus(); });
 
 /* ---------- render ---------- */
