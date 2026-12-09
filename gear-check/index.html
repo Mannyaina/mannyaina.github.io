@@ -192,20 +192,28 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 .lbl{display:flex;justify-content:space-between;align-items:center;margin:4px 6px 8px;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .lbl button{border:0;background:none;color:var(--out);font:700 12px Inter,sans-serif;letter-spacing:.06em;cursor:pointer;padding:0}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:152px;padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;min-width:0;position:relative;overflow:hidden}
+.bt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:0;padding:14px 16px 15px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;min-width:0;position:relative;overflow:hidden}
 .bt:active{transform:scale(.98)}
 .bt .k{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.bt .v{font:800 23px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin-top:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.bt .v small{font-size:17px;color:var(--mute)}
-.bt .s{font-size:13px;color:var(--mute);margin-top:auto;padding-top:8px;line-height:1.35;max-width:100%}
+.bt .v{display:flex;align-items:center;gap:7px;font:800 21px/1.15 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.bt .v small{font-size:17px;color:var(--mute);margin-left:-6px}
+.bt .s{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.35;max-width:100%}
 .bt .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-top:10px}
-.bt .bar2{width:100%;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:12px;display:flex}.bt .bar2 i{display:block;height:100%}
-#bjobs{background:var(--hero);border:0;color:#f6f4ef}#bjobs .k,#bjobs .s{color:var(--hmute)}
-#bjobs:after{content:"";position:absolute;right:-60px;bottom:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%)}
+.bt .bar2{width:100%;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:9px;display:flex}.bt .bar2 i{display:block;height:100%}
+#bjobs .v{color:var(--ink)}
+#bjobs:after{display:none;content:"";position:absolute;right:-60px;bottom:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%)}
 #bjobs>*{position:relative;z-index:1}
 .pill2{display:inline-block;font:700 11.5px Inter,sans-serif;padding:3px 8px;border-radius:9px;margin-right:4px}
 .ctile{--ico:#1d140f;--icw:#fff}.ctile .ci{width:44px!important;height:44px!important}
 @media(prefers-color-scheme:dark){.ctile{--ico:#0b0b0b;--icw:#f2f0ea}.ctile .ci{background:#3a3631!important}}
+.bt .k{display:flex;align-items:center;gap:6px}.bt .k i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bt .tick{width:22px;height:22px;border-radius:50%;background:var(--in);color:#fff;display:grid;place-items:center;flex:none}.bt .tick svg{width:14px;height:14px}
+.bt .warn{width:22px;height:22px;border-radius:50%;background:var(--out);color:#fff;display:grid;place-items:center;flex:none;font:800 13px Inter}
+.kstrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;-webkit-overflow-scrolling:touch}.kstrip::-webkit-scrollbar{display:none}
+.kchip{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 6px 10px;color:inherit;font:inherit;cursor:pointer;--ico:#1d140f;--icw:#fff}
+.kchip .ci{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center}
+.kchip b{font-size:12.5px;font-weight:700;white-space:nowrap}.kchip small{font-size:11.5px;color:var(--mute);margin-top:-5px}
+@media(prefers-color-scheme:dark){.kchip{--ico:#0b0b0b;--icw:#f2f0ea}.kchip .ci{background:#3a3631}}
 [hidden]{display:none!important}
 html,body{overscroll-behavior-y:contain}
 #hline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a1f,#ffb08f);border-radius:0 3px 3px 0;opacity:0;pointer-events:none}
@@ -313,6 +321,7 @@ html,body{overscroll-behavior-y:contain}
   <button type="button" class="bt" id="batt"></button>
   <button type="button" class="bt" id="blast"></button>
  </div>
+ <div><div class="lbl"><span>Your kit</span><button type="button" data-go="all">All gear ›</button></div><div class="kstrip" id="kstrip"></div></div>
  <div id="attwrap" hidden><div class="lbl"><span>Needs attention</span></div><ul id="attn" class="att2"></ul></div>
 </section>
 <section class="card" id="pglist" hidden>
@@ -750,16 +759,18 @@ function renderHome(){
   }
   // bento tiles
   const crewOut=new Set(); jl.forEach(j=>j.crew.forEach(n=>crewOut.add(n)));
-  $('#bjobs').innerHTML = jl.length ? `<span class="k">Jobs</span><span class="v">${jl.length} live</span><span class="s">${c.Out} item${c.Out===1?'':'s'} out${crewOut.size?' · '+esc([...crewOut].slice(0,3).join(', ')):''}</span>` : `<span class="k">Jobs</span><span class="v">None live</span><span class="s">Type a job above to start one</span>`;
+  $('#bjobs').innerHTML = jl.length ? `<span class="k"><i style="background:var(--out)"></i>Jobs</span><span class="v">${jl.length} live</span><span class="s">${c.Out} item${c.Out===1?'':'s'} out${crewOut.size?' · '+esc([...crewOut].slice(0,3).join(', ')):''}</span>` : `<span class="k"><i style="background:var(--mute)"></i>Jobs</span><span class="v">None live</span><span class="s">Start one above</span>`;
   const pi=all.length?c.In/all.length*100:0, po=all.length?c.Out/all.length*100:0, pr=all.length?c.Repair/all.length*100:0;
-  $('#bkit').innerHTML = `<span class="k">Kit</span><span class="v">${c.In}<small>/${all.length}</small></span><span class="s">${c.In===all.length&&all.length?'Everything is in':c.Out+' out'+(c.Repair?' · '+c.Repair+' repair':'')}</span><span class="bar2"><i style="width:${pi}%;background:var(--in)"></i><i style="width:${po}%;background:var(--out)"></i><i style="width:${pr}%;background:var(--rep)"></i></span>`;
+  $('#bkit').innerHTML = `<span class="k"><i style="background:var(--in)"></i>Kit</span><span class="v">${c.In}<small>/${all.length}</small></span><span class="s">${c.In===all.length&&all.length?'Everything is in':c.Out+' out'+(c.Repair?' · '+c.Repair+' repair':'')}</span><span class="bar2"><i style="width:${pi}%;background:var(--in)"></i><i style="width:${po}%;background:var(--out)"></i><i style="width:${pr}%;background:var(--rep)"></i></span>`;
+  { const cats=[...new Set(all.map(i=>i.cat||'Other'))]; const ord=[...CATS.map(c=>c[0]).filter(c=>cats.includes(c)),...cats.filter(c=>!CATS.some(x=>x[0]===c))];
+    $('#kstrip').innerHTML = ord.map(cn=>{ const it=all.filter(i=>(i.cat||'Other')===cn), ii=it.filter(i=>i.status==='In').length; return `<button type="button" class="kchip" data-kcat="${esc(cn)}" style="--cc:${CC[cn]||'#9a8a7c'}"><span class="ci">${cicon2(cn)}</span><b>${esc(catLabel(cn))}</b><small>${ii}/${it.length} in</small></button>`; }).join(''); }
   // attention
   const now=Date.now(), att=[];
   all.forEach(i=>{ if(i.status==='Repair') att.push({i,t:'In repair'+(i.at?' · '+Math.max(0,Math.floor((now-new Date(i.at))/864e5))+' days':''),c:'r'}); else if(i.status==='Out' && i.at && now-new Date(i.at)>3*864e5) att.push({i,t:`Out ${Math.floor((now-new Date(i.at))/864e5)} days`+(i.by?' · '+i.by:''),c:'l'}); });
   $('#attwrap').hidden = !att.length;
-  $('#batt').innerHTML = att.length ? `<span class="k">Attention</span><span class="ico" style="background:var(--outbg);color:var(--out)">${ICC}</span><span class="v" style="font-size:20px">${att.length} item${att.length===1?'':'s'}</span><span class="s">${att.filter(a=>a.c==='r').length} in repair · ${att.filter(a=>a.c==='l').length} overdue</span>` : `<span class="k">Attention</span><span class="ico" style="background:var(--inbg);color:var(--in)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="v" style="font-size:20px">All good</span><span class="s">Nothing overdue or broken</span>`;
+  $('#batt').innerHTML = att.length ? `<span class="k"><i style="background:var(--out)"></i>Attention</span><span class="v"><span class="warn">!</span>${att.length} item${att.length===1?'':'s'}</span><span class="s">${att.filter(a=>a.c==='r').length} repair · ${att.filter(a=>a.c==='l').length} overdue</span>` : `<span class="k"><i style="background:var(--in)"></i>Attention</span><span class="v"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All good</span><span class="s">Nothing overdue</span>`;
   const ls=recent[0], lg=ls&&gear.get(ls.id);
-  $('#blast').innerHTML = ls ? `<span class="k">Last scan</span><span class="v" style="font-size:18px;line-height:1.2;white-space:normal">${esc(lg?lg.name:ls.id)}</span><span class="s"><span class="pill2" style="background:var(--${ls.action==='Out'?'outbg':ls.action==='In'?'inbg':'repbg'});color:var(--${ls.action==='Out'?'out':ls.action==='In'?'in':'rep'})">${esc(ls.action)}</span>${esc((ls.note||'').replace('Scanned by ',''))}${ls.at?' · '+esc(hhmm(ls.at)):''}</span>` : `<span class="k">Last scan</span><span class="v" style="font-size:18px">No scans yet</span><span class="s">Scans show up here</span>`;
+  $('#blast').innerHTML = ls ? `<span class="k"><i style="background:var(--mute)"></i>Last scan</span><span class="v" style="font-size:17px;line-height:1.2;white-space:nowrap;display:block">${esc(lg?lg.name:ls.id)}</span><span class="s"><span class="pill2" style="background:var(--${ls.action==='Out'?'outbg':ls.action==='In'?'inbg':'repbg'});color:var(--${ls.action==='Out'?'out':ls.action==='In'?'in':'rep'})">${esc(ls.action)}</span>${esc((ls.note||'').replace('Scanned by ',''))}${ls.at?' · '+esc(hhmm(ls.at)):''}</span>` : `<span class="k"><i style="background:var(--mute)"></i>Last scan</span><span class="v">None yet</span><span class="s">Scans show here</span>`;
   $('#attn').innerHTML = att.length ? att.map(a=>`<li data-id="${esc(a.i.id)}"><span class="d ${a.c}">${a.c==='r'?ICW:ICC}</span><span><b>${esc(a.i.name)}</b><small>${esc(a.t)}</small></span><span class="ch">${CHEV}</span></li>`).join('') : '<li style="cursor:default"><span class="d" style="background:var(--inbg);color:var(--in)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>All good</b><small>Nothing in repair or out too long.</small></span></li>';
 }
 function renderJob(){}
@@ -771,6 +782,7 @@ $('#pgscan').addEventListener('click', e => {
   if (e.target.closest('#bjobs')) { if (jl0().length) { $('#ljwrap').scrollIntoView({behavior:'smooth',block:'start'}); } else { window.scrollTo({top:0,behavior:'smooth'}); $('#job').focus(); } return; }
   if (e.target.closest('#batt')) { if (!$('#attwrap').hidden) $('#attwrap').scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if (e.target.closest('#blast')) { showTab('hist'); return; }
+  const kc=e.target.closest('[data-kcat]'); if (kc) { catF=kc.dataset.kcat; showAllList=false; $('#search').value=''; showTab('all'); window.scrollTo(0,0); return; }
   const g=e.target.closest('[data-go]'); if (g) { catF=''; showAllList=false; $('#search').value=''; showTab(g.dataset.go); return; }
   const sc=e.target.closest('[data-scan]'); if (sc) { scanFor(sc.dataset.job, sc.dataset.scan); return; }
   const pk=e.target.closest('[data-pick]'); if (pk) { $('#job').value=pk.dataset.pick; ls('job', pk.dataset.pick); renderHome(); window.scrollTo({top:0,behavior:'smooth'}); return; }
