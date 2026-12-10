@@ -413,7 +413,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small style="margin-left:auto;color:var(--mute);font-size:11.5px">Tagged v27</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v28</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -461,6 +461,10 @@ let gear = new Map(), recent = [], mode = 'Auto', tab = 'scan', lastScan = {id:'
 /* ---------- productions ---------- */
 let prods = [], prodsOn = false; try { const c = JSON.parse(localStorage.getItem('cache') || 'null'); if (c && c.prods) { prods = c.prods; prodsOn = true; } } catch (e) {}
 if (location.hash.indexOf('#owner=') === 0) { try { localStorage.setItem('ownerKey', location.hash.slice(7)); history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(() => toast('Owner mode on: you can create productions'), 2600); }
+(() => { let n = 0, t; document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#verlbl')) return; n++; clearTimeout(t); t = setTimeout(() => n = 0, 1500); if (n < 5) return; n = 0;
+  if (ls('ownerKey')) { if (confirm('Turn off owner mode on this device?')) { try { localStorage.removeItem('ownerKey'); } catch (e) {} toast('Owner mode off'); renderProds(); renderHome(); } return; }
+  const k = (prompt('Owner code') || '').trim().replace(/^.*#owner=/, ''); if (!k) return;
+  try { localStorage.setItem('ownerKey', k); } catch (e) {} toast('Owner mode on: you can create productions'); renderProds(); renderHome(); }); })();
 const isOwner = () => !!ls('ownerKey') && (prodsOn || DEMO);
 let pv = {view:'list', id:'', draft:null, pickCat:'', pickQ:'', back:'list'};
 const PTYPES = ['Service','Shoot','Event','Gig','Rehearsal','Loan'];
