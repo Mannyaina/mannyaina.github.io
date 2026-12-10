@@ -276,7 +276,7 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 .ptin{width:100%;border:0;border-bottom:2px solid var(--line);background:none;font:800 26px Archivo,Inter,sans-serif;color:var(--ink);padding:8px 2px;border-radius:0}.ptin:focus{outline:0;border-color:var(--out)}
 .pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.pchips.scroll::-webkit-scrollbar{display:none}
 .pchips button{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;--ico:#1d140f;--icw:#fff}
-.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pchips button em{font-style:normal;color:var(--out);font-weight:800}
+.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);--ico:var(--bg)}.pchips button em{font-style:normal;color:var(--out);font-weight:800}
 .pform{padding:0!important;overflow:hidden}.pform label{display:flex;align-items:center;gap:12px;padding:4px 16px;border-bottom:1px solid var(--line);min-height:52px}.pform label:last-child{border:0}
 .pform span{width:62px;flex:none;color:var(--mute);font-size:13.5px}.pform input{flex:1;min-width:0;border:0!important;background:none!important;height:44px!important;padding:0!important;font:600 15.5px Inter,sans-serif;color:var(--ink)}.pform input:focus{outline:0}
 .pkitsum{padding:4px 0 0!important;overflow:hidden}.pkitsum>div{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:15px}.pkitsum>div span:nth-child(2){flex:1}.pkitsum b{font-weight:700}
@@ -413,7 +413,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v28</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v29</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -620,6 +620,12 @@ function readForm(){
   d.lead = $('#pf_lead').value.trim(); d.crew = $('#pf_crew').value.trim(); d.notes = $('#pf_notes').value.trim(); d.status = $('#pf_draft').checked ? 'Draft' : 'Confirmed';
 }
 function renderPick(){
+  const oc = document.querySelector('#pgprod .pchips.scroll'), sl = oc ? oc.scrollLeft : 0, y = window.scrollY;
+  renderPickInner();
+  const nc = document.querySelector('#pgprod .pchips.scroll'); if (nc) { nc.scrollLeft = sl; const a = nc.querySelector('[aria-pressed="true"]'); if (a) { const ar = a.getBoundingClientRect(), cr = nc.getBoundingClientRect(); if (ar.left < cr.left || ar.right > cr.right) nc.scrollLeft += ar.left - cr.left - 16; } }
+  window.scrollTo(0, y);
+}
+function renderPickInner(){
   const d = pv.draft, q = pv.pickQ.toLowerCase(), all = [...gear.values()].sort((a,b) => a.id.localeCompare(b.id));
   const cats = [...new Set(all.map(i => i.cat || 'Other'))];
   const list = all.filter(i => (!pv.pickCat || i.cat === pv.pickCat) && (!q || i.name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
@@ -654,9 +660,13 @@ $('#pgprod').addEventListener('click', async e => {
     if (chip.dataset.copy) { const o = prods.find(x => x.id === chip.dataset.copy); if (o) { readForm(); d.kit = [...o.kit]; renderEdit(); toast(`Copied ${o.kit.length} items`); } return; }
     if (box === 'type') { readForm(); d.type = chip.textContent; renderEdit(); return; }
     if (box === 'teams') { readForm(); const t = chip.textContent; d.teams = d.teams.includes(t) ? d.teams.filter(x => x !== t) : [...d.teams, t]; renderEdit(); return; }
-    if (box === 'pickcat') { pv.pickCat = chip.dataset.c; renderPick(); return; } }
+    if (box === 'pickcat') { pv.pickCat = chip.dataset.c; renderPick(); const l = document.querySelector('#pgprod .pickl'); if (l && l.getBoundingClientRect().top < 0) window.scrollTo(0, window.scrollY + l.getBoundingClientRect().top - 140); return; } }
   const pk = e.target.closest('[data-pick]');
-  if (pk) { const id = pk.dataset.pick, d = pv.draft; d.kit = d.kit.includes(id) ? d.kit.filter(x => x !== id) : [...d.kit, id]; const y = window.scrollY; renderPick(); window.scrollTo(0, y); return; }
+  if (pk) { const id = pk.dataset.pick, d = pv.draft, on = !d.kit.includes(id); d.kit = on ? [...d.kit, id] : d.kit.filter(x => x !== id);
+    const bx = pk.querySelector('.pbx'); if (bx) { bx.classList.toggle('on', on); bx.innerHTML = on ? PICO.ok : ''; }
+    const n = d.kit.length, fb = document.querySelector('#pgprod .pbarx b'); if (fb) fb.textContent = `${n} item${n===1?'':'s'}`;
+    document.querySelectorAll('#pgprod [data-pf="pickcat"] button').forEach(b => { const c = b.dataset.c, k = c ? d.kit.filter(x => (gear.get(x)||{}).cat === c).length : n; let em = b.querySelector('em'); if (k) { if (!em) { em = document.createElement('em'); b.appendChild(em); } em.textContent = k; } else if (em && c) em.remove(); else if (em) em.textContent = k; });
+    return; }
   const li = e.target.closest('.pkit li[data-id]'); if (li && pv.view !== 'pick') { openItem(li.dataset.id); return; }
   const a = e.target.closest('[data-pact]'); if (!a) return;
   const p = prods.find(x => x.id === pv.id), act = a.dataset.pact;
@@ -742,7 +752,9 @@ $('#go').onclick = async () => {
 $('#signout').onclick = () => { ls('pin', null); location.reload(); };
 
 /* ---------- data ---------- */
+let lastSig = '';
 function apply(d){
+  const sig = JSON.stringify([d.items, d.recent, d.prods]); if (sig === lastSig && !queue.length) return; lastSig = sig;
   gear = new Map(d.items.map(i => [i.id, i]));
   queue.forEach(q => { const it = gear.get(q.id); if (it) Object.assign(it, {status: q.mode, job: q.mode==='Out' ? (q.job || 'No job name') : (it.job || q.job), at: q.at, by: q.by}); });
   recent = d.recent || [];
