@@ -168,8 +168,17 @@ main{padding:18px 0 calc(env(safe-area-inset-bottom) + 110px)}
 .loc{display:flex;gap:14px;align-items:center}
 .loc .n{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;flex:none;color:#111}
 .loc b{display:block}.loc p{margin:0;color:var(--muted);font-size:14px}
-.pack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pack label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;cursor:pointer;min-height:50px}
+.pack{display:flex;flex-direction:column;gap:12px}
+.pgrp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.pgrp h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls);font-size:calc(28px * var(--ds));margin:4px 0 12px}
+.pgrp .pdot{color:var(--acc)}
+.plist{display:flex;flex-direction:column;gap:6px}
+.plist label{min-height:46px!important;padding:10px 14px!important;margin:0!important;font-size:15px!important;line-height:1.3}
+.plist input{height:20px!important;min-height:0!important}
+.pnote{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.pnote small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);font-weight:800;margin-bottom:2px}
+.pend{margin:12px 2px 0;color:var(--muted);font-style:italic;font-size:14px}
+.pack label{background:var(--bg2)!important;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;cursor:pointer;min-height:50px}
 .pack input{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .pack label:has(input:checked){color:var(--muted);text-decoration:line-through}
 .sos{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
@@ -326,7 +335,7 @@ body.splash main{padding:0}
 .ptr.busy{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 main.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media(max-width:370px){.two,.pack{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:52px minmax(0,1fr)}}
+@media(max-width:370px){.two,.plist{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:52px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero h1 em,.dayhead h2 em,.sech h2 .acc{font-style:normal}
 .logo{background:none!important;padding:0;overflow:hidden;border-radius:50%!important}.logo img{width:100%;height:100%;display:block}
@@ -597,7 +606,7 @@ main.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 </div></nav>
 
 <script>
-const APP_VERSION = '2026-12-07.3';   // bumped on every update; version.json must match
+const APP_VERSION = '2026-12-11.1';   // bumped on every update; version.json must match
 {
 /* =================== SETTINGS: edit everything here =================== */
 const CONFIG = {
@@ -742,7 +751,14 @@ const FAQ = [
   ['What if I can’t come after paying?', 'Message the team. The refund and transfer policy will be shared before payments open.'],
   ['Is there parking?', 'Details will be shared with the venue address.']
 ];
-const PACK = ['Bible and notebook', 'Comfy clothes', 'Trainers and sportswear', 'Toiletries and towel', 'Phone charger', 'Any medication', 'Themed dinner outfit', 'Water bottle', 'Warm jumper', 'Bedding (if asked)'];
+/* WHAT TO BRING – from last year's list. [group, short label, items] */
+const PACK_GROUPS = [
+  ['The essentials', 'Every day', ['Your Bible and a journal', 'A pen (or two)', 'Phone and charger', 'Toiletries and a towel', 'Clothes for 5 days', 'Sleepwear and a warm layer']],
+  ['For the week', 'Sports day', ['Sportswear and trainers', 'A refillable water bottle', 'Any personal medication']],
+  ['Most important', 'Come with', ['An open heart', 'Expectancy', 'Room for God to move']]
+];
+const PACK_NOTE = 'Beds and bedding are provided, just bring your own towel.';
+const PACK = PACK_GROUPS.flatMap(g => g[2]);
 const RULES = ['Wear your wristband at all times.', 'No one in rooms of the opposite gender.', 'Lights out by midnight, quiet from 12:30.', 'No alcohol, smoking or vaping on site.', 'Stay on site unless a leader has agreed.', 'Look out for each other.'];
 /* ====================================================================== */
 
@@ -892,7 +908,7 @@ $('#locs').innerHTML = LOCATIONS.map((l, i) => `<div class="card loc"><div class
 $('#faq').innerHTML = FAQ.map(f => `<details class="acc-i"><summary>${esc(f[0])}</summary><div>${esc(f[1])}</div></details>`).join('');
 const packed = new Set(store.get('pack').split('|').filter(Boolean));
 function packCount() { $('#packCount').textContent = `${packed.size}/${PACK.length} packed`; }
-$('#pack').innerHTML = PACK.map(p => `<label><input type="checkbox" data-p="${esc(p)}" ${packed.has(p) ? 'checked' : ''}>${esc(p)}</label>`).join('');
+$('#pack').innerHTML = PACK_GROUPS.map((g, gi) => `<div class="pgrp"><div class="k">${String(gi + 1).padStart(2, '0')} · ${esc(g[0])}</div><h3>${esc(g[1])}<span class="pdot">.</span></h3><div class="plist">${g[2].map(p => `<label><input type="checkbox" data-p="${esc(p)}" ${packed.has(p) ? 'checked' : ''}>${esc(p)}</label>`).join('')}</div>${gi === 1 && PACK_NOTE ? `<div class="pnote"><small>Good to know</small>${esc(PACK_NOTE)}</div>` : ''}${gi === PACK_GROUPS.length - 1 ? `<p class="pend">Everything else? We\u2019ve got it covered.</p>` : ''}</div>`).join('');
 $('#pack').addEventListener('change', e => { const p = e.target.dataset.p; e.target.checked ? packed.add(p) : packed.delete(p); store.set('pack', [...packed].join('|')); packCount(); renderPrep(); });
 packCount();
 $('#rules').innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join('');
