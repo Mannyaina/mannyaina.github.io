@@ -26,7 +26,7 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Archivo+Black&family=Anton&family=Syne:wght@800&family=Big+Shoulders+Display:wght@900&family=Space+Grotesk:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Archivo+Black&family=Anton&family=Syne:wght@800&family=Big+Shoulders+Display:wght@900&family=Space+Grotesk:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, warm, young – a pocket guide that runs the weekend
    IDEA: a festival wristband app – "live now" up top, everything one tap away
@@ -168,17 +168,32 @@ main{padding:18px 0 calc(env(safe-area-inset-bottom) + 110px)}
 .loc{display:flex;gap:14px;align-items:center}
 .loc .n{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;flex:none;color:#111}
 .loc b{display:block}.loc p{margin:0;color:var(--muted);font-size:14px}
-.pack{display:flex;flex-direction:column;gap:12px}
-.pgrp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
-.pgrp h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls);font-size:calc(28px * var(--ds));margin:4px 0 12px}
-.pgrp .pdot{color:var(--acc)}
-.plist{display:flex;flex-direction:column;gap:6px}
-.plist label{min-height:46px!important;padding:10px 14px!important;margin:0!important;font-size:15px!important;line-height:1.3}
-.plist input{height:20px!important;min-height:0!important}
-.pnote{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
-.pnote small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);font-weight:800;margin-bottom:2px}
-.pend{margin:12px 2px 0;color:var(--muted);font-style:italic;font-size:14px}
-.pack label{background:var(--bg2)!important;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;cursor:pointer;min-height:50px}
+.pack{display:flex;flex-direction:column;gap:18px}
+.paper{position:relative;border-radius:24px;padding:26px 18px 22px;color:#2a2620;overflow:hidden;
+  background-color:#efe9df;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120'%3E%3Ctext x='0' y='40' font-family='Inter,Arial' font-size='11' font-weight='700' letter-spacing='4' fill='%23000' fill-opacity='.05' transform='rotate(-24 130 60)'%3EHOUSE OF PRAISE · RECHARGE '27 · RETREAT · %3C/text%3E%3Ctext x='-60' y='100' font-family='Inter,Arial' font-size='11' font-weight='700' letter-spacing='4' fill='%23000' fill-opacity='.05' transform='rotate(-24 130 60)'%3ERECHARGE '27 · RETREAT · HOUSE OF PRAISE · %3C/text%3E%3C/svg%3E"),radial-gradient(circle at 0 0,#e6ddcd 0 120px,transparent 121px),radial-gradient(circle at 100% 100%,#e6ddcd 0 110px,transparent 111px)}
+.paper .doodle{position:absolute;width:64px;height:64px;pointer-events:none}
+.paper .kick{text-align:center;font-size:11px;font-weight:800;letter-spacing:.22em;color:#a8763f;text-transform:uppercase;position:relative}
+.paper h3{text-align:center;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:40px;letter-spacing:-.02em;line-height:1.05;margin:6px 0 18px;color:#2a2620;position:relative}
+.paper h3 span{color:#d4744a}
+.paper .sub{display:block;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:20px;color:#a8763f;letter-spacing:0;margin-top:2px}
+.note-card{position:relative;background:#f7f4ee;border-radius:6px;padding:22px 14px 14px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 10px 24px rgba(60,40,20,.10);transform:rotate(-.6deg)}
+.note-card::before{content:"";position:absolute;left:50%;top:-10px;width:92px;height:22px;margin-left:-46px;background:rgba(222,196,130,.75);transform:rotate(-2deg)}
+.pitem{display:flex;align-items:center;gap:12px;padding:8px 4px;cursor:pointer;min-height:52px;margin:0;font-weight:600;font-size:16px;color:#2a2620}
+.pitem .pic{width:40px;height:40px;border-radius:12px;background:#ece4d6;display:grid;place-items:center;flex:none}
+.pitem .pic svg{width:24px;height:24px}
+.pitem .tx{flex:1}
+.pitem input{position:absolute;opacity:0;width:1px;height:1px}
+.pitem .tick{width:26px;height:26px;border-radius:50%;border:2px solid #2a2620;flex:none;display:grid;place-items:center;transition:background .15s,transform .15s}
+.pitem .tick svg{width:15px;height:15px;opacity:0}
+.pitem input:checked~.tick{background:#d4744a;border-color:#d4744a;transform:rotate(-8deg) scale(1.05)}
+.pitem input:checked~.tick svg{opacity:1}
+.pitem input:checked~.tx{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#d4744a;color:#8a8275}
+.pitem input:focus-visible~.tick{outline:2px solid #d4744a;outline-offset:3px}
+.gtk{margin-top:12px;background:#2b3324;color:#f1ebdf;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px;transform:rotate(.4deg)}
+.gtk small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e8c766;font-weight:800}
+.pend{text-align:center;font-family:'Fraunces',Georgia,serif;font-style:italic;color:#8a6b46;font-size:17px;margin:14px 0 2px;line-height:1.35}
+.pack-old-label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;cursor:pointer;min-height:50px}
 .pack input{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .pack label:has(input:checked){color:var(--muted);text-decoration:line-through}
 .sos{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
@@ -335,8 +350,7 @@ body.splash main{padding:0}
 .ptr.busy{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 main.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media(max-width:370px){.two,.plist{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:52px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:370px){.two,@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero h1 em,.dayhead h2 em,.sech h2 .acc{font-style:normal}
 .logo{background:none!important;padding:0;overflow:hidden;border-radius:50%!important}.logo img{width:100%;height:100%;display:block}
 .hero .badge{width:84px;height:84px;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.35);display:block;margin-bottom:14px}
@@ -578,6 +592,7 @@ main.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   </div>
   <div class="sec" data-sec="bring" id="info-pack">
     <div class="sech"><h2>What to bring</h2><span class="note" id="packCount"></span></div>
+    <p class="note" style="margin:-6px 0 14px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:17px;color:var(--acc2)">the packing list, sorted.</p>
     <div class="pack" id="pack"></div>
   </div>
   <div class="sec" data-sec="rules" id="info-rules">
@@ -606,7 +621,7 @@ main.settle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 </div></nav>
 
 <script>
-const APP_VERSION = '2026-12-11.1';   // bumped on every update; version.json must match
+const APP_VERSION = '2026-12-11.2';   // bumped on every update; version.json must match
 {
 /* =================== SETTINGS: edit everything here =================== */
 const CONFIG = {
@@ -751,14 +766,41 @@ const FAQ = [
   ['What if I can’t come after paying?', 'Message the team. The refund and transfer policy will be shared before payments open.'],
   ['Is there parking?', 'Details will be shared with the venue address.']
 ];
-/* WHAT TO BRING – from last year's list. [group, short label, items] */
+/* WHAT TO BRING – from last year's list. [kicker, title, doodles (left, right), items as [icon, text]] */
 const PACK_GROUPS = [
-  ['The essentials', 'Every day', ['Your Bible and a journal', 'A pen (or two)', 'Phone and charger', 'Toiletries and a towel', 'Clothes for 5 days', 'Sleepwear and a warm layer']],
-  ['For the week', 'Sports day', ['Sportswear and trainers', 'A refillable water bottle', 'Any personal medication']],
-  ['Most important', 'Come with', ['An open heart', 'Expectancy', 'Room for God to move']]
+  ['01 · The essentials', 'Every Day', ['book', 'pen'], [['book', 'Your Bible and a journal'], ['pen', 'A pen (or two)'], ['phone', 'Phone and charger'], ['drop', 'Toiletries and a towel'], ['shirt', 'Clothes for 5 days'], ['moon', 'Sleepwear and a warm layer']]],
+  ['02 · For the week', 'Sports Day', ['shoe', 'ball'], [['shoe', 'Sportswear and trainers'], ['cup', 'A refillable water bottle'], ['plaster', 'Any personal medication']]],
+  ['03 · Most important', 'Come With', ['hands', 'spark'], [['heart', 'An open heart'], ['spark', 'Expectancy'], ['flame', 'Room for God to move']]]
 ];
+
+/* hand-drawn bits for the packing list */
+const DOODLE = {
+  bag: '<svg viewBox="0 0 64 64"><path d="M20 14a12 12 0 0 1 24 0" fill="none" stroke="#222" stroke-width="3"/><path d="M12 26c0-8 9-14 20-14s20 6 20 14v28H12z" fill="#d4604a" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M22 44h20" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg>',
+  book: '<svg viewBox="0 0 64 64"><path d="M6 16l26 4 26-4v32l-26 4-26-4z" fill="#d9d9d9" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M10 19l22 3 22-3v26l-22 3-22-3z" fill="#fff"/><path d="M32 22v30M14 26h12M14 31h12M14 36h12M38 26h12M38 31h12M38 36h12" stroke="#222" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  pen: '<svg viewBox="0 0 64 64"><path d="M14 50l4-12 28-28 8 8-28 28z" fill="#cfcfcf" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M14 50l4-12 8 8z" fill="#888" stroke="#222" stroke-width="3" stroke-linejoin="round"/></svg>',
+  shoe: '<svg viewBox="0 0 64 64"><path d="M4 40c0-8 6-14 14-14l10 4 10 4c10 2 20 4 22 10v4H6z" fill="#a8a8a8" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M6 46h54" stroke="#222" stroke-width="3"/><path d="M30 32l-3 6M36 34l-3 6" stroke="#222" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  cup: '<svg viewBox="0 0 64 64"><path d="M34 4l-2 14" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M18 18h28l-4 40H22z" fill="#fff" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M19.5 32h25l-1 9h-23z" fill="#d4604a"/></svg>',
+  ball: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#e2b13c" stroke="#222" stroke-width="3"/><path d="M12 32h40M32 12v40M18 18c8 8 8 20 0 28M46 18c-8 8-8 20 0 28" fill="none" stroke="#222" stroke-width="2.6"/></svg>',
+  hands: '<svg viewBox="0 0 64 64"><path d="M30 8c-4 0-6 4-7 10l-5 22-8 6 4 10 18-6z" fill="#f2d14a" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M34 8c4 0 6 4 7 10l5 22 8 6-4 10-18-6z" fill="#f2d14a" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M10 46l20 10M54 46L34 56" stroke="#7fb3e0" stroke-width="5"/></svg>',
+  spark: '<svg viewBox="0 0 64 64"><path d="M26 8l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#f2d14a" stroke="#222" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 34l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#f2d14a" stroke="#222" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+  heart: '<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#d23b3b" stroke="#222" stroke-width="3" stroke-linejoin="round"/></svg>'
+};
+const ICON = {
+  book: '<svg viewBox="0 0 24 24"><path d="M2 5l10 1.5L22 5v13l-10 1.5L2 18z" fill="#fff" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13M5 9h4M5 12h4M15 9h4M15 12h4" stroke="#333" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  pen: '<svg viewBox="0 0 24 24"><path d="M5 19l1.5-4.5L17 4l3 3L9.5 17.5z" fill="#ddd" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="#fff" stroke="#333" stroke-width="1.6"/><rect x="9" y="5" width="6" height="11" fill="#bbb"/></svg>',
+  drop: '<svg viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="#7fb3e0" stroke="#333" stroke-width="1.6"/></svg>',
+  shirt: '<svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9L6 10 3 7z" fill="#5d9bd6" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#f2d14a" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  shoe: '<svg viewBox="0 0 24 24"><path d="M2 15c0-3 2-5 5-5l4 2 5 1.5c3 .5 6 1 6 3.5v1H2z" fill="#aaa" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  cup: '<svg viewBox="0 0 24 24"><path d="M13 2l-1 5" stroke="#333" stroke-width="1.6"/><path d="M6 7h12l-1.5 15h-9z" fill="#fff" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 12h10.4l-.4 4H7.2z" fill="#d4604a"/></svg>',
+  plaster: '<svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)" fill="#f2a5b8" stroke="#333" stroke-width="1.5"/><rect x="9" y="9.5" width="6" height="5" transform="rotate(-40 12 12)" fill="#fbe0e7"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20S3 15 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 6-9 11-9 11z" fill="#d23b3b" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="M9 3l1.5 5 5 1.5-5 1.5L9 16l-1.5-5-5-1.5 5-1.5z" fill="#f2d14a" stroke="#333" stroke-width="1.3" stroke-linejoin="round"/><path d="M17 13l.9 2.6 2.6.9-2.6.9L17 20l-.9-2.6-2.6-.9 2.6-.9z" fill="#f2d14a" stroke="#333" stroke-width="1.1"/></svg>',
+  flame: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z" fill="#f2b33a" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+};
 const PACK_NOTE = 'Beds and bedding are provided, just bring your own towel.';
-const PACK = PACK_GROUPS.flatMap(g => g[2]);
+const PACK = PACK_GROUPS.flatMap(g => g[3].map(x => x[1]));
 const RULES = ['Wear your wristband at all times.', 'No one in rooms of the opposite gender.', 'Lights out by midnight, quiet from 12:30.', 'No alcohol, smoking or vaping on site.', 'Stay on site unless a leader has agreed.', 'Look out for each other.'];
 /* ====================================================================== */
 
@@ -908,7 +950,7 @@ $('#locs').innerHTML = LOCATIONS.map((l, i) => `<div class="card loc"><div class
 $('#faq').innerHTML = FAQ.map(f => `<details class="acc-i"><summary>${esc(f[0])}</summary><div>${esc(f[1])}</div></details>`).join('');
 const packed = new Set(store.get('pack').split('|').filter(Boolean));
 function packCount() { $('#packCount').textContent = `${packed.size}/${PACK.length} packed`; }
-$('#pack').innerHTML = PACK_GROUPS.map((g, gi) => `<div class="pgrp"><div class="k">${String(gi + 1).padStart(2, '0')} · ${esc(g[0])}</div><h3>${esc(g[1])}<span class="pdot">.</span></h3><div class="plist">${g[2].map(p => `<label><input type="checkbox" data-p="${esc(p)}" ${packed.has(p) ? 'checked' : ''}>${esc(p)}</label>`).join('')}</div>${gi === 1 && PACK_NOTE ? `<div class="pnote"><small>Good to know</small>${esc(PACK_NOTE)}</div>` : ''}${gi === PACK_GROUPS.length - 1 ? `<p class="pend">Everything else? We\u2019ve got it covered.</p>` : ''}</div>`).join('');
+$('#pack').innerHTML = PACK_GROUPS.map((g, gi) => `<div class="paper"><span class="doodle" style="left:6px;top:8px;transform:rotate(-12deg)" aria-hidden="true">${DOODLE[g[2][0]]}</span><span class="doodle" style="right:6px;top:4px;transform:rotate(10deg)" aria-hidden="true">${DOODLE[g[2][1]]}</span><div class="kick">${esc(g[0])}</div><h3>${esc(g[1])}<span>.</span></h3><div class="note-card">${g[3].map(([ic, p]) => `<label class="pitem"><span class="pic" aria-hidden="true">${ICON[ic]}</span><input type="checkbox" data-p="${esc(p)}" ${packed.has(p) ? 'checked' : ''}><span class="tx">${esc(p)}</span><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>`).join('')}${gi === 1 && PACK_NOTE ? `<div class="gtk"><small>Good to know</small>${esc(PACK_NOTE)}</div>` : ''}${gi === PACK_GROUPS.length - 1 ? `<p class="pend">everything else? we’ve got it covered.<br>see you on the 18th.</p>` : ''}</div></div>`).join('');
 $('#pack').addEventListener('change', e => { const p = e.target.dataset.p; e.target.checked ? packed.add(p) : packed.delete(p); store.set('pack', [...packed].join('|')); packCount(); renderPrep(); });
 packCount();
 $('#rules').innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join('');
