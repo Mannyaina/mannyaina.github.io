@@ -229,7 +229,7 @@ form.loop .fine{color:var(--muted);font-size:14.5px;font-style:italic}
     <h2 class="page-h">Updates</h2>
     <p class="page-sub">The latest on MMGS 2027.</p>
     <div class="updates" id="updList"></div>
-    <section class="alerts" aria-labelledby="alertsTitle">
+    <section class="alerts" id="alertsCard" aria-labelledby="alertsTitle">
       <b id="alertsTitle">Get updates on your phone</b>
       <p>Turn on alerts to hear about MMGS 2027 first. On iPhone, add the app to your Home Screen first.</p>
       <button class="btn" type="button" id="alertsBtn">Turn on alerts</button>
@@ -339,15 +339,16 @@ form.loop .fine{color:var(--muted);font-size:14.5px;font-style:italic}
 (() => {
 /* ---------- Settings ---------- */
 const CONFIG = {
-  APP_VERSION: "2027-e",             // bump on every deploy (matches version.json) so open phones refresh themselves
+  APP_VERSION: "2027-f",             // bump on every deploy (matches version.json) so open phones refresh themselves
   SHEET_ID: "1oA8VB-vVHcrw1fBJNPwb1HelUL5suXcjZu6mpkMX_4Q",   // 2027 tabs only: 2027 Home, 2027 Updates, 2027 FAQs
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz_Fkd0qOKrE54LZ2S_rNtQhBKwZXo0A7fgqiz-KJ8DTonPeRhGBXS1DHk3rf-FsME/exec",
   ONESIGNAL_APP_ID: "5d599ae5-1aa8-428e-95b8-e3020996cfb3",
   SAFARI_WEB_ID: "web.onesignal.auto.251f0eae-dd1c-4527-b78a-dfbe622fe6a9",
   REFRESH_SECONDS: 120
 };
-const LIVE = /netlify\.app$/.test(location.hostname);
-const PREVIEW = /github\.io$/.test(location.hostname);   // team preview: reads the Sheet, but sends nothing   // anywhere else (like this preview) runs as a trial: nothing is sent
+const LIVE = /netlify\.app$/.test(location.hostname) || (/github\.io$/.test(location.hostname) && /^\/mmgs\//.test(location.pathname));   // live: Netlify, or the /mmgs/ folder on GitHub Pages
+const PREVIEW = /github\.io$/.test(location.hostname) && !LIVE;
+const PUSH = /season-of-settlement\.netlify\.app$/.test(location.hostname);   // phone alerts (OneSignal) are set up for this address only   // team preview: reads the Sheet, but sends nothing   // anywhere else (like this preview) runs as a trial: nothing is sent
 
 /* ---------- Content (built-in copy; the live app refreshes it from the Google Sheet) ---------- */
 const SITE = {
@@ -597,7 +598,7 @@ window.addEventListener("pagehide", flush);
 /* ---------- Notifications (OneSignal, the same service the 2026 alerts use) ---------- */
 let OS = null;
 const pushOn = () => { try { return !!(OS && OS.User.PushSubscription.optedIn); } catch(e){ return false; } };
-if (LIVE && CONFIG.ONESIGNAL_APP_ID){
+if (PUSH && CONFIG.ONESIGNAL_APP_ID){
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   const sc = document.createElement("script"); sc.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer = true; document.head.appendChild(sc);
   window.OneSignalDeferred.push(async OneSignal => {
@@ -634,6 +635,7 @@ function checkUpdate(){
 }
 
 if (!LIVE) $("#trialTag").hidden = false;
+if (LIVE && !PUSH) $("#alertsCard").hidden = true;   // no alerts at addresses OneSignal is not set up for
 try { const c = JSON.parse(store.get("mmgs27-data")); if (c) apply(c); } catch(e){}
 render(); go("home"); track("open", ""); load();
 setInterval(() => { if (document.visibilityState === "visible") load(); }, CONFIG.REFRESH_SECONDS * 1000);
