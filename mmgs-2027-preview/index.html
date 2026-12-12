@@ -202,7 +202,7 @@ form.loop .fine{color:var(--muted);font-size:14.5px;font-style:italic}
     <p class="venue" id="venue">Sedgebrook Hall</p>
     <div class="rule" aria-hidden="true"></div>
     <h2 id="headline">Registration is open</h2>
-    <p class="intro" id="intro">From £400 per couple. Secure your place with a £100 deposit by 31 December 2026.</p>
+    <p class="intro" id="intro">From £400 per couple. Secure your place with a £50 deposit by 31 January 2027.</p>
     <button class="btn" type="button" id="loopBtn">Secure your place</button>
     <section class="latest" aria-labelledby="latestLbl">
       <div class="eyebrow" id="latestLbl">Latest update</div>
@@ -339,7 +339,7 @@ form.loop .fine{color:var(--muted);font-size:14.5px;font-style:italic}
 (() => {
 /* ---------- Settings ---------- */
 const CONFIG = {
-  APP_VERSION: "2027-d",             // bump on every deploy (matches version.json) so open phones refresh themselves
+  APP_VERSION: "2027-e",             // bump on every deploy (matches version.json) so open phones refresh themselves
   SHEET_ID: "1oA8VB-vVHcrw1fBJNPwb1HelUL5suXcjZu6mpkMX_4Q",   // 2027 tabs only: 2027 Home, 2027 Updates, 2027 FAQs
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz_Fkd0qOKrE54LZ2S_rNtQhBKwZXo0A7fgqiz-KJ8DTonPeRhGBXS1DHk3rf-FsME/exec",
   ONESIGNAL_APP_ID: "5d599ae5-1aa8-428e-95b8-e3020996cfb3",
@@ -355,7 +355,7 @@ const SITE = {
   dates: "Thursday 28 to Sunday 31 October 2027",
   venue: "Sedgebrook Hall",
   headline: "Registration is open",
-  intro: "From £400 per couple. Secure your place with a £100 deposit by 31 December 2026.",
+  intro: "From £400 per couple. Secure your place with a £50 deposit by 31 January 2027.",
   button: "Secure your place",
   latest: "We have moved the dates into the October half-term, so you can arrange care for children at home.",
   email: "infomaximised@gmail.com",
@@ -366,15 +366,17 @@ const SITE = {
   photos: "https://drive.google.com/drive/folders/1lI1QfyegSvpCiku2S4-9GitWm3llL_2B"
 };
 let UPDATES = [
+  { date: "December 2026", title: "Deposit lowered to £50",
+    text: "Good news: you can now secure your place with a £50 deposit, and you have until 31 January 2027 to pay it." },
   { date: "December 2026", title: "Registration is open",
-    text: "Secure your place with a £100 deposit by 31 December 2026." },
+    text: "From £400 per couple. Tap Secure your place on the Home screen to register." },
   { date: "November 2026", title: "New dates",
     text: "We have moved the dates to Thursday 28 to Sunday 31 October 2027, into the October half-term, so you can arrange care for children at home." }
 ];
 let FAQS = [
   { q: "When and where is it?", a: "Thursday 28 to Sunday 31 October 2027 at Sedgebrook Hall." },
-  { q: "What does it cost?", a: "From £400 per couple. Secure your place with a £100 deposit by 31 December 2026." },
-  { q: "How do I secure my place?", a: "Tap Secure your place on the Home screen and pay your £100 deposit by 31 December 2026." },
+  { q: "What does it cost?", a: "From £400 per couple. Secure your place with a £50 deposit by 31 January 2027." },
+  { q: "How do I secure my place?", a: "Tap Secure your place on the Home screen and pay your £50 deposit by 31 January 2027." },
   { q: "Can we bring our children?", a: "MMGS is a weekend for couples. We have moved the dates into the October half-term so you can arrange care for children at home." },
   { q: "I have not been before. Can I come?", a: "Yes. MMGS is for married couples who want to grow together, whether this is your first summit or not. Come as you are." },
   { q: "What about dietary and access needs?", a: "Let us know when you secure your place, or email infomaximised@gmail.com, and we will do our best to make sure your needs are met." }
