@@ -345,6 +345,14 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 #camres b{font-family:Archivo,sans-serif;font-size:26px}
 #camres.Out b{color:#ff8a5c}#camres.In b{color:#3ccf7e}#camres.Repair b,#camres.warn b{color:#ff6b6b}
 #camclose{height:48px;border-radius:10px;border:1.5px solid #f6f4ef;background:transparent;color:#f6f4ef;font-weight:700}
+
+#scope .fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px}#scope .fchips::-webkit-scrollbar{display:none}
+#scope .fchips button{flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif}
+#scope .fchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tband{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.35);margin:0 0 10px}
+.tband b{display:block;font-size:14px}.tband small{color:var(--mute);font-size:12px}.tdot{width:10px;height:10px;border-radius:50%;background:#ff5a1f;flex:none}
+.otag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:8px;margin-right:6px;vertical-align:1px}.otag.ch{background:#dcecff;color:#0b4f86}.otag.mi{background:#ffe9c7;color:#7a4a00}.otag.pv{background:#2a1a12;color:#fff}
+.sharebtn{display:block;width:100%;text-align:left;margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(60,207,126,.5);background:rgba(60,207,126,.12);color:inherit;font:inherit}.sharebtn b{display:block;font-size:14px}.sharebtn small{font-size:12px;opacity:.75}.sharebtn.priv{border-color:rgba(255,90,31,.5);background:rgba(255,90,31,.1)}
 </style>
 </head>
 <body>
@@ -375,8 +383,8 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 
 <section id="hero" hidden>
  <small id="hdate"></small>
- <h2>What are we <span>shooting</span>?</h2>
- <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="text" id="job" placeholder="Job or client name…" autocomplete="off" aria-label="Job or client"><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
+ <h2>What's on <span>today</span>?</h2>
+ <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="text" id="job" placeholder="Sunday service, rehearsal, event…" autocomplete="off" aria-label="Job or client"><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
  <div class="jchips" id="jchips"></div>
  <div class="hfoot"><span class="ml"><i></i><span id="modelbl">Auto mode</span> · <button type="button" id="modetog">Change</button></span><button type="button" id="typebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type an ID</button></div>
  <div id="modebox" hidden>
@@ -402,18 +410,19 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
   <button type="button" class="bt" id="batt"></button>
   <button type="button" class="bt" id="blast"></button>
  </div>
- <div><div class="lbl"><span>Your kit</span><button type="button" data-go="all">All gear ›</button></div><div class="kstrip" id="kstrip"></div></div>
+ <div><div class="lbl"><span id="kitlbl">Your kit</span><button type="button" data-go="all">All gear ›</button></div><div class="kstrip" id="kstrip"></div></div>
  <div id="attwrap" hidden><div class="lbl"><span>Needs attention</span></div><ul id="attn" class="att2"></ul></div>
 </section>
 <section class="card" id="pglist" hidden>
  <button type="button" class="backbtn" id="backcat" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All gear</button>
  <h2 id="pgtitle">Out now</h2>
+ <div id="scope"></div>
  <input type="text" id="search" placeholder="Search name or ID" autocomplete="off" style="height:44px;margin-bottom:10px">
  <div id="catchips" class="catchips" role="group" aria-label="Category"></div>
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v29</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v30</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -468,7 +477,7 @@ if (location.hash.indexOf('#owner=') === 0) { try { localStorage.setItem('ownerK
 const isOwner = () => !!ls('ownerKey') && (prodsOn || DEMO);
 let pv = {view:'list', id:'', draft:null, pickCat:'', pickQ:'', back:'list'};
 const PTYPES = ['Service','Shoot','Event','Gig','Rehearsal','Loan'];
-const PTEAMS = ['Media','Sound','Lighting','Stage'];
+const PTEAMS = ['Media & Sound','Music & Choir','Facilities'];
 const pdt = v => { if (!v) return null; const d = new Date(v); return isNaN(d) ? null : d; };
 const fDay = v => { const d = pdt(v); return d ? d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}) : ''; };
 const fTime = v => { const d = pdt(v); return d ? d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit'}) : ''; };
@@ -598,7 +607,7 @@ function renderEdit(){
   $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="cancel">${PICO.back}Cancel</button><b>${d.id ? 'Edit production' : 'New production'}</b><span style="width:60px"></span></div>
     <input class="ptin" id="pf_title" placeholder="Name it, e.g. Sunday service" value="${esc(d.title)}" autocomplete="off">
     <div class="lbl"><span>Type</span></div><div class="pchips" data-pf="type">${PTYPES.map(t => `<button type="button" aria-pressed="${d.type===t}">${t}</button>`).join('')}</div>
-    <div class="lbl"><span>Teams</span></div><div class="pchips" data-pf="teams">${PTEAMS.map(t => `<button type="button" aria-pressed="${d.teams.includes(t)}">${t}</button>`).join('')}</div>
+    <div class="lbl"><span>Who can see it</span><small style="font-weight:500;color:var(--mute)">${d.teams.length ? 'Only these teams' : 'Only you'}</small></div><div class="pchips" data-pf="teams">${PTEAMS.map(t => `<button type="button" aria-pressed="${d.teams.includes(t)}">${t}</button>`).join('')}</div>
     <div class="card pform">
       <label><span>Out</span><input type="datetime-local" id="pf_out" value="${esc(d.out ? toLocalInput(d.out) : '')}"></label>
       <label><span>Return</span><input type="datetime-local" id="pf_ret" value="${esc(d.ret ? toLocalInput(d.ret) : '')}"></label>
@@ -709,6 +718,11 @@ function beep(ok){ try{ const a=beep.a||(beep.a=new (window.AudioContext||window
 function setSync(cls, t){ $('#sync').className=cls; $('#synctxt').textContent=t; const a=$('#asbtn'); if(a) a.dataset.s=cls; }
 
 const DEMO = API === 'DEMO';
+const TEAMS = ['Media & Sound','Music & Choir','Facilities'];
+const ownerOf = id => /^TAP/i.test(id) ? 'Church' : 'Mine';
+let myT = (() => { try { return JSON.parse(ls('myTeams') || 'null'); } catch(e) { return null; } })();
+const isOwnerView = () => !!ls('ownerKey') && (!myT || myT.includes('*'));
+let ownF = '', teamF = '';
 const demoProds = (location.hash.includes('empty')) ? [] : (()=>{ const d=n=>{ const t=new Date(); t.setDate(t.getDate()+n); t.setHours(13,0,0,0); return t.toISOString(); }; return [{id:'PRD-0001',title:'Gospel Night Live',type:'Gig',teams:'Media, Sound',out:d(3),ret:d(4),venue:'Symphony Hall',lead:'Manny',crew:'Tobi, Kemi',notes:'Load-in 2pm. Bring the long XLRs.',status:'Confirmed',kit:['AS-CAM-001','AS-CAM-002','AS-LEN-003','AS-AUD-001','AS-BAT-003','AS-BAT-004','AS-CBL-002','AS-CBL-003','AS-SUP-003']},{id:'PRD-0002',title:'Sunday service',type:'Service',teams:'Media',out:d(4),ret:d(4),venue:'Main auditorium',lead:'Manny',crew:'',notes:'',status:'Confirmed',kit:['AS-CAM-002','AS-VID-001','AS-CBL-004']}]; })();
 const DEMO_CAT = [["AS-CAM-001", "FX30 Camera #1", "Camera"], ["AS-CAM-002", "FX30 Camera #2", "Camera"], ["AS-CAM-003", "EOS R6 Mark II", "Camera"], ["AS-LEN-001", "Canon 70-200mm", "Lens"], ["AS-LEN-002", "Tamron 70-300mm", "Lens"], ["AS-LEN-003", "Tamron 28-75mm G2", "Lens"], ["AS-BAT-001", "V-Mount 99Wh", "Battery"], ["AS-BAT-002", "V-Mount Battery", "Battery"], ["AS-BAT-003", "V-Mount Battery #1", "Battery"], ["AS-BAT-004", "V-Mount Battery #2", "Battery"], ["AS-BAT-005", "V-Mount Battery #3", "Battery"], ["AS-BAT-006", "NP-FZ100 #1", "Battery"], ["AS-BAT-007", "NP-FZ100 #2", "Battery"], ["AS-BAT-008", "NP-FZ100 #3", "Battery"], ["AS-BAT-009", "NP-FZ100 #4", "Battery"], ["AS-PWR-001", "Dummy Batt D-Tap #1", "Power"], ["AS-PWR-002", "Dummy Batt D-Tap #2", "Power"], ["AS-PWR-003", "Dummy Batt D-Tap #3", "Power"], ["AS-PWR-004", "Dummy Batt D-Tap #4", "Power"], ["AS-PWR-005", "Dummy Batt D-Tap #5", "Power"], ["AS-PWR-006", "V-Mount Plate #1", "Power"], ["AS-PWR-007", "V-Mount Plate #2", "Power"], ["AS-PWR-008", "V-Mount Plate #3", "Power"], ["AS-PWR-009", "V-Mount Plate #4", "Power"], ["AS-PWR-010", "V-Mount Plate #5", "Power"], ["AS-PWR-011", "8-Bay Charger", "Power"], ["AS-SUP-001", "Side Handle #1", "Support"], ["AS-SUP-002", "Side Handle #2", "Support"], ["AS-SUP-003", "Top Handle", "Support"], ["AS-SUP-004", "Crab Clamp", "Support"], ["AS-SUP-005", "Swivel Mount 1/4\"", "Support"], ["AS-SUP-006", "Cold Shoe Mount #1", "Support"], ["AS-SUP-007", "Cold Shoe Mount #2", "Support"], ["AS-SUP-008", "Cold Shoe Mount #3", "Support"], ["AS-AUD-001", "DJI Mic Kit", "Audio"], ["AS-AUD-002", "DJI Mic TX1", "Audio"], ["AS-AUD-003", "DJI Mic TX2", "Audio"], ["AS-AUD-004", "DJI Mic RX", "Audio"], ["AS-VID-001", "HDMI-SDI Converter #1", "Video"], ["AS-VID-002", "HDMI-SDI Converter #2", "Video"], ["AS-CBL-001", "HDMI-Micro HDMI", "Cable"], ["AS-CBL-002", "HDMI Cable #2", "Cable"], ["AS-CBL-003", "HDMI Cable #3", "Cable"], ["AS-CBL-004", "HDMI Cable #4", "Cable"], ["AS-CBL-005", "HDMI Cable #5", "Cable"], ["AS-CBL-006", "HDMI Cable #6", "Cable"], ["AS-CBL-007", "HDMI Cable #7", "Cable"], ["AS-CBL-008", "HDMI 8K Cable", "Cable"], ["AS-MED-001", "WD 5TB Drive", "Media"], ["AS-TLS-001", "Multi-Tool #1", "Tools"], ["AS-TLS-002", "Multi-Tool #2", "Tools"]];
 const demoLog = [];
@@ -728,7 +742,7 @@ async function demoApi(p){ await new Promise(r=>setTimeout(r,250));
 
 async function api(params){
   if (DEMO) return demoApi(params);
-  const u = new URL(API); Object.entries({...params, pin: pin()}).forEach(([k,v]) => u.searchParams.set(k, v));
+  const u = new URL(API); Object.entries({...params, pin: pin(), who: who(), key: ls('ownerKey') || ''}).forEach(([k,v]) => u.searchParams.set(k, v));
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
   try { const r = await fetch(u, {signal: ctl.signal, redirect: 'follow'}); return await r.json(); }
   finally { clearTimeout(tm); }
@@ -749,7 +763,7 @@ $('#go').onclick = async () => {
   try { const d = await api({action:'state'}); if (!d.ok) { $('#err').textContent = d.error==='pin' ? 'That PIN is wrong.' : 'Could not connect.'; ls('pin', null); return; } apply(d); start(); }
   catch (e) { $('#err').textContent = 'No connection. Try again with signal.'; }
 };
-$('#signout').onclick = () => { ls('pin', null); location.reload(); };
+$('#signout').onclick = () => { ls('pin', null); ls('myTeams', null); ls('cache', null); location.reload(); };
 
 /* ---------- data ---------- */
 let lastSig = '';
@@ -759,6 +773,7 @@ function apply(d){
   queue.forEach(q => { const it = gear.get(q.id); if (it) Object.assign(it, {status: q.mode, job: q.mode==='Out' ? (q.job || 'No job name') : (it.job || q.job), at: q.at, by: q.by}); });
   recent = d.recent || [];
   if (d.prods) { prods = d.prods; prodsOn = true; }
+  if (d.teams) { myT = d.teams; ls('myTeams', JSON.stringify(d.teams)); }
   ls('cache', JSON.stringify(d));
   render();
   if (!$('#splash').hidden && who()) { const out=[...gear.values()].filter(i=>i.status==='Out').length; $('#splashmsg').textContent=`Welcome back, ${who()} · ${out} item${out===1?'':'s'} out`; }
@@ -779,7 +794,8 @@ async function flushInner(){
     const q = queue[0];
     try {
       const d = await api({action:'scan', ...q});
-      if (!d.ok && d.error !== 'unknown') throw 0;
+      if (!d.ok && d.error === 'team') toast(`${q.id} isn't your team's kit`);
+      if (!d.ok && d.error !== 'unknown' && d.error !== 'team') throw 0;
       queue.shift(); ls('queue', JSON.stringify(queue));
     } catch (e) { setSync('bad', queue.length+' scans waiting'); return; }
   }
@@ -856,6 +872,7 @@ function show(it, action){
 }
 function warn(id){
   beep(false);
+  if (!isOwnerView() && /^(TAP|AHP)/i.test(id)) { const r=$('#result'); r.hidden=false; r.className='warn'; r.innerHTML=`<div class="stamp">Not yours</div><div class="big">${esc(id)}</div><div class="meta">This isn't on your team's list, so you can't sign it out. Ask Manny if you need it.</div>`; return; }
   const r=$('#result'); r.hidden=false; r.className='warn';
   r.innerHTML=`<div class="stamp">Unknown</div><div class="big">${esc(id)}</div><div class="meta">This code isn't on the gear list.</div><div class="row2"><button class="btn solid" id="addnew" type="button">Add it to the list</button></div>`;
   $('#addnew').onclick = () => { $('#addid').textContent=id; $('#addname').value=''; $('#addcat').value=''; $('#adddlg').showModal(); $('#addname').focus(); $('#addsave').onclick=()=>addItem(id); };
@@ -959,7 +976,7 @@ document.addEventListener('touchend', async () => {
 
 /* ---------- manual change ---------- */
 let dlgId = null;
-function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id;
+function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id; setTimeout(()=>shareBtn(it), 0);
   $('#dlgname').textContent=it.name; $('#dlgsub').textContent=`${id} · ${it.status}${it.job?' · '+it.job:''}${it.at?' · '+fmt(it.at):''}${it.with?' · Comes with: '+it.with:''}`; $('#dlg').showModal(); }
 document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $('#dlg').close(); if (b.dataset.set && dlgId) send(dlgId, b.dataset.set); refocus(); });
 
@@ -979,20 +996,22 @@ function buildGroups(){
 }
 function unitTag(it){ const g=groups.get(base(it.name)); if(!g || g.length<2) return ''; return `<span class="unit">${g.indexOf(it)+1}/${g.length}</span>`; }
 function byTxt(it){ return it.by ? ` · <span class="who">${esc(it.by)}</span>` : ''; }
-function row(it, cls){ return `<li class="it${cls?' '+cls:''}" data-id="${esc(it.id)}"><span class="nm">${esc(it.name)}${unitTag(it)}</span><span class="pill ${esc(it.status)}">${esc(it.status)}</span><span class="sub">${esc(it.id)}${it.status!=='In'&&it.job?' · '+esc(it.job):''}${it.status!=='In'?byTxt(it):''}${it.at?' · '+esc(fmt(it.at)):''}</span></li>`; }
-const CATS = [['Camera','Cameras'],['Lens','Lenses'],['Battery','Batteries'],['Power','Power'],['Support','Rigging'],['Audio','Audio'],['Video','Video'],['Cable','Cables'],['Lighting','Lighting'],['Drone','Drones'],['Media','Storage'],['Tools','Tools'],['Case / Bag','Cases']];
+const otag = it => !isOwnerView() ? '' : ownerOf(it.id)==='Church' ? '<span class="otag ch">Church</span>' : it.team ? '<span class="otag mi">Mine · shared</span>' : '<span class="otag pv">Mine · private</span>';
+function row(it, cls){ return `<li class="it${cls?' '+cls:''}" data-id="${esc(it.id)}"><span class="nm">${esc(it.name)}${unitTag(it)}</span><span class="pill ${esc(it.status)}">${esc(it.status)}</span><span class="sub">${otag(it)}${esc(it.id)}${it.status!=='In'&&it.job?' · '+esc(it.job):''}${it.status!=='In'?byTxt(it):''}${it.at?' · '+esc(fmt(it.at)):''}</span></li>`; }
+const CATS = [['Instrument','Instruments'],['Facilities','Facilities'],['Camera','Cameras'],['Lens','Lenses'],['Battery','Batteries'],['Power','Power'],['Support','Rigging'],['Audio','Audio'],['Video','Video'],['Cable','Cables'],['Lighting','Lighting'],['Drone','Drones'],['Media','Storage'],['Tools','Tools'],['Case / Bag','Cases']];
 const catLabel = c => (CATS.find(x=>x[0]===c)||[c,c||'Other'])[1];
 let catF = '', showAllList=false;
-const CI={Camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',Lens:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',Battery:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M10 3h4"/>',Power:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',Support:'<path d="M12 3v7M5 21l7-11 7 11M12 10v11"/>',Audio:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',Video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',Cable:'<path d="M7 4v5a5 5 0 0 0 10 0V4M12 14v6"/>',Lighting:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',Drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',Media:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 7v3M12 7v3M15 9v1"/>',Tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>','Case / Bag':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'};
-const CC={Camera:'#ff5e00',Lens:'#00b2ff',Battery:'#39ff14',Power:'#ffee00',Support:'#c64dff',Audio:'#ff1f8f',Video:'#00fff0',Cable:'#5b5bff',Lighting:'#fff200',Drone:'#00d9ff',Media:'#ffa000',Tools:'#ff2a2a','Case / Bag':'#9fd3ff'};
-const CI2={"Camera": "<path fill=\"var(--cc)\" d=\"M3 8.5a1.5 1.5 0 0 1 1.5-1.5H7l1.6-2.4A1.5 1.5 0 0 1 9.9 4h4.2a1.5 1.5 0 0 1 1.3.6L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12.5\" r=\"3.6\"/>", "Lens": "<circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"8.5\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12\" r=\"4.5\"/><circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"1.6\"/>", "Battery": "<rect fill=\"var(--cc)\" x=\"6\" y=\"5\" width=\"12\" height=\"16\" rx=\"2\"/><path fill=\"none\" d=\"M10 2.5h4\"/><path fill=\"none\" d=\"M12 10v5M9.5 12.5h5\"/>", "Power": "<path fill=\"var(--cc)\" d=\"M13.5 2.5L4.5 14h6.5l-1 7.5 9-11.5H12.5z\"/>", "Support": "<rect fill=\"var(--cc)\" x=\"7.5\" y=\"2.5\" width=\"9\" height=\"6\" rx=\"1.5\"/><path fill=\"none\" d=\"M12 8.5V21M12 11.5L5 21M12 11.5l7 9.5\"/>", "Audio": "<rect fill=\"var(--cc)\" x=\"8.5\" y=\"2.5\" width=\"7\" height=\"12\" rx=\"3.5\"/><path fill=\"none\" d=\"M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7\"/>", "Video": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"6\" width=\"13.5\" height=\"12\" rx=\"2\"/><path fill=\"var(--cc)\" d=\"M16 10.5l5.5-3v9l-5.5-3z\"/>", "Cable": "<path fill=\"var(--cc)\" d=\"M7 7h10v4a5 5 0 0 1-10 0z\"/><path fill=\"none\" d=\"M9.5 7V3M14.5 7V3M12 16v5.5\"/>", "Lighting": "<path fill=\"var(--cc)\" d=\"M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z\"/><path fill=\"none\" d=\"M9 19h6M10 21.5h4\"/>", "Drone": "<path fill=\"none\" d=\"M8 8l2 2M16 8l-2 2M8 16l2-2M16 16l-2-2\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"18\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"18\" r=\"3\"/><rect fill=\"var(--cc)\" x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/>", "Media": "<path fill=\"var(--cc)\" d=\"M7 2.5h8.5L19 6v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.5a2 2 0 0 1 2-2z\"/><path fill=\"none\" stroke=\"var(--icw)\" d=\"M9 6v3.5M12 6v3.5M15 6.5v3\"/>", "Tools": "<path fill=\"var(--cc)\" d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5v3h3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "Case / Bag": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"7\" width=\"19\" height=\"13.5\" rx=\"2\"/><path fill=\"none\" d=\"M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M2.5 12.5h19\"/>"};
+const CI={Instrument:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 6v7M12 6v7M16 6v7"/>',Facilities:'<path d="M7 3h10v9H7zM5 12h14v3H5zM7 15v6M17 15v6"/>',Camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',Lens:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',Battery:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M10 3h4"/>',Power:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',Support:'<path d="M12 3v7M5 21l7-11 7 11M12 10v11"/>',Audio:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',Video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',Cable:'<path d="M7 4v5a5 5 0 0 0 10 0V4M12 14v6"/>',Lighting:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',Drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',Media:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 7v3M12 7v3M15 9v1"/>',Tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>','Case / Bag':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'};
+const CC={Instrument:'#b6ff00',Facilities:'#ff7ad9',Camera:'#ff5e00',Lens:'#00b2ff',Battery:'#39ff14',Power:'#ffee00',Support:'#c64dff',Audio:'#ff1f8f',Video:'#00fff0',Cable:'#5b5bff',Lighting:'#fff200',Drone:'#00d9ff',Media:'#ffa000',Tools:'#ff2a2a','Case / Bag':'#9fd3ff'};
+const CI2={"Instrument": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"1.6\"/><path d=\"M7.5 12v6M12 12v6M16.5 12v6\"/><rect fill=\"var(--ico)\" stroke=\"none\" x=\"6.3\" y=\"6\" width=\"2.4\" height=\"6\"/><rect fill=\"var(--ico)\" stroke=\"none\" x=\"10.8\" y=\"6\" width=\"2.4\" height=\"6\"/><rect fill=\"var(--ico)\" stroke=\"none\" x=\"15.3\" y=\"6\" width=\"2.4\" height=\"6\"/>", "Facilities": "<rect fill=\"var(--cc)\" x=\"6.5\" y=\"3\" width=\"11\" height=\"9\" rx=\"2\"/><rect fill=\"var(--cc)\" x=\"4.5\" y=\"12\" width=\"15\" height=\"3.5\" rx=\"1.2\"/><path d=\"M7 15.5V21M17 15.5V21\"/>", "Camera": "<path fill=\"var(--cc)\" d=\"M3 8.5a1.5 1.5 0 0 1 1.5-1.5H7l1.6-2.4A1.5 1.5 0 0 1 9.9 4h4.2a1.5 1.5 0 0 1 1.3.6L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12.5\" r=\"3.6\"/>", "Lens": "<circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"8.5\"/><circle fill=\"var(--icw)\" cx=\"12\" cy=\"12\" r=\"4.5\"/><circle fill=\"var(--cc)\" cx=\"12\" cy=\"12\" r=\"1.6\"/>", "Battery": "<rect fill=\"var(--cc)\" x=\"6\" y=\"5\" width=\"12\" height=\"16\" rx=\"2\"/><path fill=\"none\" d=\"M10 2.5h4\"/><path fill=\"none\" d=\"M12 10v5M9.5 12.5h5\"/>", "Power": "<path fill=\"var(--cc)\" d=\"M13.5 2.5L4.5 14h6.5l-1 7.5 9-11.5H12.5z\"/>", "Support": "<rect fill=\"var(--cc)\" x=\"7.5\" y=\"2.5\" width=\"9\" height=\"6\" rx=\"1.5\"/><path fill=\"none\" d=\"M12 8.5V21M12 11.5L5 21M12 11.5l7 9.5\"/>", "Audio": "<rect fill=\"var(--cc)\" x=\"8.5\" y=\"2.5\" width=\"7\" height=\"12\" rx=\"3.5\"/><path fill=\"none\" d=\"M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7\"/>", "Video": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"6\" width=\"13.5\" height=\"12\" rx=\"2\"/><path fill=\"var(--cc)\" d=\"M16 10.5l5.5-3v9l-5.5-3z\"/>", "Cable": "<path fill=\"var(--cc)\" d=\"M7 7h10v4a5 5 0 0 1-10 0z\"/><path fill=\"none\" d=\"M9.5 7V3M14.5 7V3M12 16v5.5\"/>", "Lighting": "<path fill=\"var(--cc)\" d=\"M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z\"/><path fill=\"none\" d=\"M9 19h6M10 21.5h4\"/>", "Drone": "<path fill=\"none\" d=\"M8 8l2 2M16 8l-2 2M8 16l2-2M16 16l-2-2\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"6\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"6\" cy=\"18\" r=\"3\"/><circle fill=\"var(--cc)\" cx=\"18\" cy=\"18\" r=\"3\"/><rect fill=\"var(--cc)\" x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/>", "Media": "<path fill=\"var(--cc)\" d=\"M7 2.5h8.5L19 6v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.5a2 2 0 0 1 2-2z\"/><path fill=\"none\" stroke=\"var(--icw)\" d=\"M9 6v3.5M12 6v3.5M15 6.5v3\"/>", "Tools": "<path fill=\"var(--cc)\" d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5v3h3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "Case / Bag": "<rect fill=\"var(--cc)\" x=\"2.5\" y=\"7\" width=\"19\" height=\"13.5\" rx=\"2\"/><path fill=\"none\" d=\"M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M2.5 12.5h19\"/>"};
 const cicon2 = c => `<svg width="24" height="24" viewBox="0 0 24 24" stroke="var(--ico)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI2[c]||'<rect fill="var(--cc)" x="4" y="4" width="16" height="16" rx="3"/>'}</svg>`;
 const cicon = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI[c]||'<rect x="4" y="4" width="16" height="16" rx="3"/>'}</svg>`;
 function render(){
   buildGroups();
   const q=$('#search').value.trim().toLowerCase();
   const m = it => (!catF || it.cat===catF) && (!q || it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || (it.by||'').toLowerCase().includes(q) || (it.job||'').toLowerCase().includes(q) || (it.cat||'').toLowerCase().includes(q));
-  const everything=[...gear.values()].sort((a,b)=>a.id.localeCompare(b.id));
+  const everything=[...gear.values()].filter(i=>!isOwnerView() || ((!ownF || ownerOf(i.id)===ownF) && (!teamF || (teamF==='-' ? !i.team : i.team===teamF)))).sort((a,b)=>a.id.localeCompare(b.id));
+  renderScope(everything.length);
   { const o=prods.filter(p=>['Packing','Out','Returning'].includes(prodState(p).st)).length, ob=$('#outbadge'); if (ob) { ob.hidden = !o; ob.textContent = o; } }
   if (tab==='prod' && !['edit','pick'].includes(pv.view)) renderProds();
   const all = catF ? everything.filter(i=>i.cat===catF) : everything;
@@ -1053,7 +1072,7 @@ const ICC='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 function hhmm(t){ if(!t) return ''; const d=new Date(t), n=new Date(); return d.toDateString()===n.toDateString() ? d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
 function liveJobs(){
   const all=[...gear.values()], jobs={};
-  all.filter(i=>i.status==='Out').forEach(i=>{ const k=i.job||'No job name'; const j=jobs[k]||(jobs[k]={name:k,out:[],crew:new Set(),since:i.at}); j.out.push(i); if(i.by) j.crew.add(i.by); if(i.at && (!j.since || i.at<j.since)) j.since=i.at; });
+  all.filter(i=>i.status==='Out' && i.job!=='Unavailable').forEach(i=>{ const k=i.job||'No job name'; const j=jobs[k]||(jobs[k]={name:k,out:[],crew:new Set(),since:i.at}); j.out.push(i); if(i.by) j.crew.add(i.by); if(i.at && (!j.since || i.at<j.since)) j.since=i.at; });
   Object.values(jobs).forEach(j=>{
     const taken=new Set(j.out.map(i=>i.id));
     recent.forEach(e=>{ if(e.action==='Out' && e.job===j.name) taken.add(e.id); });
@@ -1070,7 +1089,7 @@ function renderHome(){
   const cur=$('#job').value.trim(), jl=liveJobs();
   // job chips: live jobs first, then recent job names
   const names=[]; jl.forEach(j=>names.push(j.name)); recent.forEach(e=>{ if(e.job && e.job!=='No job name') names.push(e.job); });
-  const uniq=[...new Set(names)].filter(n=>n && n!=='No job name').slice(0,4);
+  const uniq=[...new Set(names)].filter(n=>n && n!=='No job name' && n!=='Unavailable').slice(0,4);
   $('#jchips').innerHTML = uniq.map(n=>`<button type="button" data-job="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('') ;
   $('#jchips').hidden = !uniq.length;
   // live jobs
@@ -1123,6 +1142,32 @@ $('#pgscan').addEventListener('click', e => {
   const it=e.target.closest('[data-id]'); if (it) openItem(it.dataset.id);
 });
 $('#list').addEventListener('click', e => { const li=e.target.closest('li[data-id]'); if (li) openItem(li.dataset.id); });
+
+
+function renderScope(n){
+  const el = $('#scope'); if (!el) return;
+  const kl = $('#kitlbl');
+  if (!isOwnerView()) {
+    const t = (myT || []).filter(x => x !== '*');
+    if (kl) kl.textContent = t.length === 1 ? t[0] + ' kit' : 'Your kit';
+    el.innerHTML = t.length ? `<div class="tband"><span class="tdot"></span><span><b>${esc(t.join(' · '))} kit</b><small>${n} item${n===1?'':'s'} · only your team${t.length>1?'s':''} can see this</small></span></div>`
+      : `<div class="tband"><span class="tdot"></span><span><b>You're not on a team yet</b><small>Ask Manny to add you, then pull down to refresh.</small></span></div>`;
+    return;
+  }
+  if (kl) kl.textContent = 'Your kit';
+  const ch = (k, v, cur, lbl) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${cur===v}">${esc(lbl)}</button>`;
+  el.innerHTML = `<div class="fchips">${ch('own','',ownF,'All')}${ch('own','Church',ownF,'Church')}${ch('own','Mine',ownF,'Mine')}</div><div class="fchips">${ch('tm','',teamF,'All teams')}${TEAMS.map(x=>ch('tm',x,teamF,x)).join('')}${ch('tm','-',teamF,'Private')}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('#scope [data-own], #scope [data-tm]'); if (!b) return; if (b.dataset.own !== undefined) ownF = b.dataset.own; else teamF = b.dataset.tm; render(); });
+function shareBtn(it){
+  let b = $('#dlgshare');
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'dlgshare'; b.className = 'sharebtn'; $('#dlgsub').after(b);
+    b.onclick = async () => { const cur = gear.get(dlgId); if (!cur) return; const team = cur.team ? '' : 'Media & Sound'; b.disabled = true;
+      try { const r = await api({action:'setTeam', id: dlgId, team}); if (!r.ok) throw 0; cur.team = team; lastSig = ''; shareBtn(cur); render(); toast(team ? 'Shared with Media & Sound' : 'Private: only you can see it'); }
+      catch (e) { toast('Could not change it, try again'); } finally { b.disabled = false; } }; }
+  const mine = isOwnerView() && ownerOf(it.id) === 'Mine'; b.hidden = !mine; if (!mine) return;
+  const priv = !it.team; b.innerHTML = priv ? '<b>Private</b><small>Only you can see this. Tap to share with Media &amp; Sound</small>' : `<b>Shared with ${esc(it.team)}</b><small>The team can see and sign it out. Tap to make private</small>`; b.classList.toggle('priv', priv);
+}
 
 /* ---------- boot ---------- */
 try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.items) { gear = new Map(c.items.map(i=>[i.id,i])); recent = c.recent || []; } } catch (e) {}
