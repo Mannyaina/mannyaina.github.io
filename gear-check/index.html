@@ -356,6 +356,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 .sharebtn{display:block;width:100%;text-align:left;margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(60,207,126,.5);background:rgba(60,207,126,.12);color:inherit;font:inherit}.sharebtn b{display:block;font-size:14px}.sharebtn small{font-size:12px;opacity:.75}.sharebtn.priv{border-color:rgba(255,90,31,.5);background:rgba(255,90,31,.1)}
 header h1 .ws{display:inline-flex;align-items:center;font:600 12px Inter,sans-serif;color:rgba(246,244,239,.85);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:3px 9px;margin-left:6px;vertical-align:4px}
 #verlbl b{font-weight:700}
+header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{display:flex;flex-direction:column;line-height:1.12;text-align:left;min-width:0}#asbtn .nm1,#asbtn .org{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#asbtn .org{font-size:10.5px;font-weight:600;color:#ff8a5c}
 </style>
 </head>
 <body>
@@ -425,7 +426,7 @@ header h1 .ws{display:inline-flex;align-items:center;font:600 12px Inter,sans-se
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v33</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v34</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -895,7 +896,7 @@ async function addItem(id){
 /* ---------- scanning as ---------- */
 function crewList(){ try { return JSON.parse(ls('crew') || '[]'); } catch(e){ return []; } }
 function addCrew(n){ n=String(n||'').trim(); if(!n) return; const c=crewList().filter(x=>x.toLowerCase()!==n.toLowerCase()); c.unshift(n); ls('crew', JSON.stringify(c.slice(0,20))); }
-function showWho(){ const b=$('#asbtn'); b.hidden=false; const n=who()||''; b.innerHTML = `<span class="av">${esc((n[0]||'?').toUpperCase())}</span><span class="nmx">${esc(n||'Choose name')}</span>`; b.dataset.s=$('#sync').className; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
+function showWho(){ const b=$('#asbtn'); b.hidden=false; const n=who()||''; b.innerHTML = `<span class="av">${esc((n[0]||'?').toUpperCase())}</span><span class="nmx"><span class="nm1">${esc(n||'Choose name')}</span><span class="org">House of Praise</span></span>`; b.dataset.s=$('#sync').className; b.setAttribute('aria-label','Scanning as '+(who()||'nobody')+'. Change name'); }
 function renderNames(){ const w=who(); $('#namelist').innerHTML = crewList().map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${n===w}">${esc(n)}</button>`).join(''); }
 function openNames(){ renderNames(); $('#newname').value=''; const k = ls('kit')==='1'; $('#kitmode').checked = k; $('.kit').hidden = !k; $('#asdlg').showModal(); }
 $('#asbtn').onclick = openNames;
