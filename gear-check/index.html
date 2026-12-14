@@ -25,7 +25,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1080x2340.png">
 <script>document.documentElement.className='splashing';</script>
 <link rel="icon" href="icon-192.png">
-<title>Tagged by AHP Media</title>
+<title>Tagged</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f1ea;--card:#fff;--ink:#1d140f;--mute:#7a6a5c;--line:#eadfd2;--soft:#f3ebe1;--hero:#2a1a12;--hfield:#3a281e;--hline:#4d372a;--hmute:#c2ad9c;--glow:rgba(255,120,50,.45);--out:#ff5a1f;--outbg:#fff0e8;--in:#0f8a4a;--inbg:#e6f6ec;--rep:#c62828;--repbg:#fdeaea}
@@ -354,6 +354,8 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 .tband b{display:block;font-size:14px}.tband small{color:var(--mute);font-size:12px}.tdot{width:10px;height:10px;border-radius:50%;background:#ff5a1f;flex:none}
 .otag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:8px;margin-right:6px;vertical-align:1px}.otag.ch{background:#dcecff;color:#0b4f86}.otag.mi{background:#ffe9c7;color:#7a4a00}.otag.pv{background:#2a1a12;color:#fff}
 .sharebtn{display:block;width:100%;text-align:left;margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(60,207,126,.5);background:rgba(60,207,126,.12);color:inherit;font:inherit}.sharebtn b{display:block;font-size:14px}.sharebtn small{font-size:12px;opacity:.75}.sharebtn.priv{border-color:rgba(255,90,31,.5);background:rgba(255,90,31,.1)}
+header h1 .ws{display:inline-flex;align-items:center;font:600 12px Inter,sans-serif;color:rgba(246,244,239,.85);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:3px 9px;margin-left:6px;vertical-align:4px}
+#verlbl b{font-weight:700}
 </style>
 </head>
 <body>
@@ -367,10 +369,10 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
   <path class="tick" d="M118 152l22 22 46-54" fill="none" stroke="#3ccf7e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
  </svg>
  <div class="sw">Tagged</div>
- <div class="sg">by AHP Media</div>
+ <div class="sg">House of Praise</div>
  <div id="splashmsg"></div>
 </div>
-<header class="pv1"><h1>Tagged <span class="by">by AHP Media</span></h1><div class="hr"><button id="asbtn" type="button" hidden>Name</button><span id="sync" class="wait" title="Sync status"><i></i><span id="synctxt">Loading</span></span><span id="syncchip" hidden aria-live="polite"><span class="sq"><svg viewBox="0 0 26 26" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V4a1 1 0 0 1 1-1h5M17 3h5a1 1 0 0 1 1 1v5M23 17v5a1 1 0 0 1-1 1h-5M9 23H4a1 1 0 0 1-1-1v-5"/></svg><i class="sl"></i></span><svg class="sk" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3ccf7e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="synctx">Syncing…</span></span></div><i id="hline"></i></header>
+<header class="pv1"><h1>Tagged <span class="ws">House of Praise</span></h1><div class="hr"><button id="asbtn" type="button" hidden>Name</button><span id="sync" class="wait" title="Sync status"><i></i><span id="synctxt">Loading</span></span><span id="syncchip" hidden aria-live="polite"><span class="sq"><svg viewBox="0 0 26 26" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V4a1 1 0 0 1 1-1h5M17 3h5a1 1 0 0 1 1 1v5M23 17v5a1 1 0 0 1-1 1h-5M9 23H4a1 1 0 0 1-1-1v-5"/></svg><i class="sl"></i></span><svg class="sk" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3ccf7e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="synctx">Syncing…</span></span></div><i id="hline"></i></header>
 
 <section id="login" hidden>
  <div class="card">
@@ -423,7 +425,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v31</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Made by <b>Aina Studios</b> · v32</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
