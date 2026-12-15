@@ -364,6 +364,9 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
 @keyframes edgeflash{0%{opacity:0}8%{opacity:1}20%{opacity:.75}32%{opacity:1}75%{opacity:.9}100%{opacity:0}}
 @keyframes gpulse{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(.94)}}
 @keyframes gshake{0%,100%{transform:translate(-50%,-50%)}20%{transform:translate(calc(-50% - 10px),-50%)}40%{transform:translate(calc(-50% + 9px),-50%)}60%{transform:translate(calc(-50% - 6px),-50%)}80%{transform:translate(calc(-50% + 4px),-50%)}}
+#camzoom{position:absolute;left:50%;top:calc(42% + min(32vw,150px) + 22px);transform:translateX(-50%);display:flex;gap:6px;background:rgba(0,0,0,.5);padding:4px;border-radius:20px;z-index:4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#camzoom button{border:0;background:transparent;color:#fff;font:700 13px Inter,sans-serif;width:40px;height:32px;border-radius:16px}
+#camzoom button[aria-pressed=true]{background:#fff;color:#111}
 </style>
 </head>
 <body>
@@ -433,7 +436,7 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v38</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v39</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -928,6 +931,14 @@ $('#newname').addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventD
 $('#asclose').onclick = () => { $('#asdlg').close(); refocus(); };
 
 /* ---------- camera ---------- */
+let camFlip=false;
+async function camTune(z){ try{ const t=camStream && camStream.getVideoTracks()[0]; if(!t||!t.getCapabilities) return; const c=t.getCapabilities(), adv={};
+  if(c.focusMode && c.focusMode.includes('continuous')) adv.focusMode='continuous';
+  if(c.exposureMode && c.exposureMode.includes('continuous')) adv.exposureMode='continuous';
+  if(c.zoom){ const want = z || Number(ls('camZoom')) || 2; adv.zoom=Math.max(c.zoom.min, Math.min(c.zoom.max, want)); camZoomShow(c.zoom, adv.zoom); }
+  if(Object.keys(adv).length) await t.applyConstraints({advanced:[adv]}); }catch(e){} }
+function camZoomShow(cap,cur){ let el=$('#camzoom'); if(!el){ el=document.createElement('div'); el.id='camzoom'; $('#cam').appendChild(el); el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; ls('camZoom',b.dataset.z); camTune(Number(b.dataset.z)); }); }
+  el.innerHTML=[1,2,3].filter(z=>z>=cap.min&&z<=cap.max).map(z=>`<button type="button" data-z="${z}" aria-pressed="${Math.abs(cur-z)<.05}">${z}×</button>`).join(''); }
 let camStream=null, camRun=false, camLast={id:'',t:0}, detector=null, jsQRReady=null;
 const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
 function loadJsQR(){ if(window.jsQR) return Promise.resolve(); if(jsQRReady) return jsQRReady;
@@ -937,9 +948,10 @@ async function openCam(){
   try{
     if('BarcodeDetector' in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes('qr_code')) detector=new BarcodeDetector({formats:f.filter(x=>['qr_code','code_128','code_39','ean_13'].includes(x))}); }catch(e){ detector=null; } }
     if(!detector) await loadJsQR();
-    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false});
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});
+    camTune();
     const v=$('#camvid'); v.srcObject=camStream; await v.play();
-    $('#camres').innerHTML='<span>Point the camera at a QR label</span>';
+    $('#camres').innerHTML='<span>Hold the label about 20 cm away, inside the square</span>';
     camRun=true; camLoop();
   }catch(e){ $('#camres').className='warn'; $('#camres').innerHTML='<span>Camera not available. Allow camera access for this app in your phone settings, then try again.</span>'; }
 }
@@ -953,7 +965,7 @@ async function camLoop(){
     if(v.readyState>=2){
       let code='';
       if(detector){ const r=await detector.detect(v); if(r.length) code=r[0].rawValue; }
-      else { const w=v.videoWidth, h=v.videoHeight, s=Math.min(1, 800/Math.max(w,h)); canvas.width=w*s|0; canvas.height=h*s|0; ctx.drawImage(v,0,0,canvas.width,canvas.height); const r=window.jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'}); if(r) code=r.data; }
+      else { const w=v.videoWidth, h=v.videoHeight; const side=Math.min(w,h)*(camFlip?0.9:0.72)|0, sx=(w-side)/2|0, sy=(h-side)/2|0, out=Math.min(side,900); canvas.width=out; canvas.height=out; ctx.imageSmoothingEnabled=false; ctx.drawImage(v,sx,sy,side,side,0,0,out,out); let r=window.jsQR(ctx.getImageData(0,0,out,out).data,out,out,{inversionAttempts:'dontInvert'}); if(!r){ const s2=Math.min(1,900/Math.max(w,h)); canvas.width=w*s2|0; canvas.height=h*s2|0; ctx.drawImage(v,0,0,canvas.width,canvas.height); r=window.jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'}); } camFlip=!camFlip; if(r) code=r.data; }
       code=String(code||'').trim().toUpperCase().replace(/\s+/g,'');
       const now=Date.now();
       if(code && (code!==camLast.id || now-camLast.t>10000)){
