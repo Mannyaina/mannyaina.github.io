@@ -340,7 +340,7 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 #cambtn{width:100%;height:56px;margin-top:0;border-radius:10px;border:0;background:var(--out);color:#fff;font-weight:700;font-size:17px}
 #cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
 #cam video{flex:1;width:100%;height:100%;object-fit:cover;min-height:0;display:block;background:#000}
-#camview{flex:1;position:relative;min-height:0;overflow:hidden}#camview video{position:absolute;inset:0;width:100%;height:100%}
+#camview{flex:1;position:relative;min-height:0;overflow:hidden}#camview video{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transform-origin:50% 42%;transition:transform .2s}
 #camguide{position:absolute;left:50%;top:42%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 #cambar{background:#141414;color:#f6f4ef;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
 #camres{min-height:52px;display:flex;align-items:center;gap:12px}
@@ -440,7 +440,7 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v40</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v41</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -937,12 +937,13 @@ $('#asclose').onclick = () => { $('#asdlg').close(); refocus(); };
 
 /* ---------- camera ---------- */
 let camFlip=false;
-async function camTune(z){ try{ const t=camStream && camStream.getVideoTracks()[0]; if(!t||!t.getCapabilities) return; const c=t.getCapabilities(), adv={};
+function camZoomSet(z){ camZ=z; ls('camZoom',String(z)); const v=$('#camvid'); if(v) v.style.transform=`scale(${z})`; camZoomShow({min:1,max:3},z); }
+let camZ=Number(ls('camZoom'))||2;
+async function camTune(z){ camZoomSet(z||camZ); try{ const t=camStream && camStream.getVideoTracks()[0]; if(!t||!t.getCapabilities) return; const c=t.getCapabilities(), adv={};
   if(c.focusMode && c.focusMode.includes('continuous')) adv.focusMode='continuous';
   if(c.exposureMode && c.exposureMode.includes('continuous')) adv.exposureMode='continuous';
-  if(c.zoom){ const want = z || Number(ls('camZoom')) || 2; adv.zoom=Math.max(c.zoom.min, Math.min(c.zoom.max, want)); camZoomShow(c.zoom, adv.zoom); }
   if(Object.keys(adv).length) await t.applyConstraints({advanced:[adv]}); }catch(e){} }
-function camZoomShow(cap,cur){ let el=$('#camzoom'); if(!el){ el=document.createElement('div'); el.id='camzoom'; $('#cam').appendChild(el); el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; ls('camZoom',b.dataset.z); camTune(Number(b.dataset.z)); }); }
+function camZoomShow(cap,cur){ let el=$('#camzoom'); if(!el){ el=document.createElement('div'); el.id='camzoom'; $('#cam').appendChild(el); el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; camZoomSet(Number(b.dataset.z)); }); }
   el.innerHTML=[1,2,3].filter(z=>z>=cap.min&&z<=cap.max).map(z=>`<button type="button" data-z="${z}" aria-pressed="${Math.abs(cur-z)<.05}">${z}×</button>`).join(''); }
 let camStream=null, camRun=false, camLast={id:'',t:0}, detector=null, jsQRReady=null;
 const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -955,7 +956,7 @@ async function openCam(){
     if(!detector) await loadJsQR();
     camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});
     camTune();
-    const v=$('#camvid'); v.srcObject=camStream; await v.play();
+    const v=$('#camvid'); v.srcObject=camStream; v.onresize=()=>{ v.style.display='none'; void v.offsetHeight; v.style.display='block'; }; await v.play();
     $('#camres').innerHTML='<span>Hold the label about 20 cm away, inside the square</span>';
     camRun=true; camLoop();
   }catch(e){ $('#camres').className='warn'; $('#camres').innerHTML='<span>Camera not available. Allow camera access for this app in your phone settings, then try again.</span>'; }
@@ -971,7 +972,7 @@ async function camLoop(){
     if(v.readyState>=2){
       let code='';
       if(detector){ const r=await detector.detect(v); if(r.length) code=r[0].rawValue; }
-      else { const w=v.videoWidth, h=v.videoHeight; const side=Math.min(w,h)*(camFlip?0.9:0.72)|0, sx=(w-side)/2|0, sy=(h-side)/2|0, out=Math.min(side,900); canvas.width=out; canvas.height=out; ctx.imageSmoothingEnabled=false; ctx.drawImage(v,sx,sy,side,side,0,0,out,out); let r=window.jsQR(ctx.getImageData(0,0,out,out).data,out,out,{inversionAttempts:'dontInvert'}); if(!r){ const s2=Math.min(1,900/Math.max(w,h)); canvas.width=w*s2|0; canvas.height=h*s2|0; ctx.drawImage(v,0,0,canvas.width,canvas.height); r=window.jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'}); } camFlip=!camFlip; if(r) code=r.data; }
+      else { const w=v.videoWidth, h=v.videoHeight; const side=Math.min(w,h)*(camFlip?0.9:0.72)/Math.max(1,camZ)|0, sx=(w-side)/2|0, sy=(h-side)/2|0, out=Math.min(side,900); canvas.width=out; canvas.height=out; ctx.imageSmoothingEnabled=false; ctx.drawImage(v,sx,sy,side,side,0,0,out,out); let r=window.jsQR(ctx.getImageData(0,0,out,out).data,out,out,{inversionAttempts:'dontInvert'}); if(!r){ const s2=Math.min(1,900/Math.max(w,h)); canvas.width=w*s2|0; canvas.height=h*s2|0; ctx.drawImage(v,0,0,canvas.width,canvas.height); r=window.jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'}); } camFlip=!camFlip; if(r) code=r.data; }
       code=String(code||'').trim().toUpperCase().replace(/\s+/g,'');
       const now=Date.now();
       if(code && (code!==camLast.id || now-camLast.t>10000)){
