@@ -339,7 +339,8 @@ html{background:var(--bg);min-height:calc(100% + env(safe-area-inset-top))}html.
 .addname{display:flex;gap:6px;margin-top:10px}.addname input{flex:1}
 #cambtn{width:100%;height:56px;margin-top:0;border-radius:10px;border:0;background:var(--out);color:#fff;font-weight:700;font-size:17px}
 #cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
-#cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+#cam video{flex:1;width:100%;height:100%;object-fit:cover;min-height:0;display:block;background:#000}
+#camview{flex:1;position:relative;min-height:0;overflow:hidden}#camview video{position:absolute;inset:0;width:100%;height:100%}
 #camguide{position:absolute;left:50%;top:42%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 #cambar{background:#141414;color:#f6f4ef;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
 #camres{min-height:52px;display:flex;align-items:center;gap:12px}
@@ -367,6 +368,9 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
 #camzoom{position:absolute;left:50%;top:calc(42% + min(32vw,150px) + 22px);transform:translateX(-50%);display:flex;gap:6px;background:rgba(0,0,0,.5);padding:4px;border-radius:20px;z-index:4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #camzoom button{border:0;background:transparent;color:#fff;font:700 13px Inter,sans-serif;width:40px;height:32px;border-radius:16px}
 #camzoom button[aria-pressed=true]{background:#fff;color:#111}
+#cammode{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(0,0,0,.55);padding:4px;border-radius:22px;z-index:4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#cammode button{border:0;background:transparent;color:#fff;font:700 14px Inter,sans-serif;padding:0 14px;height:36px;border-radius:18px;white-space:nowrap}
+#cammode button[aria-pressed=true][data-m=Auto]{background:#fff;color:#111}#cammode button[aria-pressed=true][data-m=Out]{background:#ff5a1f}#cammode button[aria-pressed=true][data-m=In]{background:#1f9d57}
 </style>
 </head>
 <body>
@@ -436,7 +440,7 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v39</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v40</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -468,7 +472,8 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div class="sheet"><button class="btn" id="asclose" type="button">Done</button></div>
 </dialog>
 <div id="cam" hidden>
- <video id="camvid" playsinline muted></video>
+ <div id="camview"><video id="camvid" playsinline muted autoplay></video></div>
+ <div id="cammode"><button type="button" data-m="Auto">Auto</button><button type="button" data-m="Out">Out</button><button type="button" data-m="In">Back in</button></div>
  <div id="camguide"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
  <div id="camedge"></div>
  <div id="cambar"><div id="camres"><span>Point the camera at a QR label</span></div><button id="camclose" type="button">Done scanning</button></div>
@@ -741,7 +746,7 @@ function scanFX(kind){ const C={Out:'255,122,60',In:'60,207,126',Repair:'255,90,
   e.style.boxShadow=`inset 0 0 0 9px rgba(${c},1), inset 0 0 120px 40px rgba(${c},.85)`; e.style.background=`rgba(${c},.16)`; e.style.animation='none'; void e.offsetWidth; e.style.animation='edgeflash 1.3s ease-out';
   g.style.animation='none'; void g.offsetWidth; g.style.borderColor=`rgb(${c})`; g.style.borderWidth='5px'; g.style.boxShadow=`0 0 0 100vmax rgba(0,0,0,.35), 0 0 46px 14px rgba(${c},1), inset 0 0 34px rgba(${c},.7)`;
   const bad = kind==='warn'||kind==='Repair'; g.style.animation = bad ? 'gshake .4s' : 'gpulse .35s forwards'; if(t && !bad){ t.style.opacity=1; t.style.transform='scale(1)'; }
-  clearTimeout(scanFX.t); scanFX.t=setTimeout(()=>{ g.style.borderColor=''; g.style.borderWidth=''; g.style.boxShadow=''; g.style.animation=''; if(t){ t.style.opacity=0; t.style.transform='scale(.6)'; } },1500); }
+  clearTimeout(scanFX.t); scanFX.t=setTimeout(()=>{ e.style.animation=''; e.style.background=''; e.style.boxShadow=''; g.style.borderColor=''; g.style.borderWidth=''; g.style.boxShadow=''; g.style.animation=''; if(t){ t.style.opacity=0; t.style.transform='scale(.6)'; } },1500); }
 function setSync(cls, t){ $('#sync').className=cls; $('#synctxt').textContent=t; const a=$('#asbtn'); if(a) a.dataset.s=cls; }
 
 const DEMO = API === 'DEMO';
@@ -854,7 +859,7 @@ document.addEventListener('keydown', e => {
 $('#job').addEventListener('input', () => { ls('job', $('#job').value); renderHome(); });
 $('#job').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); $('#job').blur(); } });
 function setMode(m){
-  mode=m; document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode===m));
+  mode=m; document.querySelectorAll('#cammode button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.m===m)); document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode===m));
   $('#modehint').textContent = mode==='Auto' ? "Auto: gear that's in goes out on this job. Gear that's out comes back in." : `Every scan marks the item ${mode==='Repair'?'for repair':mode.toLowerCase()}.`;
   $('#modelbl').textContent = mode==='Auto'?'Auto mode':mode==='Repair'?'Repair mode':'Always '+mode.toLowerCase();
 }
@@ -944,7 +949,7 @@ const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willR
 function loadJsQR(){ if(window.jsQR) return Promise.resolve(); if(jsQRReady) return jsQRReady;
   jsQRReady=new Promise((ok,bad)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; sc.onload=ok; sc.onerror=bad; document.head.appendChild(sc); }); return jsQRReady; }
 async function openCam(){
-  $('#cam').hidden=false; $('#camres').className=''; $('#camres').innerHTML='<span>Starting camera…</span>';
+  $('#cam').hidden=false; setMode(mode); $('#camres').className=''; $('#camres').innerHTML='<span>Starting camera…</span>';
   try{
     if('BarcodeDetector' in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes('qr_code')) detector=new BarcodeDetector({formats:f.filter(x=>['qr_code','code_128','code_39','ean_13'].includes(x))}); }catch(e){ detector=null; } }
     if(!detector) await loadJsQR();
@@ -958,6 +963,7 @@ async function openCam(){
 function closeCam(){ if(tempMode){ setMode(tempMode); tempMode=false; } camRun=false; if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } $('#cam').hidden=true; refocus(); }
 $('#cambtn').onclick = () => { if(!who()){ openNames(); return; } openCam(); };
 $('#camclose').onclick = closeCam;
+$('#cammode').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; tempMode = tempMode || mode; setMode(b.dataset.m); camLast={id:'',t:0}; toast(b.dataset.m==='In'?'Scanning back in':b.dataset.m==='Out'?'Scanning out':'Auto: in goes out, out comes back in'); });
 async function camLoop(){
   if(!camRun) return;
   const v=$('#camvid');
