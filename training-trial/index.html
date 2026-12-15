@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Training trial</title>
 <style>html,body{margin:0;height:100%}body{font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}html,body{overflow:hidden;overscroll-behavior:none;background:#050606}.app{position:fixed;top:0;right:0;bottom:0;left:0;height:auto!important;padding-top:env(safe-area-inset-top,0px)}</style>
+<style>main{padding-top:40px!important}</style>
 </head>
 <body>
 <div style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:50%;transform:translateX(-50%);z-index:30;background:#FFB44A;color:#050606;font:800 11px/1 system-ui;letter-spacing:.08em;padding:5px 10px;border-radius:999px;pointer-events:none">TRIAL · SAMPLE DATA</div>
@@ -179,7 +180,9 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
 .avatar{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--lift);background:var(--card);color:var(--lift);font-weight:900;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .acct-head{display:flex;align-items:center;gap:14px}
-.acct-head .avatar{width:56px;height:56px;border-radius:28px;font-size:22px}
+.acct-head .avatar{width:72px;height:72px;border-radius:36px;font-size:30px;border-width:2px}
+.acct-card .tile{background:rgba(0,0,0,.35)}
+.acct-card{gap:16px;background:linear-gradient(160deg,#1B2410 0%,var(--card) 55%)}
 </style>
 
 <div class="app">
@@ -933,7 +936,7 @@ function spiceSheet(){
 function genFrom(d){const g={name:d.title||partsTitle([...new Set(d.exercises.map(e=>e.part).filter(x=>PARTS.includes(x)))]),type:d.kind==='functional'?'functional':'lift',ex:d.exercises.map(e=>e.name),sets:{},reps:{},tips:{},gen:true,made:iso(today())};d.exercises.forEach(e=>{g.sets[e.name]=e.sets;g.reps[e.name]=e.reps;if(e.tip)g.tips[e.name]=e.tip;});return g;}
 function addCustoms(st,exs){const have=new Set(allExerciseNames().map(n=>n.toLowerCase()));exs.forEach(e=>{if(!have.has(e.name.toLowerCase())){st.custom.push({name:e.name,part:e.part==='Cardio'?'Cardio':(PARTS.includes(e.part)?e.part:'Other')});have.add(e.name.toLowerCase());}});}
 function pruneGenerated(st){const used=new Set();Object.values(st.overrides).forEach(v=>String(v).split('+').forEach(x=>used.add(x)));Object.values(st.schedule||{}).forEach(v=>String(v).split('+').forEach(x=>used.add(x)));Object.keys(st.generated).forEach(id=>{if(!used.has(id))delete st.generated[id];});}
-function accountSheet(){
+function vAccount(){
   const t=iso(today()); const cur=blockOn(t); const next=blocks().find(x=>x.start>t); const g=S.goal;
   const email=(typeof db!=='undefined'&&db&&db.email)?db.email:'';
   const cloud=S.mode==='cloud';
@@ -960,8 +963,14 @@ function accountSheet(){
       <span class="xs mut">Your smart plan stretches to the new date. Weeks you've done stay done.</span></div>`;}
   else if(g) gl=`<button class="item" data-act="goal"><span class="stripe" style="background:var(--run)"></span><span class="grow"><span class="t">${esc(goalLabel(g))}</span><span class="s">Edit goal</span></span>${svgR}</button>`;
   else gl=`<div class="empty"><b style="color:var(--fg)">No goal yet</b><button class="btn sm white" style="align-self:flex-start" data-act="goal">+ Set goal</button></div>`;
-  sheet(`<div class="between"><h2 class="h2">Account</h2><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="acct-head"><span class="avatar" aria-hidden="true">M</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:18px">Manny</b><span class="xs mut" style="overflow:hidden;text-overflow:ellipsis">${email?esc(email):(cloud?'Signed in':'Saved on this phone only')}</span><span class="xs" style="color:${cloud?'var(--lift)':'var(--warn)'}">${cloud?'● Syncing on every device':'● Not syncing'}</span></div></div>
+  const nSess=S.sessions.length; const done=blocks().filter(x=>x.end<t).length;
+  const mk=iso(new Date(today().getFullYear(),today().getMonth(),1)); const nMonth=S.sessions.filter(x=>x.date>=mk).length;
+  return `<section class="view acct">
+    <div class="row" style="gap:12px;align-items:center"><button class="icon-btn" data-act="acct-back" aria-label="Back">${svgL}</button><h1 class="h1" style="margin:0">Account</h1></div>
+    <div class="card acct-card">
+      <div class="acct-head"><span class="avatar" aria-hidden="true">M</span><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b style="font-family:var(--display);font-size:30px;font-weight:900;font-stretch:75%;line-height:1;text-transform:uppercase">Manny</b><span class="sm mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${email?esc(email):(cloud?'Signed in':'Saved on this phone only')}</span><span class="xs" style="font-weight:700;color:${cloud?'var(--lift)':'var(--warn)'}">${cloud?'● Syncing on every device':'● Not syncing'}</span></div></div>
+      <div class="tiles"><div class="tile"><span>Sessions</span><b>${nSess}</b></div><div class="tile"><span>This month</span><b>${nMonth}</b></div><div class="tile"><span>Blocks done</span><b>${done}</b></div></div>
+    </div>
     <span class="eyebrow" style="margin-top:6px">Training block</span>
     ${blk}
     <button class="btn big" data-act="block-new">+ START A NEW BLOCK</button>
@@ -970,7 +979,10 @@ function accountSheet(){
     ${gl}
     <span class="eyebrow" style="margin-top:6px">App</span>
     <button class="item" data-act="data"><span class="grow"><span class="t">Back up or move my data</span><span class="s">Copy, import or start fresh</span></span>${svgR}</button>
-    ${(typeof db!=='undefined'&&db&&db.signOut)?'<button class="btn ghost" style="color:var(--bad)" data-act="sign-out">Sign out</button>':''}`);
+    <button class="item" data-act="checkin"><span class="grow"><span class="t">Weekly check-in</span><span class="s">How the week went</span></span>${svgR}</button>
+    ${(typeof db!=='undefined'&&db&&db.signOut)?'<button class="btn ghost" style="color:var(--bad)" data-act="sign-out">Sign out</button>':''}
+    <p class="xs mut" style="text-align:center;margin:8px 0 0">Manny Training</p>
+  </section>`;
 }
 function dataSheet(){
   const dump=JSON.stringify({app:'manny-training',v:1,at:new Date().toISOString(),sessions:S.sessions,settings:S.settings,goal:S.goal,checkins:S.checkins});
@@ -1339,13 +1351,14 @@ document.addEventListener('click',async e=>{
       const s={id:uid(),date:W.date,start:W.start||new Date().toISOString(),end:new Date().toISOString(),type:'functional',title:w.name,parts:['Full body'],minutes:Math.max(1,Math.round(el/60)),notes:document.getElementById('wsn').value.trim(),exercises:[],wod:{id:w.id,f:w.f,score}};
       S.wod=null; S.bankOpen=false; wake(false); closeSheet(); await saveSession(s); S.tab='today'; render(); toast(w.name+': '+score); return;}
     case 'data': dataSheet(); return;
-    case 'account': accountSheet(); return;
+    case 'account': if(S.tab!=='account'){S.prevTab=S.tab;} closeSheet(); S.tab='account'; render(); document.getElementById('main').scrollTop=0; return;
+    case 'acct-back': S.tab=S.prevTab||'today'; render(); document.getElementById('main').scrollTop=0; return;
     case 'blk-finish-ask': {const bl=blocks().find(x=>x.id===b.dataset.id); if(!bl) return; document.getElementById('blkfin').innerHTML=`<div class="card" style="gap:10px;border:1px solid var(--lift)"><b>Complete ${esc(bl.name)}</b><span class="eyebrow">Last day of the block</span><div class="chips" role="group"><button class="chip" aria-pressed="true" data-act="bfd" data-v="${iso(today())}">Today</button><button class="chip" aria-pressed="false" data-act="bfd" data-v="${iso(addDays(today(),-1))}">Yesterday</button><button class="chip" aria-pressed="false" data-act="bfd" data-v="${iso(addDays(monday(today()),6))}">End of this week</button></div><label class="f" for="bfdate">Or pick a date<input class="in" id="bfdate" type="date" min="${bl.start}" value="${iso(today())}"></label><span class="xs mut">Your usual week comes back the day after. Workouts you've logged stay, and you can start the next block straight away.</span><button class="btn white" data-act="blk-finish" data-id="${bl.id}">COMPLETE BLOCK</button><button class="btn ghost" data-act="account">Not yet</button></div>`; return;}
     case 'bfd': {document.getElementById('bfdate').value=b.dataset.v; document.querySelectorAll('[data-act="bfd"]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;}
     case 'blk-finish': {const bl0=blocks().find(x=>x.id===b.dataset.id); const t=(document.getElementById('bfdate')||{}).value||iso(today()); if(bl0&&t<bl0.start){toast('The end can\'t be before the block started.');return;} const st=cloneSettings(); st.blocks=(st.blocks||[]).map(x=>x.id===b.dataset.id?Object.assign({},x,{end:t}):x); await saveMeta('settings',st); render();
       sheet(`<h2 class="h2">Block complete 💪</h2><p class="mut sm" style="margin:0">${t>iso(today())?'It now ends on '+fmt(parse(t))+'.':'Nice work.'} What's next?</p><button class="btn big" data-act="block-new">+ START A NEW BLOCK</button><button class="btn ghost" data-act="close">Back to my usual week</button>`); return;}
     case 'gmove': {const g=S.goal; if(!g||!g.date) return; const base=parse(g.date)<today()?today():parse(g.date); document.getElementById('gnew').value=iso(addDays(base,7*(+b.dataset.w))); document.querySelectorAll('[data-act="gmove"]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;}
-    case 'gmove-save': {const v=document.getElementById('gnew').value; if(!v||parse(v)<=today()){toast('Pick a future date.');return;} if(v===S.goal.date){toast('That\'s already your date.');return;} const g=Object.assign({},S.goal,{date:v}); await saveMeta('goal',g); render(); accountSheet(); toast('Goal moved to '+fmt(parse(v))+'. Plan updated.'); return;}
+    case 'gmove-save': {const v=document.getElementById('gnew').value; if(!v||parse(v)<=today()){toast('Pick a future date.');return;} if(v===S.goal.date){toast('That\'s already your date.');return;} const g=Object.assign({},S.goal,{date:v}); await saveMeta('goal',g); render(); toast('Goal moved to '+fmt(parse(v))+'. Plan updated.'); return;}
     case 'reset-ask': {const all=b.dataset.v==='all'; document.getElementById('resetwrap').innerHTML=`<div class="card" style="gap:10px;border:1px solid var(--bad)"><b>${all?'Erase everything?':'Reset your plan?'}</b><span class="sm mut">${all?'Your whole log, workouts and plan will be deleted. This can\'t be undone. Copy your data above first if you might want it back.':'Every day of your week becomes a rest day and your goal is removed. You can rebuild it in Plan.'}</span><div class="row"><button class="btn" style="flex:1;background:var(--bad)" data-act="reset-go" data-v="${b.dataset.v}">${all?'Erase':'Reset'}</button><button class="btn ghost" style="flex:1" data-act="data">Cancel</button></div></div>`; return;}
     case 'reset-go': {const all=b.dataset.v==='all'; const st=cloneSettings(); [0,1,2,3,4,5,6].forEach(d=>st.schedule[d]='rest'); st.overrides={}; st.blocks=[]; delete st.spiced; st.generated={};
       if(all){st.templates={}; st.custom=[]; st.hidden=[]; st.exNotes={}; for(const x of [...S.sessions]) await deleteSession(x.id); for(const w of Object.keys(S.checkins)){ if(db){try{await db.doc('checkins/'+w).delete();}catch(e){}} } S.checkins={}; if(!db) lsSave();}
@@ -1622,7 +1635,7 @@ function fabHtml(){
     <button class="main" data-act="plus" aria-label="${o?'Close menu':'New workout, empty workout or log a run'}" aria-expanded="${o}">${svgPlus}</button></div>`;
 }
 function render(){
-  const v={today:vToday,plan:vPlan,log:vLog,progress:vProgress,library:vLibrary}[S.tab]();
+  const v={today:vToday,plan:vPlan,log:vLog,progress:vProgress,library:vLibrary,account:vAccount}[S.tab]();
   document.getElementById('main').innerHTML=v+(S.layout==='a'&&S.plusOpen&&S.tab==='log'?'<div class="scrim" data-act="plus-close"></div>':'');
   document.getElementById('fabslot').innerHTML=fabHtml();
   document.body.classList.toggle('has-fab',S.layout==='b'&&S.tab==='log'&&!S.active);
