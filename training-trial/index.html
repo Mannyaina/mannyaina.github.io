@@ -23,7 +23,7 @@
 :root{
   --bg:#050606; --card:#131618; --card2:#0C0E0F; --line:#24292D; --line2:#2E3337;
   --fg:#FFFFFF; --mut:#B4B9BD; --dim:#7D858B;
-  --lift:#C6F432; --run:#FF7A1A; --func:#A78BFA; --hi:var(--lift); --okrow:#1B2A12; --good:#C6F432; --warn:#FFB44A; --bad:#FF6B6B;
+  --lift:#C6F432; --run:#FF7A1A; --func:#A78BFA; --bike:#38BDF8; --event:#FFD23F; --hi:var(--lift); --okrow:#1B2A12; --good:#C6F432; --warn:#FFB44A; --bad:#FF6B6B;
   --ink:#050606;
   --display:'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --body:'Archivo', system-ui, -apple-system, sans-serif;
@@ -183,6 +183,28 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .acct-head .avatar{width:72px;height:72px;border-radius:36px;font-size:30px;border-width:2px}
 .acct-card .tile{background:rgba(0,0,0,.35)}
 .acct-card{gap:16px;background:linear-gradient(160deg,#1B2410 0%,var(--card) 55%)}
+
+/* minimal account page */
+.avatar{border:1px solid var(--line2)!important;color:var(--fg)!important;font-weight:600!important;font-size:15px!important;background:var(--card)!important}
+.acct{gap:22px}
+.acct .ttl{font-size:22px;font-weight:700}
+.acct .me{display:flex;align-items:center;gap:14px}
+.acct .me .avatar{width:52px;height:52px;border-radius:26px;font-size:19px!important}
+.acct .lab{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin:0 0 -14px 4px}
+.acct .grp{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.acct .ri{display:flex;align-items:center;gap:12px;padding:14px 16px;background:none;border:0;border-top:1px solid var(--line);text-align:left;width:100%;color:var(--fg);font-size:15px;font-weight:500;min-height:52px}
+.acct .grp>.ri:first-child,.acct .grp>div:first-child{border-top:0}
+.acct .ri .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.acct .ri .sb{font-size:13px;color:var(--mut);font-weight:400}
+.acct .ri .ch{color:var(--dim);width:16px;height:16px;flex-shrink:0;display:inline-flex}
+.acct .lnk{color:var(--lift)}
+.acct .bad{color:var(--bad)}
+.acct .pad{padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.acct .thin{height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+.acct .thin i{display:block;height:100%;background:var(--lift)}
+.acct .dot{width:8px;height:8px;border-radius:4px;display:inline-block;margin-right:6px}
+.acct #blkfin:empty{display:none}
+.acct #blkfin .card{background:var(--card2);margin:0 12px 12px;border-width:1px!important}
 </style>
 
 <div class="app">
@@ -217,7 +239,7 @@ const LIBRARY = [
   ['Lat Pulldown (Cable)','Back'],['Lateral Raise (Machine)','Shoulders'],['Plank (seconds)','Core'],['Seated Wide-Grip Row (Cable)','Back'],['Shoulder Press (Machine)','Shoulders'],
   ['Shrug (Barbell)','Back'],['Shrug (Dumbbell)','Back'],['Split Squat (Dumbbell)','Legs'],['Tricep Pushdown (Cable)','Arms']
 ];
-const COLORS = {lift:'var(--lift)',run:'var(--run)',functional:'var(--func)',rest:'var(--line2)'};
+const COLORS = {lift:'var(--lift)',run:'var(--run)',functional:'var(--func)',bike:'var(--bike)',event:'var(--event)',rest:'var(--line2)'};
 const DIST = {
   '5K':{min:6,cap:{long:50,easy:35},taper:1},
   '10K':{min:8,cap:{long:70,easy:45},taper:1},
@@ -247,7 +269,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- storage ---------- */
-const LS='mannytrain.trial';
+const LS='mannytrain.trial2';
 function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'null');}catch(e){return null;}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify({sessions:S.sessions,settings:S.settings,goal:S.goal,checkins:S.checkins}));}catch(e){}}
 function draftSave(){try{localStorage.setItem(LS+'.draft',JSON.stringify(S.active));}catch(e){}}
@@ -304,8 +326,8 @@ const BANK=[
  {id:'bwonly',name:'Hotel Room',f:'AMRAP',mins:18,eq:[],moves:['10 jump squats','10 push-ups','10 reverse lunges each leg','10 sit-ups','10 burpees'],note:'No equipment, small space. Good when travelling.',t:{type:'amrap',mins:18}}
 ];
 function bankOf(e){return e&&e.startsWith('bank:')?BANK.find(x=>x.id===e.slice(5)):null;}
-function entryLabel(v){if(String(v).includes('|'))return v.split('|').map(entryLabel).join(' + ');const bk=bankOf(v);if(bk)return 'Functional: '+bk.name;const fp=partsOf(v);if(fp)return 'Body parts: '+partsTitle(fp);if(v==='rest')return 'Rest';if(v==='run:easy')return 'Easy run';if(v==='run:long')return 'Long run';return v.split('+').map(id=>tpl(id)?.name||'Missing template').join(' + ');}
-function entryOptions(){const tp=settings().templates;const o=[['rest','Rest'],['run:easy','Easy run'],['run:long','Long run'],...Object.keys(tp).map(id=>[id,tp[id].name])];if(tp.C&&tp.S)o.push(['C+S',tp.C.name+' + '+tp.S.name]);return o;}
+function entryLabel(v){if(String(v).includes('|'))return v.split('|').map(entryLabel).join(' + ');const bk=bankOf(v);if(bk)return 'Functional: '+bk.name;const fp=partsOf(v);if(fp)return 'Body parts: '+partsTitle(fp);if(v==='rest')return 'Rest';if(v==='run:easy')return 'Easy run';if(v==='run:long')return 'Long run';if(v==='bike:easy')return 'Easy ride';if(v==='bike:long')return 'Long ride';if(v==='brick')return 'Brick: ride + run';if(String(v).startsWith('event:')){const ev=eventById(v.slice(6));return ev?ev.name:'Competition';}return v.split('+').map(id=>tpl(id)?.name||'Missing template').join(' + ');}
+function entryOptions(){const tp=settings().templates;const o=[['rest','Rest'],['run:easy','Easy run'],['run:long','Long run'],['bike:easy','Easy ride'],['bike:long','Long ride'],['brick','Brick: ride + run'],...Object.keys(tp).map(id=>[id,tp[id].name])];if(tp.C&&tp.S)o.push(['C+S',tp.C.name+' + '+tp.S.name]);return o;}
 function tpl(id){return settings().templates[id]||(settings().generated||{})[id]||TEMPLATES[id];}
 
 /* ---------- derived data ---------- */
@@ -356,12 +378,16 @@ const BLOCK_COL='#C6F432';
 const REST_PLAN={kind:'rest',title:'Rest day',detail:'Streak stays safe'};
 function entryList(e){return String(e||'rest').split('|').filter(x=>x&&x!=='rest');}
 function joinEntry(l){return l.length?l.join('|'):'rest';}
-function validPart(e){return e.startsWith('run:')||partsOf(e)||bankOf(e)||e.split('+').every(id=>tpl(id));}
+function validPart(e){return e.startsWith('run:')||e.startsWith('bike:')||e==='brick'||partsOf(e)||bankOf(e)||e.split('+').every(id=>tpl(id));}
 function partPlan(e){
+  if(e==='bike:easy') return {kind:'bike',title:'Easy ride',detail:'Steady spin · about 45 min',minutes:45,bikeKind:'easy'};
+  if(e==='bike:long') return {kind:'bike',title:'Long ride',detail:'Steady pace · about 90 min',minutes:90,bikeKind:'long'};
+  if(e==='brick') return {kind:'bike',title:'Brick: ride + run',detail:'40 min ride, straight into a 15 min run',minutes:55,bikeKind:'brick'};
   if(e.startsWith('run:')){const k=e.slice(4); return k==='long'?{kind:'run',title:'Long run',detail:'Easy pace · about 40 min',minutes:40,runKind:'long'}:{kind:'run',title:'Easy run',detail:'Chatty pace · about 30 min',minutes:30,runKind:'easy'};}
   return entryPlan(e);
 }
 function plannedAll(date){
+  const evd=eventOn(iso(date)); if(evd) return [{kind:'event',title:evd.name,detail:(EVT[evd.type]||'Competition')+' · competition day',event:evd.id}];
   const g=S.goal; const dow=date.getDay();
   const ov=(settings().overrides||{})[iso(date)];
   let parts=entryList(ov||scheduleFor(date)[dow]).filter(validPart);
@@ -379,8 +405,10 @@ function plannedFor(date){
   const a=plannedAll(date); if(a.length===1) return a[0];
   return Object.assign({},a[0],{title:a.map(x=>x.title).join(' + '),detail:a.length+' workouts',multi:a});
 }
+function planK(p){return p.kind==='run'?'run':p.kind==='bike'?'bike':p.kind==='event'?'event':'other';}
+function sessK(s){return s.type==='run'||s.run?'run':s.type==='bike'||s.bike?'bike':s.type==='event'?'event':'other';}
 function matchDone(plans,done){ // which planned workouts are done, matching runs to runs and the rest in order
-  const used=new Set(); return plans.map(p=>{const i=done.findIndex((s,j)=>!used.has(j)&&((p.kind==='run')===(s.type==='run'||!!s.run))); if(i<0) return null; used.add(i); return done[i];});
+  const used=new Set(); return plans.map(p=>{const i=done.findIndex((s,j)=>!used.has(j)&&(planK(p)===sessK(s))); if(i<0) return null; used.add(i); return done[i];});
 }
 function entryPlan(entry){
   if(entry==='rest') return {kind:'rest',title:'Rest day',detail:'Streak stays safe'};
@@ -471,6 +499,7 @@ function weekStreak(){
 
 /* ---------- small UI helpers ---------- */
 function toast(msg){const o=document.createElement('div');o.className='toast';o.setAttribute('role','status');o.textContent=msg;document.body.appendChild(o);setTimeout(()=>o.remove(),2400);}
+const svgBike='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9 12 17h-1M14 5h3l-2 4"/></svg>';
 const svgRun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="4" r="1.6" fill="currentColor"/><path d="M4 17l5 1l.75-1.5"/><path d="M15 21v-4l-4-3l1-6"/><path d="M7 12V9l5-1l3 3l3 1"/></svg>';
 const svgPlus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const svgDumb='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg>';
@@ -514,13 +543,13 @@ function vToday(){
       const ex=p.tplIds.flatMap(id=>tpl(id)?.ex||[]).slice(0,4);
       lines=ex.map(n=>{const b=bestSet(n),l=lastSets(n);const last=l&&l.length?l[l.length-1]:null;return `<div class="between sm"><span>${esc(n)}</span><span class="mut" style="font-variant-numeric:tabular-nums">${last?esc(setLabel(last)):'new'}</span></div>`;}).join('');
     }
-    const color=COLORS[p.kind]; const label=p.kind==='run'?'RUN':p.kind==='functional'?'FUNCTIONAL':'LIFT';
+    const color=COLORS[p.kind]; const label=p.kind==='run'?'RUN':p.kind==='bike'?'RIDE':p.kind==='event'?'COMPETITION':p.kind==='functional'?'FUNCTIONAL':'LIFT';
     session=`<div class="card">
       <div class="between"><span class="pill" style="background:${color}">TODAY · ${label}</span><span class="mut xs">${esc(p.detail)}</span></div>
       <h2 class="h2" style="font-size:30px">${esc(p.title)}</h2>
       ${lines?`<div class="list" style="gap:8px">${lines}</div>`:''}
       ${p.parts?'<span class="sm mut">Pick your exercises as you go. Suggestions for '+esc(p.title)+' come first.</span>':''}
-      <button class="btn big ${p.kind==='run'?'run':''}" data-act="start-today">START</button>
+      <button class="btn big ${p.kind==='run'?'run':''}" style="${p.kind==='bike'?'background:var(--bike);color:var(--ink)':p.kind==='event'?'background:var(--event);color:var(--ink)':''}" data-act="start-today">${p.kind==='event'?'LOG MY RESULT':'START'}</button>
       <button class="btn sm ghost" data-act="quick" data-date="${iso(t)}">Did something else today? Log it</button>
     </div>`;
   }
@@ -542,6 +571,7 @@ function vToday(){
     <div class="between"><div><div class="eyebrow">${DOW[t.getDay()]} · ${fmt(t).toUpperCase()}</div><div style="font-size:20px;font-weight:800;font-stretch:85%">${hello}, Manny</div></div>
     <div class="row" style="gap:8px">${S.goal?'':`<button class="btn sm white" data-act="goal">Set a goal</button>`}<button class="avatar" data-act="account" aria-label="Your account">M</button></div></div>
     ${syncNote()}
+    ${eventStrip()}
     <div class="between">
       <div class="streak"><b>${st.cur}</b><div style="padding-bottom:4px"><div style="font-size:18px;font-weight:800;font-stretch:80%;text-transform:uppercase;line-height:1.05">Day<br>streak</div><div class="mut xs">Best ${st.best}</div></div></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px">${ring(doneCountForWeek(mon),plannedCountForWeek(mon))}<span class="eyebrow" style="font-size:11px">This week</span></div>
@@ -595,7 +625,7 @@ function vPlan(){
     <div class="tiles"><div class="tile"><span>Sessions</span><b>${doneN} / ${planN}</b></div><div class="tile"><span>Km run</span><b>${km.toFixed(1)}</b></div><div class="tile"><span>New PRs</span><b>${prsBetween(iso(mon),iso(addDays(mon,6)))}</b></div></div>
     ${planCard}
     <div class="list">${rows}</div>
-    <div class="legend"><span><i style="background:var(--lift)"></i>Lift</span><span><i style="background:var(--run)"></i>Run</span><span><i style="background:var(--func)"></i>Functional</span></div>
+    <div class="legend"><span><i style="background:var(--lift)"></i>Lift</span><span><i style="background:var(--run)"></i>Run</span><span><i style="background:var(--func)"></i>Functional</span><span><i style="background:var(--bike)"></i>Ride</span><span><i style="background:var(--event)"></i>Competition</span></div>
   </section>`;
 }
 function blockCard(mon){
@@ -635,6 +665,8 @@ function blockEditor(){
     ${E.isNew?'':'<button class="btn ghost" style="color:var(--bad)" data-act="blk-del">Delete block</button>'}`);
 }
 function summary(s){
+  if(s.bike) return (s.bike.km?s.bike.km+' km · ':'')+(s.bike.minutes?s.bike.minutes+' min':'')+(s.bike.km&&s.bike.minutes?' · '+(s.bike.km/(s.bike.minutes/60)).toFixed(1)+' km/h':'');
+  if(s.event) return 'Result: '+(s.event.result||'logged')+(s.event.place?' · '+s.event.place:'');
   if(s.run) return (s.run.km?s.run.km+' km · ':'')+(s.run.minutes?s.run.minutes+' min':'')+(s.run.km&&s.run.minutes?' · '+pace(s.run.km,s.run.minutes)+'/km':'');
   if(s.wod) return s.wod.f+' · '+s.wod.score;
   if(!(s.exercises||[]).length&&s.parts) return partsTitle(s.parts)+(s.minutes?' · '+s.minutes+' min':'')+' · quick log';
@@ -702,7 +734,7 @@ const hms=s=>pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60
 
 function vProgress(){
   const t=today(); const st=streak();
-  const f=S.progFilter; const keep=s=>!s.imported&&(f==='all'||(f==='lift'?s.type!=='run':s.type==='run'));
+  const f=S.progFilter; const keep=s=>!s.imported&&(f==='all'||(f==='lift'?(s.type!=='run'&&s.type!=='bike'&&s.type!=='event'):s.type==='run'));
   const mStart=new Date(t.getFullYear(),t.getMonth(),1);
   const monthS=S.sessions.filter(s=>s.date>=iso(mStart)&&keep(s));
   const km=S.sessions.filter(s=>s.date>=iso(mStart)&&s.run).reduce((a,s)=>a+(+s.run.km||0),0);
@@ -723,7 +755,7 @@ function vProgress(){
     <div class="tiles"><div class="tile"><span>Streak</span><b style="color:var(--hi)">${st.cur}</b><small>best ${st.best}</small></div><div class="tile"><span>${MON[t.getMonth()]}</span><b>${monthS.length}</b><small>sessions</small></div><div class="tile"><span>Week streak</span><b>${weekStreak()}</b><small>weeks on plan</small></div></div>
     <div class="card" style="gap:10px"><div class="between"><span class="eyebrow">Consistency · ${MON[t.getMonth()]}</span><span class="xs mut">${km.toFixed(1)} km run</span></div>
       <div class="cal" aria-label="Days trained this month">${cells}</div>
-      <div class="legend"><span><i style="background:var(--lift)"></i>Lift</span><span><i style="background:var(--run)"></i>Run</span><span><i style="background:var(--func)"></i>Functional</span></div></div>
+      <div class="legend"><span><i style="background:var(--lift)"></i>Lift</span><span><i style="background:var(--run)"></i>Run</span><span><i style="background:var(--func)"></i>Functional</span><span><i style="background:var(--bike)"></i>Ride</span><span><i style="background:var(--event)"></i>Competition</span></div></div>
     <span class="eyebrow">Personal bests</span>
     <div class="list">
       ${prs.length?prs.map(x=>`<div class="item"><span class="grow"><span class="t">${esc(x.n)}</span><span class="s">${fmt(parse(x.b.date))}</span></span><b style="color:var(--lift);font-variant-numeric:tabular-nums">${esc(setLabel(x.b))}</b></div>`).join(''):'<div class="empty">Lift PRs appear here as you log sets.</div>'}
@@ -838,6 +870,68 @@ function sessionSheet(id){
     <div id="delwrap"><button class="btn ghost" data-act="del-ask" data-id="${s.id}">Delete this session</button></div>`);
 }
 
+function rideSheet(){
+  const p=plannedFor(today());
+  sheet(`<div class="between"><h2 class="h2">Log a ride</h2><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
+    <div class="chips" role="group">${[['easy','Easy'],['long','Long'],['intervals','Intervals'],['brick','Brick'],['race','Race']].map(([k,l])=>`<button class="chip" aria-pressed="${(S._bk||p.bikeKind||'easy')===k}" data-act="bk" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="row"><label class="f" style="flex:1" for="bkm">Distance km<input class="in" id="bkm" inputmode="decimal" placeholder="20"></label><label class="f" style="flex:1" for="bmin">Time (min)<input class="in" id="bmin" inputmode="decimal" placeholder="${p.minutes||45}"></label></div>
+    <label class="f" for="bdate">Date<input class="in" id="bdate" type="date" value="${iso(today())}"></label>
+    <label class="f" for="bnote">Notes<input class="in" id="bnote" placeholder="Indoor or outdoor, route, how it felt…"></label>
+    <p class="xs mut" style="margin:0">For a brick, log the ride here and the run straight after with Log a run.</p>
+    <button class="btn big" style="background:var(--bike);color:var(--ink)" data-act="save-ride">SAVE RIDE</button>`);
+}
+/* ---------- competitions ---------- */
+const EVT={duathlon:'Duathlon',run:'Running race',bike:'Cycling event',hyrox:'Hyrox',strength:'Powerlifting',other:'Other'};
+const EVT_WEEK={
+  duathlon:{build:{1:'A',2:'run:easy',3:'bike:easy',4:'B',5:'rest',6:'brick',0:'run:long'},taper:{1:'rest',2:'run:easy',3:'bike:easy',4:'A',5:'rest',6:'brick',0:'rest'},rec:{1:'rest',2:'bike:easy',3:'rest',4:'run:easy',5:'rest',6:'bike:easy',0:'rest'}},
+  run:{build:{1:'A',2:'run:easy',3:'B',4:'run:easy',5:'rest',6:'C+S',0:'run:long'},taper:{1:'rest',2:'run:easy',3:'A',4:'run:easy',5:'rest',6:'rest',0:'run:easy'},rec:{1:'rest',2:'run:easy',3:'rest',4:'A',5:'rest',6:'run:easy',0:'rest'}},
+  bike:{build:{1:'A',2:'bike:easy',3:'B',4:'bike:easy',5:'rest',6:'run:easy',0:'bike:long'},taper:{1:'rest',2:'bike:easy',3:'A',4:'bike:easy',5:'rest',6:'rest',0:'bike:easy'},rec:{1:'rest',2:'bike:easy',3:'rest',4:'A',5:'rest',6:'bike:easy',0:'rest'}},
+  hyrox:{build:{1:'A',2:'run:easy',3:'bank:stations',4:'B',5:'rest',6:'F',0:'run:long'},taper:{1:'rest',2:'run:easy',3:'A',4:'bank:stations',5:'rest',6:'rest',0:'run:easy'},rec:{1:'rest',2:'run:easy',3:'rest',4:'A',5:'rest',6:'run:easy',0:'rest'}},
+  strength:{build:{1:'A',2:'B',3:'run:easy',4:'C+S',5:'rest',6:'A',0:'rest'},taper:{1:'A',2:'rest',3:'B',4:'rest',5:'rest',6:'rest',0:'rest'},rec:{1:'rest',2:'A',3:'rest',4:'run:easy',5:'rest',6:'B',0:'rest'}}
+};
+function events(){return (settings().events||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));}
+function eventById(id){return (settings().events||[]).find(x=>x.id===id);}
+function eventOn(k){return events().find(x=>x.date===k);}
+function nextEvent(){const t=iso(today());return events().find(x=>x.date>=t);}
+function wksTo(k){const d=Math.round((parse(k)-today())/864e5);return d<=0?'Today':d<14?d+' day'+(d===1?'':'s')+' to go':Math.floor(d/7)+' weeks to go';}
+function eventStrip(){const e=nextEvent(); if(!e) return ''; const b=blockOn(iso(today())); const ph=b&&b.ev===e.id?b.phase:'';
+  return `<button class="item" data-act="ev-edit" data-id="${e.id}" style="background:transparent;border:1px solid var(--line2)"><span class="stripe" style="background:var(--event)"></span><span class="grow"><span class="t">${esc(e.name)}</span><span class="s">${esc(EVT[e.type]||'Competition')} · ${fmt(parse(e.date))}${ph?' · '+ph+' phase':''}</span></span><b style="color:var(--event);font-size:14px;white-space:nowrap">${wksTo(e.date)}</b></button>`;}
+function eventSheet(id){
+  const t=iso(today()); const ex=id?eventById(id):null;
+  if(!S._ev) S._ev=ex?JSON.parse(JSON.stringify(ex)):{id:'e'+uid(),name:'',type:'duathlon',date:iso(addDays(today(),7*16)),prio:'A',detail:'',prep:true,when:'now',isNew:true};
+  const E=S._ev; const cur=blockOn(t); const curOther=cur&&cur.ev!==E.id?cur:null;
+  sheet(`<div class="between"><h2 class="h2">${E.isNew?'Add competition':'Competition'}</h2><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
+    <label class="f" for="evn">Name<input class="in" id="evn" value="${esc(E.name)}" placeholder="e.g. Midlands Duathlon" data-in="evn"></label>
+    <span class="eyebrow">Type</span>
+    <div class="chips" role="group">${Object.keys(EVT).map(k=>`<button class="chip" aria-pressed="${E.type===k}" data-act="ev-type" data-v="${k}">${EVT[k]}</button>`).join('')}</div>
+    <label class="f" for="evd">Date<input class="in" id="evd" type="date" min="${t}" value="${E.date}" data-in="evd"></label>
+    <label class="f" for="evx">Distances or details<input class="in" id="evx" value="${esc(E.detail||'')}" placeholder="${E.type==='duathlon'?'e.g. 5K run · 20K bike · 2.5K run':'Optional'}" data-in="evx"></label>
+    <span class="eyebrow">How big is it?</span>
+    <div class="chips" role="group"><button class="chip" aria-pressed="${E.prio==='A'}" data-act="ev-prio" data-v="A">Main event</button><button class="chip" aria-pressed="${E.prio==='B'}" data-act="ev-prio" data-v="B">Smaller one</button></div>
+    ${E.isNew?`<button class="item" data-act="ev-prep" style="${E.prep?'border-color:var(--lift)':''}"><span class="grow"><span class="t">Build my prep</span><span class="s">Training blocks that build up, ease off in the last 9 days, then a recovery week after</span></span><span class="chip" aria-pressed="${E.prep}" style="pointer-events:none">${E.prep?'On':'Off'}</span></button>
+    ${E.prep&&curOther?`<span class="eyebrow">You're in ${esc(curOther.name)} until ${fmt(parse(curOther.end))}</span><div class="chips" role="group"><button class="chip" aria-pressed="${E.when==='now'}" data-act="ev-when" data-v="now">Start prep now</button><button class="chip" aria-pressed="${E.when==='after'}" data-act="ev-when" data-v="after">Start after it ends</button></div>`:''}`
+    :`${E.result?`<div class="item"><span class="grow"><span class="t">Result</span><span class="s">${esc(E.result)}${E.place?' · '+esc(E.place):''}</span></span></div>`:''}
+      ${E.date<=t?`<button class="btn white" data-act="ev-result" data-id="${E.id}">${E.result?'Edit result':'Log my result'}</button>`:''}`}
+    <button class="btn big" data-act="ev-save">${E.isNew?'ADD COMPETITION':'SAVE'}</button>
+    ${E.isNew?'':`<div id="evdel"><button class="btn ghost" style="color:var(--bad);width:100%" data-act="ev-del-ask">Delete competition</button></div>`}`);
+}
+function buildPrep(st,E){
+  const W=EVT_WEEK[E.type]||{build:JSON.parse(JSON.stringify(settings().schedule||SCHEDULE)),taper:EVT_WEEK.run.taper,rec:EVT_WEEK.run.rec};
+  const t=iso(today()); const cur=blockOn(t);
+  let start=t; if(E.when==='after'&&cur&&cur.ev!==E.id) start=iso(addDays(parse(cur.end),1));
+  const ev=parse(E.date); const taperStart=iso(addDays(ev,-9)); const dayBefore=iso(addDays(ev,-1));
+  st.blocks=(st.blocks||[]).filter(x=>x.ev!==E.id);
+  const add=(name,phase,a,b,sch)=>{ if(a<=b) st.blocks.push({id:'b'+uid(),ev:E.id,phase,name:E.name+' · '+name,focus:[],start:a,end:b,schedule:JSON.parse(JSON.stringify(sch))}); };
+  if(start<taperStart) add('build','Build',start,iso(addDays(parse(taperStart),-1)),W.build);
+  add('taper','Taper',start>taperStart?start:taperStart,dayBefore,W.taper);
+  add('recovery','Recovery',iso(addDays(ev,1)),iso(addDays(ev,7)),W.rec);
+}
+function resultSheet(id){const E=eventById(id); if(!E) return;
+  sheet(`<div class="between"><div><div class="eyebrow">${esc(EVT[E.type]||'Competition')} · ${fmt(parse(E.date))}</div><h2 class="h2">${esc(E.name)}</h2></div><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
+    <label class="f" for="evr">Your result<input class="in" id="evr" value="${esc(E.result||'')}" placeholder="${E.type==='strength'?'e.g. 520 kg total':'e.g. 1:42:10'}"></label>
+    <label class="f" for="evp">Placing<input class="in" id="evp" value="${esc(E.place||'')}" placeholder="Optional, e.g. 34th of 210"></label>
+    ${E.type==='duathlon'?'<label class="f" for="evs">Splits<input class="in" id="evs" value="'+esc(E.splits||'')+'" placeholder="Optional, e.g. run 22:10 · bike 41:30 · run 12:05"></label>':''}
+    <button class="btn big" style="background:var(--event);color:var(--ink)" data-act="ev-result-save" data-id="${E.id}">SAVE RESULT</button>`);}
 function runSheet(){
   const p=plannedFor(today());
   sheet(`<div class="between"><h2 class="h2">Log a run</h2><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
@@ -938,50 +1032,37 @@ function addCustoms(st,exs){const have=new Set(allExerciseNames().map(n=>n.toLow
 function pruneGenerated(st){const used=new Set();Object.values(st.overrides).forEach(v=>String(v).split('+').forEach(x=>used.add(x)));Object.values(st.schedule||{}).forEach(v=>String(v).split('+').forEach(x=>used.add(x)));Object.keys(st.generated).forEach(id=>{if(!used.has(id))delete st.generated[id];});}
 function vAccount(){
   const t=iso(today()); const cur=blockOn(t); const next=blocks().find(x=>x.start>t); const g=S.goal;
-  const email=(typeof db!=='undefined'&&db&&db.email)?db.email:'';
-  const cloud=S.mode==='cloud';
-  let blk;
-  if(cur){const bw=blockWeek(cur,today()); const pct=Math.round(bw.w/bw.tot*100);
-    blk=`<div class="card" style="gap:10px;border:1.5px solid ${BLOCK_COL}">
-      <span class="eyebrow" style="color:${BLOCK_COL}">Now · week ${bw.w} of ${bw.tot}</span>
-      <b style="font-family:var(--display);font-size:26px;font-weight:900;font-stretch:72%;line-height:1;text-transform:uppercase">${esc(cur.name)}</b>
-      <span class="xs mut">${fmt(parse(cur.start))} – ${fmt(parse(cur.end))}</span>
-      <div style="height:6px;border-radius:3px;background:var(--line2);overflow:hidden"><div style="height:100%;width:${pct}%;background:${BLOCK_COL}"></div></div>
-      <div id="blkfin" style="display:flex;flex-direction:column;gap:8px"><button class="btn white" data-act="blk-finish-ask" data-id="${cur.id}">Complete this block</button>
-      <button class="btn ghost" data-act="block-edit" data-id="${cur.id}">Edit block or change its dates</button></div></div>`;}
-  else blk=`<div class="empty"><b style="color:var(--fg)">No block running</b>${next?'Next up: '+esc(next.name)+', starts '+fmt(parse(next.start))+'.':'Your usual week is in charge.'}</div>`;
-  let gl;
+  const email=(typeof db!=='undefined'&&db&&db.email)?db.email:''; const cloud=S.mode==='cloud';
+  const ch=`<span class="ch">${svgR}</span>`;
+  const nSess=S.sessions.filter(x=>!x.imported).length; const doneB=blocks().filter(x=>x.end<t).length;
+  let blk='';
+  if(cur){const bw=blockWeek(cur,today());
+    blk=`<div class="ri" style="flex-direction:column;align-items:stretch;gap:8px"><div class="g"><span>${esc(cur.name)}</span><span class="sb">Week ${bw.w} of ${bw.tot} · ${fmt(parse(cur.start))} – ${fmt(parse(cur.end))}</span></div><div class="thin"><i style="width:${Math.round(bw.w/bw.tot*100)}%"></i></div></div>
+      <button class="ri" data-act="blk-finish-ask" data-id="${cur.id}"><span class="g lnk">Complete block</span></button>
+      <div id="blkfin"></div>
+      <button class="ri" data-act="block-edit" data-id="${cur.id}"><span class="g">Edit block or dates</span>${ch}</button>`;}
+  else blk=`<div class="ri"><div class="g"><span>No block running</span><span class="sb">${next?'Next: '+esc(next.name)+' · '+fmt(parse(next.start)):'Your usual week is in charge'}</span></div></div>`;
+  blk+=`<button class="ri" data-act="block-new"><span class="g lnk">Start a new block</span></button>${blocks().length?`<button class="ri" data-act="blocks"><span class="g">All blocks</span><span class="sb">${blocks().length}</span>${ch}</button>`:''}`;
+  let gl='';
   if(g&&g.type==='run'){const wks=Math.max(0,Math.round((parse(g.date)-today())/(7*864e5)));
-    gl=`<div class="card" style="gap:10px">
-      <span class="eyebrow" style="color:var(--run)">Running goal</span>
-      <b style="font-size:20px;font-weight:800">${esc(g.distance)}${g.time?' in '+esc(g.time):''}</b>
-      <span class="sm mut">Target date <b style="color:var(--fg)">${fmt(parse(g.date))}</b> · ${wks} week${wks===1?'':'s'} away</span>
-      <span class="eyebrow" style="margin-top:4px">Move it to</span>
-      <div class="chips" role="group">${[1,2,4].map(n=>`<button class="chip run" data-act="gmove" data-w="${n}">+${n} week${n>1?'s':''}</button>`).join('')}</div>
-      <label class="f" for="gnew">Or pick your own date<input class="in" id="gnew" type="date" min="${iso(addDays(today(),1))}" value="${esc(g.date)}"></label>
-      <button class="btn big" data-act="gmove-save">MOVE GOAL DATE</button>
-      <span class="xs mut">Your smart plan stretches to the new date. Weeks you've done stay done.</span></div>`;}
-  else if(g) gl=`<button class="item" data-act="goal"><span class="stripe" style="background:var(--run)"></span><span class="grow"><span class="t">${esc(goalLabel(g))}</span><span class="s">Edit goal</span></span>${svgR}</button>`;
-  else gl=`<div class="empty"><b style="color:var(--fg)">No goal yet</b><button class="btn sm white" style="align-self:flex-start" data-act="goal">+ Set goal</button></div>`;
-  const nSess=S.sessions.length; const done=blocks().filter(x=>x.end<t).length;
-  const mk=iso(new Date(today().getFullYear(),today().getMonth(),1)); const nMonth=S.sessions.filter(x=>x.date>=mk).length;
+    gl=`<button class="ri" data-act="smartplan"><div class="g"><span>${esc(g.distance)}${g.time?' in '+esc(g.time):''}</span><span class="sb">${fmt(parse(g.date))} · ${wks} week${wks===1?'':'s'} away</span></div>${ch}</button>
+      <button class="ri" data-act="gm-open"><span class="g lnk">${S._gm?'Cancel':'Move goal date'}</span></button>
+      ${S._gm?`<div class="pad"><div class="chips" role="group">${[1,2,4].map(n=>`<button class="chip run" data-act="gmove" data-w="${n}">+${n} week${n>1?'s':''}</button>`).join('')}</div>
+        <label class="f" for="gnew">Or pick your own date<input class="in" id="gnew" type="date" min="${iso(addDays(today(),1))}" value="${esc(g.date)}"></label>
+        <button class="btn white" data-act="gmove-save">Save new date</button></div>`:''}`;}
+  else if(g) gl=`<button class="ri" data-act="goal"><div class="g"><span>${esc(goalLabel(g))}</span><span class="sb">Edit goal</span></div>${ch}</button>`;
+  else gl=`<button class="ri" data-act="goal"><span class="g lnk">Set a goal</span></button>`;
+  const evs=events(); const ev=evs.map(e=>{const past=e.date<t; return `<button class="ri" data-act="ev-edit" data-id="${e.id}"><span class="dot" style="background:${past?'var(--line2)':'var(--event)'}"></span><div class="g"><span>${esc(e.name)}</span><span class="sb">${esc(EVT[e.type]||'Competition')} · ${fmt(parse(e.date))} · ${past?(e.result?'Result '+esc(e.result):'Add your result'):wksTo(e.date)}</span></div>${ch}</button>`;}).join('');
   return `<section class="view acct">
-    <div class="row" style="gap:12px;align-items:center"><button class="icon-btn" data-act="acct-back" aria-label="Back">${svgL}</button><h1 class="h1" style="margin:0">Account</h1></div>
-    <div class="card acct-card">
-      <div class="acct-head"><span class="avatar" aria-hidden="true">M</span><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b style="font-family:var(--display);font-size:30px;font-weight:900;font-stretch:75%;line-height:1;text-transform:uppercase">Manny</b><span class="sm mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${email?esc(email):(cloud?'Signed in':'Saved on this phone only')}</span><span class="xs" style="font-weight:700;color:${cloud?'var(--lift)':'var(--warn)'}">${cloud?'● Syncing on every device':'● Not syncing'}</span></div></div>
-      <div class="tiles"><div class="tile"><span>Sessions</span><b>${nSess}</b></div><div class="tile"><span>This month</span><b>${nMonth}</b></div><div class="tile"><span>Blocks done</span><b>${done}</b></div></div>
-    </div>
-    <span class="eyebrow" style="margin-top:6px">Training block</span>
-    ${blk}
-    <button class="btn big" data-act="block-new">+ START A NEW BLOCK</button>
-    ${blocks().length?'<button class="btn ghost" data-act="blocks">All blocks</button>':''}
-    <span class="eyebrow" style="margin-top:6px">Goal</span>
-    ${gl}
-    <span class="eyebrow" style="margin-top:6px">App</span>
-    <button class="item" data-act="data"><span class="grow"><span class="t">Back up or move my data</span><span class="s">Copy, import or start fresh</span></span>${svgR}</button>
-    <button class="item" data-act="checkin"><span class="grow"><span class="t">Weekly check-in</span><span class="s">How the week went</span></span>${svgR}</button>
-    ${(typeof db!=='undefined'&&db&&db.signOut)?'<button class="btn ghost" style="color:var(--bad)" data-act="sign-out">Sign out</button>':''}
-    <p class="xs mut" style="text-align:center;margin:8px 0 0">Manny Training</p>
+    <div class="row" style="gap:10px;align-items:center"><button class="icon-btn" style="width:38px;height:38px;border:0" data-act="acct-back" aria-label="Back">${svgL}</button><span class="ttl">Account</span></div>
+    <div class="me"><span class="avatar" aria-hidden="true">M</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:17px;font-weight:600">Manny</span><span class="sm mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${email?esc(email):(cloud?'Signed in':'Saved on this phone only')}</span><span class="xs mut"><span class="dot" style="background:${cloud?'var(--lift)':'var(--warn)'}"></span>${cloud?'Syncing':'Not syncing'} · ${nSess} session${nSess===1?'':'s'} · ${doneB} block${doneB===1?'':'s'} done</span></div></div>
+    <p class="lab">Training block</p><div class="grp">${blk}</div>
+    <p class="lab">Goal</p><div class="grp">${gl}</div>
+    <p class="lab">Competitions</p><div class="grp">${ev}<button class="ri" data-act="ev-new"><span class="g lnk">Add a competition</span></button></div>
+    <p class="lab">App</p><div class="grp">
+      <button class="ri" data-act="data"><span class="g">Back up or move my data</span>${ch}</button>
+      <button class="ri" data-act="checkin"><span class="g">Weekly check-in</span>${ch}</button>
+      ${(typeof db!=='undefined'&&db&&db.signOut)?'<button class="ri" data-act="sign-out"><span class="g bad">Sign out</span></button>':''}</div>
   </section>`;
 }
 function dataSheet(){
@@ -1256,6 +1337,8 @@ function addWorkoutSheet(ctx,d){
     <button class="btn white" data-act="wl-parts-add" data-ctx="${ctx}" data-d="${d}">Add body-part workout</button>
     <span class="eyebrow" style="margin-top:6px">Run</span>
     <div class="list">${opt('run:easy','Easy run','run','Chatty pace · about 30 min')}${opt('run:long','Long run','run','Easy pace · about 40 min')}</div>
+    <span class="eyebrow" style="margin-top:6px">Ride</span>
+    <div class="list">${opt('bike:easy','Easy ride','bike','Steady spin · about 45 min')}${opt('bike:long','Long ride','bike','Steady pace · about 90 min')}${opt('brick','Brick: ride + run','bike','Ride, then run straight off the bike')}</div>
     ${Object.keys(tp).length?`<span class="eyebrow" style="margin-top:6px">My workouts</span><div class="list">${Object.keys(tp).map(id=>opt(id,tp[id].name,tp[id].type,(tp[id].ex||[]).length+' exercises')).join('')}</div>`:''}
     <span class="eyebrow" style="margin-top:6px">Functional bank</span>
     <div class="list">${BANK.map(w=>opt('bank:'+w.id,w.name,'functional',w.f+' · '+w.mins+' min')).join('')}</div>`);
@@ -1293,6 +1376,8 @@ function startPlanned(d,i){
   const all=plannedAll(d); if(i==null){const m=matchDone(all,sessionsOn(iso(d)).filter(s=>!s.imported)); i=Math.max(0,m.findIndex(x=>!x));}
   const p=all[i]||all[0];
   if(p.kind==='run'){S._rk=p.runKind;runSheet();const rd=document.getElementById('rdate');if(rd)rd.value=iso(d);return;}
+  if(p.kind==='bike'){S._bk=p.bikeKind;rideSheet();const rd=document.getElementById('bdate');if(rd)rd.value=iso(d);return;}
+  if(p.kind==='event'){resultSheet(p.event);return;}
   if(p.kind==='rest') return;
   if(p.bank){bankSheet(p.bank,iso(d));return;}
   if(p.parts){startWorkout(p.title,'lift',[],iso(d)); S.active.parts=p.parts; draftSave(); render(); addExSheet(); return;}
@@ -1358,7 +1443,7 @@ document.addEventListener('click',async e=>{
     case 'blk-finish': {const bl0=blocks().find(x=>x.id===b.dataset.id); const t=(document.getElementById('bfdate')||{}).value||iso(today()); if(bl0&&t<bl0.start){toast('The end can\'t be before the block started.');return;} const st=cloneSettings(); st.blocks=(st.blocks||[]).map(x=>x.id===b.dataset.id?Object.assign({},x,{end:t}):x); await saveMeta('settings',st); render();
       sheet(`<h2 class="h2">Block complete 💪</h2><p class="mut sm" style="margin:0">${t>iso(today())?'It now ends on '+fmt(parse(t))+'.':'Nice work.'} What's next?</p><button class="btn big" data-act="block-new">+ START A NEW BLOCK</button><button class="btn ghost" data-act="close">Back to my usual week</button>`); return;}
     case 'gmove': {const g=S.goal; if(!g||!g.date) return; const base=parse(g.date)<today()?today():parse(g.date); document.getElementById('gnew').value=iso(addDays(base,7*(+b.dataset.w))); document.querySelectorAll('[data-act="gmove"]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;}
-    case 'gmove-save': {const v=document.getElementById('gnew').value; if(!v||parse(v)<=today()){toast('Pick a future date.');return;} if(v===S.goal.date){toast('That\'s already your date.');return;} const g=Object.assign({},S.goal,{date:v}); await saveMeta('goal',g); render(); toast('Goal moved to '+fmt(parse(v))+'. Plan updated.'); return;}
+    case 'gmove-save': {const v=document.getElementById('gnew').value; if(!v||parse(v)<=today()){toast('Pick a future date.');return;} if(v===S.goal.date){toast('That\'s already your date.');return;} const g=Object.assign({},S.goal,{date:v}); S._gm=false; await saveMeta('goal',g); render(); toast('Goal moved to '+fmt(parse(v))+'. Plan updated.'); return;}
     case 'reset-ask': {const all=b.dataset.v==='all'; document.getElementById('resetwrap').innerHTML=`<div class="card" style="gap:10px;border:1px solid var(--bad)"><b>${all?'Erase everything?':'Reset your plan?'}</b><span class="sm mut">${all?'Your whole log, workouts and plan will be deleted. This can\'t be undone. Copy your data above first if you might want it back.':'Every day of your week becomes a rest day and your goal is removed. You can rebuild it in Plan.'}</span><div class="row"><button class="btn" style="flex:1;background:var(--bad)" data-act="reset-go" data-v="${b.dataset.v}">${all?'Erase':'Reset'}</button><button class="btn ghost" style="flex:1" data-act="data">Cancel</button></div></div>`; return;}
     case 'reset-go': {const all=b.dataset.v==='all'; const st=cloneSettings(); [0,1,2,3,4,5,6].forEach(d=>st.schedule[d]='rest'); st.overrides={}; st.blocks=[]; delete st.spiced; st.generated={};
       if(all){st.templates={}; st.custom=[]; st.hidden=[]; st.exNotes={}; for(const x of [...S.sessions]) await deleteSession(x.id); for(const w of Object.keys(S.checkins)){ if(db){try{await db.doc('checkins/'+w).delete();}catch(e){}} } S.checkins={}; if(!db) lsSave();}
@@ -1430,6 +1515,38 @@ document.addEventListener('click',async e=>{
     case 'day-ov-clear': {const st=cloneSettings(); delete st.overrides[b.dataset.date]; closeSheet(); await saveMeta('settings',st); render(); toast('Back to your usual week.'); return;}
     case 'start-empty': if(S.active){S.tab='log';render();return;} startWorkout('Workout','lift',[]); return;
     case 'log-run': S._rk=null; runSheet(); return;
+    case 'log-ride': S.plusOpen=false; render(); S._bk=null; rideSheet(); return;
+    case 'bk': S._bk=b.dataset.k; document.querySelectorAll('[data-act="bk"]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;
+    case 'save-ride': {const km=parseFloat(document.getElementById('bkm').value)||0, min=parseFloat(document.getElementById('bmin').value)||0;
+      if(!km&&!min){toast('Add a distance or a time.');return;}
+      const date=document.getElementById('bdate').value||iso(today()); const kind=S._bk||plannedFor(parse(date)).bikeKind||'easy';
+      const s={id:uid(),date,start:new Date().toISOString(),type:'bike',title:(kind==='brick'?'Brick ride':kind[0].toUpperCase()+kind.slice(1)+' ride'),bike:{km,minutes:min,kind},notes:document.getElementById('bnote').value};
+      closeSheet(); await saveSession(s); render(); toast('Ride saved.'); return;}
+    case 'ev-new': S._ev=null; eventSheet(null); return;
+    case 'ev-edit': S._ev=null; eventSheet(b.dataset.id); return;
+    case 'ev-type': {const E=S._ev; E.name=document.getElementById('evn').value; E.detail=document.getElementById('evx').value; E.date=document.getElementById('evd').value; E.type=b.dataset.v; eventSheet(); return;}
+    case 'ev-prio': {const E=S._ev; E.name=document.getElementById('evn').value; E.detail=document.getElementById('evx').value; E.date=document.getElementById('evd').value; E.prio=b.dataset.v; if(E.isNew) E.prep=E.prio==='A'; eventSheet(); return;}
+    case 'ev-prep': {const E=S._ev; E.name=document.getElementById('evn').value; E.detail=document.getElementById('evx').value; E.date=document.getElementById('evd').value; E.prep=!E.prep; eventSheet(); return;}
+    case 'ev-when': {const E=S._ev; E.name=document.getElementById('evn').value; E.detail=document.getElementById('evx').value; E.date=document.getElementById('evd').value; E.when=b.dataset.v; eventSheet(); return;}
+    case 'ev-save': {const E=S._ev; E.name=document.getElementById('evn').value.trim(); E.detail=document.getElementById('evx').value.trim(); E.date=document.getElementById('evd').value;
+      if(!E.name){toast('Give it a name.');return;} if(!E.date){toast('Pick the date.');return;}
+      const st=cloneSettings(); const old=(st.events||[]).find(x=>x.id===E.id); const isNew=E.isNew;
+      const rec={id:E.id,name:E.name,type:E.type,date:E.date,prio:E.prio,detail:E.detail,result:E.result||'',place:E.place||'',splits:E.splits||''};
+      st.events=(st.events||[]).filter(x=>x.id!==E.id).concat([rec]);
+      const hadPrep=(st.blocks||[]).some(x=>x.ev===E.id);
+      if((isNew&&E.prep)||(!isNew&&hadPrep&&old&&old.date!==E.date)) buildPrep(st,Object.assign({},rec,{when:E.when||'now'}));
+      S._ev=null; closeSheet(); await saveMeta('settings',st); render();
+      toast(isNew?(E.prep?'Competition added. Your prep is in your plan.':'Competition added.'):(old&&old.date!==E.date&&hadPrep?'Date moved. Prep rebuilt around it.':'Saved.')); return;}
+    case 'ev-del-ask': document.getElementById('evdel').innerHTML=`<div class="card" style="gap:10px;border:1px solid var(--bad)"><b>Delete ${esc(S._ev.name)}?</b><span class="xs mut">Its prep, taper and recovery blocks go too. Workouts you've logged stay.</span><button class="btn" style="background:var(--bad);color:var(--ink)" data-act="ev-del">DELETE</button></div>`; return;
+    case 'ev-del': {const id=S._ev.id; const st=cloneSettings(); st.events=(st.events||[]).filter(x=>x.id!==id); st.blocks=(st.blocks||[]).filter(x=>x.ev!==id); S._ev=null; closeSheet(); await saveMeta('settings',st); render(); toast('Competition deleted.'); return;}
+    case 'ev-result': resultSheet(b.dataset.id); return;
+    case 'ev-result-save': {const id=b.dataset.id; const r=document.getElementById('evr').value.trim(); if(!r){toast('Add your result.');return;}
+      const pl=document.getElementById('evp').value.trim(); const sp=(document.getElementById('evs')||{}).value||'';
+      const st=cloneSettings(); st.events=(st.events||[]).map(x=>x.id===id?Object.assign({},x,{result:r,place:pl,splits:sp}):x); await saveMeta('settings',st);
+      const E=eventById(id); if(!S.sessions.some(x=>x.event&&x.event.id===id)) await saveSession({id:uid(),date:E.date,start:new Date().toISOString(),type:'event',title:E.name,event:{id,result:r,place:pl,splits:sp},notes:''});
+      else {const old=S.sessions.find(x=>x.event&&x.event.id===id); await saveSession(Object.assign({},old,{event:{id,result:r,place:pl,splits:sp}}));}
+      closeSheet(); render(); toast('Result saved. Well done!'); return;}
+    case 'gm-open': S._gm=!S._gm; render(); return;
     case 'rk': S._rk=b.dataset.k; document.querySelectorAll('[data-act="rk"]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;
     case 'save-run': {
       const km=parseFloat(document.getElementById('rkm').value)||0, min=parseFloat(document.getElementById('rmin').value)||0;
@@ -1631,7 +1748,8 @@ function fabHtml(){
     <button class="dial" data-act="bank-open"><span class="lbl">Workout bank</span><span class="ic" style="background:var(--func);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3.2-3.2M10 2.5h4"/></svg></span></button>
     <button class="dial" data-act="tpl-new"><span class="lbl">New workout</span><span class="ic" style="background:var(--fg);color:var(--ink)">${svgNewList}</span></button>
     <button class="dial" data-act="start-empty"><span class="lbl">Empty workout</span><span class="ic" style="background:var(--card);border:1px solid var(--line2)">${svgDumb}</span></button>
-    <button class="dial" data-act="log-run"><span class="lbl">Log a run</span><span class="ic" style="background:var(--run);color:var(--ink)">${svgRun}</span></button>`:''}
+    <button class="dial" data-act="log-run"><span class="lbl">Log a run</span><span class="ic" style="background:var(--run);color:var(--ink)">${svgRun}</span></button>
+    <button class="dial" data-act="log-ride"><span class="lbl">Log a ride</span><span class="ic" style="background:var(--bike);color:var(--ink)">${svgBike}</span></button>`:''}
     <button class="main" data-act="plus" aria-label="${o?'Close menu':'New workout, empty workout or log a run'}" aria-expanded="${o}">${svgPlus}</button></div>`;
 }
 function render(){
