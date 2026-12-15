@@ -440,7 +440,7 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v41</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v42</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -810,10 +810,13 @@ function apply(d){
   render();
   if (!$('#splash').hidden && who()) { const out=[...gear.values()].filter(i=>i.status==='Out').length; $('#splashmsg').textContent=`Welcome back, ${who()} · ${out} item${out===1?'':'s'} out`; }
 }
+let lastScanAt = 0;
 async function load(){
   setSync('wait', 'Syncing');
-  lastLoad = Date.now();
-  try { const d = await api({action:'state'}); if (!d.ok) { if (d.error==='pin') { ls('pin', null); location.reload(); } throw 0; } apply(d); setSync(queue.length ? 'wait' : 'ok', queue.length ? queue.length+' waiting' : 'Synced'); }
+  lastLoad = Date.now(); const started = Date.now();
+  try { const d = await api({action:'state'}); if (!d.ok) { if (d.error==='pin') { ls('pin', null); location.reload(); } throw 0; }
+    if (started < lastScanAt) { setTimeout(() => load(), 1500); return; }
+    apply(d); setSync(queue.length ? 'wait' : 'ok', queue.length ? queue.length+' waiting' : 'Synced'); }
   catch (e) { setSync('bad', 'Offline'); }
 }
 let flushing = false, flushAgain = false;
@@ -825,7 +828,8 @@ async function flushInner(){
   while (queue.length) {
     const q = queue[0];
     try {
-      const d = await api({action:'scan', ...q});
+      lastScanAt = Date.now();
+      const d = await api({action:'scan', ...q}); lastScanAt = Date.now();
       if (!d.ok && d.error === 'team') toast(`${q.id} isn't your team's kit`);
       if (!d.ok && d.error !== 'unknown' && d.error !== 'team') throw 0;
       queue.shift(); ls('queue', JSON.stringify(queue));
@@ -890,7 +894,7 @@ function handle(id, fromCam){
 function send(id, action){
   const it = gear.get(id); const at = new Date().toISOString();
   const job = action==='Out' ? ($('#job').value.trim() || 'No job name') : (it.job || $('#job').value.trim());
-  Object.assign(it, {status: action, job, at, by: who()});
+  Object.assign(it, {status: action, job, at, by: who()}); lastScanAt = Date.now();
   recent.unshift({at, id, action, job, note: 'Scanned by '+who()});
   show(it, action);
   beep(true); render();
