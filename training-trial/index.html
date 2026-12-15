@@ -391,7 +391,8 @@ function plannedAll(date){
   const g=S.goal; const dow=date.getDay();
   const ov=(settings().overrides||{})[iso(date)];
   let parts=entryList(ov||scheduleFor(date)[dow]).filter(validPart);
-  const runPlan=!ov&&g&&g.type==='run'?runPrescription(date):null;
+  const cb=blockOn(date); const compOn=!!(cb&&cb.ev);
+  const runPlan=!ov&&!compOn&&g&&g.type==='run'?runPrescription(date):null;
   if(runPlan){
     const r=runPlan.days[dow]; parts=parts.filter(x=>!x.startsWith('run:'));
     const out=parts.map(partPlan).filter(x=>x.kind!=='rest');
@@ -611,7 +612,7 @@ function vPlan(){
   const g=S.goal; let planCard='';
   if(g&&g.type==='run'){
     const rp=runPrescription(mon)||runPrescription(addDays(mon,6));
-    planCard=`<button class="item" data-act="smartplan"><span class="stripe" style="background:var(--run)"></span><span class="grow"><span class="t">${esc(g.distance)} plan${rp?' · '+rp.L.phase+' week '+(rp.w+1)+(rp.L.recovery?' (recovery)':''):''}</span><span class="s">See the whole plan</span></span>${svgR}</button>`;
+    planCard=`<button class="item" data-act="smartplan"><span class="stripe" style="background:var(--run)"></span><span class="grow"><span class="t">${esc(g.distance)} plan${rp?' · '+rp.L.phase+' week '+(rp.w+1)+(rp.L.recovery?' (recovery)':''):''}</span><span class="s">${(()=>{const cb=blockOn(addDays(mon,3));return cb&&cb.ev?'Paused this week: your competition prep runs the runs':'See the whole plan';})()}</span></span>${svgR}</button>`;
   }
   const doneN=doneCountForWeek(mon),planN=plannedCountForWeek(mon);
   const km=S.sessions.filter(s=>s.date>=iso(mon)&&s.date<=iso(addDays(mon,6))&&s.run).reduce((a,s)=>a+(+s.run.km||0),0);
