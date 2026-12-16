@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.NL_BETA=true;
 /* Beta: when a newer copy is published, fetch it straight away and reopen, so testers never sit on an old version */
-(function(){var V="20261204233514";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
+(function(){var V="20261216145144";function check(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;
   var k="nl.updatedTo";try{if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);sessionStorage.setItem("nl.splash","1")}catch(e){}
   var urls=["./","nl-supabase.js","config.js"];(window.caches?caches.open("nl-shell-v1"):Promise.resolve(null)).then(function(c){return Promise.all(urls.map(function(u){return fetch(u+"?v="+t,{cache:"reload"}).then(function(r){if(r.ok&&c)return c.put(new URL(u,location.href).href,r)})}))}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}
   check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("pageshow",function(e){if(e.persisted)check()})})();
@@ -1217,6 +1217,55 @@ pre.wa{white-space:pre-wrap;background:var(--surface);border-radius:14px;padding
 .cm-rm{width:32px;height:32px;border:0;border-radius:50%;background:color-mix(in srgb,#E5826F 16%,transparent);color:#E5826F;font-size:20px;line-height:1;cursor:pointer}
 .cm-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
 .cm-sug button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+
+/* welfare */
+.wf-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.wf-hbtns{display:flex;gap:8px}
+.wf-hb{height:38px;padding:0 13px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.wf-hb svg{width:16px;height:16px}.wf-hb.add{background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg))}
+.wf-k{display:flex;align-items:center;gap:8px}.wf-k span{font-size:12px;font-family:inherit;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold,var(--accent)) 18%,transparent);color:var(--gold,var(--accent))}
+.wf-sug{background:var(--surface);border-radius:22px;padding:2px 14px}
+.wf-s{display:grid;grid-template-columns:38px minmax(0,1fr) auto 28px;gap:10px;align-items:center;padding:12px 0}
+.wf-s+.wf-s{border-top:1px solid var(--line)}
+.wf-si{width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);display:grid;place-items:center}.wf-si svg{width:19px;height:19px}
+.wf-st{display:flex;flex-direction:column;min-width:0}.wf-st b{font-size:14.5px;line-height:1.3;color:var(--ink)}.wf-st small{font-size:12.5px;color:var(--muted)}
+.wf-claim{height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg));font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.wf-x{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.wf-list{display:flex;flex-direction:column;gap:10px}
+.wf-c{background:var(--surface);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.wf-c.late{box-shadow:inset 3px 0 0 #E5826F}
+.wf-top{display:flex;align-items:center;gap:10px}.wf-top .av{width:40px;height:40px;flex:none}
+.wf-who{flex:1;min-width:0;display:flex;flex-direction:column}.wf-who b{font-size:15.5px;color:var(--ink)}.wf-who small{font-size:12.5px;color:var(--muted)}
+.wf-pill{font-size:10.5px;font-weight:700;letter-spacing:.07em;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap;flex:none}
+.wf-why{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);min-width:0}.wf-why>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wf-acts{display:flex;gap:8px}
+.wf-acts button{flex:1;height:40px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.wf-acts button svg{width:15px;height:15px}.wf-acts button.yes{background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg))}
+.wf-ph2{display:flex;align-items:center;gap:12px}.wf-ph2 .av{width:48px;height:48px}.wf-ph2 h2{margin:0}.wf-ph2 small{color:var(--muted);font-size:13px}
+.wf-hist{border-left:2px solid var(--line2,var(--line));padding-left:12px;display:flex;flex-direction:column;gap:10px;max-height:180px;overflow:auto}
+.wf-hist div{display:flex;flex-direction:column;font-size:13.5px}.wf-hist b{color:var(--ink);font-weight:600}.wf-hist span{color:var(--muted)}
+.wf-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wf-kinds button{height:64px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.wf-kinds button svg{width:20px;height:20px}.wf-kinds button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,var(--soft));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.wf-sheet textarea,.shs #wf-d{min-height:88px}
+.wf-next{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);flex-wrap:wrap}.wf-next>span:last-child{display:flex;gap:6px}
+.wf-next button,.wf-reasons button{height:32px;padding:0 11px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.wf-next button[aria-pressed="true"],.wf-reasons button[aria-pressed="true"]{background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg))}
+.wf-reasons{display:flex;flex-wrap:wrap;gap:6px}
+.wf-link{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:-8px}
+
+.wf-tile{background:linear-gradient(160deg,color-mix(in srgb,var(--b-rose,#E29BB0) 24%,var(--surface)),var(--surface) 70%)!important;text-decoration:none}
+.wf-tile .bn-k{color:var(--b-rose,#E29BB0)}.wf-tile .bn-row svg{width:20px;height:20px;color:var(--b-rose,#E29BB0)}
+.wf-tn{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}.wf-tn b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--ink)}.wf-tn span{font-size:14px;color:var(--muted)}
+.wf-tf{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-size:13px;color:var(--muted)}.wf-tf .late{color:#E5826F;font-weight:600}
+.wf-faces{display:inline-flex}.wf-faces .av{width:30px;height:30px;font-size:11px;box-shadow:0 0 0 2px var(--surface)}.wf-faces .av+.av{margin-left:-8px}
+.wf-open{display:grid;place-items:center;height:40px;border-radius:999px;background:var(--btnbg,var(--ink));color:var(--btnink,var(--bg));font-size:14px;font-weight:700}
+.wf-pbtn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--b-rose,#E29BB0) 18%,transparent)!important;color:var(--b-rose,#E29BB0)!important}.wf-pbtn svg{width:16px;height:16px}
+.wf-pnote{margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--b-rose,#E29BB0) 8%,transparent);border:1px solid color-mix(in srgb,var(--b-rose,#E29BB0) 22%,transparent);display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.wf-pnote b{color:var(--b-rose,#E29BB0);font-weight:600}.wf-pnote span{color:var(--muted)}
+.wf-qt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.wf-qt button{height:72px;border:0;border-radius:18px;background:color-mix(in srgb,var(--b-rose,#E29BB0) 15%,var(--soft));color:var(--ink);font:inherit;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 14px;cursor:pointer;text-align:left}
+.wf-qt svg{width:20px;height:20px;color:var(--b-rose,#E29BB0)}
 </style>
 <!-- ======================================================================
   CHANGING THE LOOK: colours and fonts live in the :root block at the top of
@@ -1385,12 +1434,13 @@ const P={
  cake:'<path d="M4 21V12h16v9z"/><path d="M4 16c2.7 0 2.7-2 5.3-2s2.7 2 5.3 2 2.7-2 5.4-2"/><path d="M12 12V8"/>',
  star:'<path d="M12 2.5 14.6 8l6 .7-4.4 4.1 1.2 5.9L12 15.8 6.6 18.7l1.2-5.9L3.4 8.7l6-.7z"/>',
  shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
- eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
 };
 const ic=(n,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
 /* ---------- state ---------- */
-const COLS=["announcements","events","rhythm","posts","celebrations","opps","notes","prayerwall","notifications","settings"];
+const COLS=["announcements","events","rhythm","posts","celebrations","opps","notes","prayerwall","notifications","settings","welfare"];
 const SELF=["rsvps","reacts","bdays","interest","shoutouts","prayer","comments","profiles"];
 const S={db:null,user:null,room:null,dl:null,uid:null,admin:false,canWrite:null,leaderView:ls.get("leaderView",true),
   col:{},self:{},mine:{remind:{},notes:{},book:{},teams:[],onboarded:false},jotF:"all",mineLoaded:false,ready:false,offline:false,timedOut:false,loaded:new Set(),peers:[],me:null,
@@ -1404,10 +1454,10 @@ const memberCanWrite=()=>S.canWrite!==false&&!S.readOnlyHit;
 /* ---------- routing ---------- */
 const TABS=[["home","Home"],["calendar","Calendar"],["mynotes","Notes"],["events","Events"],["more","More"]];
 const MG_COLS=["announcements","events","rhythm","posts","celebrations","opps","notes"];
-const ALLR=["manage","home","calendar","events","news","more","opportunities","notes","prayer","about","leaders","people","members","member","birthdays","give","mynotes","mynote"];
+const ALLR=["manage","home","calendar","events","news","more","opportunities","notes","prayer","about","leaders","people","members","member","birthdays","give","mynotes","mynote","welfare"];
 const LEGACY={"whats-on":"calendar",community:"news",grow:"notes"};
 function readRoute(){let h=decodeURIComponent((location.hash||"").slice(1));if(LEGACY[h])h=LEGACY[h];
-  if(h.startsWith("ann-")){S.focus={k:"ann",id:h.slice(4)};h="news"}else if(h.startsWith("post-")){S.focus={k:"post",id:h.slice(5)};S.newsKind="All";h="news"}else if(h.startsWith("cel-")){S.focus={k:"cel",id:h.slice(4)};h="news"}else if(h.startsWith("opp-")){S.focus={k:"opp",id:h.slice(4)};S.oppCat="All";h="opportunities"}else if(h.startsWith("leaders-")){S.lhF={pray:"pray",shout:"shout",serve:"all"}[h.slice(8)]||"all";h="leaders"}else if(h.startsWith("event-")){S.deepEvent=h.slice(6);h="events"}else if(h.startsWith("notes-")){S.openNote=h.slice(6);S.notesMode="open";h="notes"}else if(h.startsWith("series-")){S.seriesSlug=h.slice(7);S.notesMode="folder";h="notes"}else if(h==="notes"){S.notesMode="index"}else if(h.startsWith("mynotes-")){S.jotFolder=h.slice(8);h="mynotes"}else if(h==="mynotes"){S.jotFolder=""}else if(h.startsWith("member-")){S.memberId=h.slice(7);h="member"}else if(h.startsWith("mynote-")){S.jotId=h.slice(7);h="mynote"}
+  if(h.startsWith("wf-")){S.wfOpen=h.slice(3);h="welfare"}else if(h.startsWith("ann-")){S.focus={k:"ann",id:h.slice(4)};h="news"}else if(h.startsWith("post-")){S.focus={k:"post",id:h.slice(5)};S.newsKind="All";h="news"}else if(h.startsWith("cel-")){S.focus={k:"cel",id:h.slice(4)};h="news"}else if(h.startsWith("opp-")){S.focus={k:"opp",id:h.slice(4)};S.oppCat="All";h="opportunities"}else if(h.startsWith("leaders-")){S.lhF={pray:"pray",shout:"shout",serve:"all"}[h.slice(8)]||"all";h="leaders"}else if(h.startsWith("event-")){S.deepEvent=h.slice(6);h="events"}else if(h.startsWith("notes-")){S.openNote=h.slice(6);S.notesMode="open";h="notes"}else if(h.startsWith("series-")){S.seriesSlug=h.slice(7);S.notesMode="folder";h="notes"}else if(h==="notes"){S.notesMode="index"}else if(h.startsWith("mynotes-")){S.jotFolder=h.slice(8);h="mynotes"}else if(h==="mynotes"){S.jotFolder=""}else if(h.startsWith("member-")){S.memberId=h.slice(7);h="member"}else if(h.startsWith("mynote-")){S.jotId=h.slice(7);h="mynote"}
   S.route=ALLR.includes(h)?h:"home";if((S.route==="leaders"||S.route==="people"||S.route==="birthdays")&&S.ready&&!S.admin)S.route="home"}
 window.addEventListener("hashchange",()=>{if(S.route==="mynote"){const b=(S.mine.book||{})[S.jotId];if(b&&!String(b.title||"").trim()&&!String(b.body||"").trim()){delete S.mine.book[b.id];saveMine(true)}}if($("#sheet-root").innerHTML)closeSheet();S.openNote=null;readRoute();render(true);toTop()});
 
@@ -1804,7 +1854,7 @@ function bentoHome(nu,pushCard,wk,ann){
     :`<button class="bn-t" data-act="jotnew" style="text-align:left;border:0;font:inherit"><span class="bn-k">Your notes</span><div class="bn-title" style="font-size:17px">Start a note</div><span class="bn-ex">Sermon thoughts, prayers, ideas. Only you can see them.</span></button>`;
   const peers=[...new Set((S.peers||[]).map(p=>p.by).filter(Boolean))];
   const here=`<a class="bn-t bn-here" href="#members"><span class="bn-k">Here now</span>${peers.length?`<div class="people" data-uids="${peers.join(",")}" style="display:block"><span class="faces"></span><span class="names"></span></div>`:`<div class="bn-title" style="font-size:17px">Just you</div><span class="bn-meta">Others show up when they open the app</span>`}</a>`;
-  return `<div class="ph"><h1>${title}</h1></div>${pushCard}<div class="bn">${hero}${word}${bday}${note}${here}</div>
+  return `<div class="ph"><h1>${title}</h1></div>${pushCard}<div class="bn">${hero}${canWelfare()?wfTile():""}${word}${bday}${note}${here}</div>
   ${ann?`<section class="sect"><div class="st">Latest<a href="#news">All news</a></div>${annCard(ann)}</section>`:""}
   ${wk.length?`<section class="sect"><div class="st">This week<a href="#calendar">Calendar</a></div><div class="rows">${wk.map(occRow).join("")}</div></section>`:""}`}
 V.calendar=()=>{
@@ -1899,6 +1949,7 @@ V.more=()=>`<div class="ph"><h1>${document.documentElement.getAttribute("data-lo
    <button data-act="bday">${ic("cake")}<span>My birthday<small>Optional, day and month only</small></span></button>`:""}
    ${S.uid?`<button data-act="notifs">${ic("bell")}<span>Notifications<small>${esc(pushStatus())}</small></span></button>`:""}
    <button data-act="ics" data-k="all">${ic("cal")}<span>Add everything to my calendar<small>Get alerts on your phone</small></span></button>
+   ${canWelfare()?`<a href="#welfare">${ic("heart")}<span>Welfare${wfCount()?` · ${wfCount()} to do`:""}<small>Follow-ups and check-ins</small></span></a>`:""}
    ${S.admin?`<a href="#leaders">${ic("shield")}<span>Leader hub${inboxCount()?` · ${inboxCount()} waiting`:""}<small>Inbox, RSVPs, posting rules</small></span></a>
    <a href="#people">${ic("users")}<span>People &amp; roles${pendingCount()?` · ${pendingCount()} waiting`:""}<small>Community code, leaders and members</small></span></a>
    <a href="#birthdays">${ic("cake")}<span>Birthdays<small>Everyone's birthdays, post them, automatic posting</small></span></a>
@@ -1930,7 +1981,8 @@ V.member=()=>{const u=S.memberId;if(!u)return V.members();
   </article>
   ${gtk.length?`<section class="sect"><div class="st">Get to know me</div><div class="gtk">${gtk.map(([l,v])=>`<div><small>${l}</small><b>${esc(v)}</b></div>`).join("")}</div></section>`:me?`<p class="quiet-line">Add a few things about you so people can get to know you.</p>`:""}
   ${me&&p.vis==="leaders"?`<p class="hint">Only leaders can see your profile.</p>`:""}
-  <div class="row">${me?`<button class="btn" data-act="myprof">Edit my profile</button>`:(S.uid?`<button class="btn" data-act="shout" data-u="${esc(u)}">Send a shoutout</button>`:"")}${nxt&&nxt!==u?`<a class="btn ghost" href="#member-${esc(nxt)}" style="text-decoration:none">Next member ›</a>`:""}</div>`;
+  ${!me&&canWelfare()?wfProfileNote(u):""}
+  <div class="row">${me?`<button class="btn" data-act="myprof">Edit my profile</button>`:(S.uid?`<button class="btn" data-act="shout" data-u="${esc(u)}">Send a shoutout</button>`:"")}${!me&&canWelfare()?`<button class="btn wf-pbtn" data-act="wfperson" data-u="${esc(u)}">${ic("heart")}Welfare</button>`:""}${nxt&&nxt!==u?`<a class="btn ghost" href="#member-${esc(nxt)}" style="text-decoration:none">Next member ›</a>`:""}</div>`;
 };
 V.birthdays=()=>{if(!S.admin)return V.home();
   const c=bcfg(),all=[];Object.entries(S.self.bdays).forEach(([u,b])=>{if(b&&b.md&&b.show!==false)all.push([u,bdayOf(u)])});all.sort((a,b)=>a[1].n-b[1].n);
@@ -2372,6 +2424,126 @@ function committeeSheet(){if(!isOwner())return;let list=JSON.parse(JSON.stringif
   });
 }
 
+
+/* ---------- welfare follow-ups (owner + welfare team only) ---------- */
+const WF_REASON={notseen:["No recent check-in","#E2B65C"],new:["New member","#8CC6A4"],prayer:["Prayer","#E29BB0"],birthday:["Birthday","#E2C27D"],other:["Follow-up","#8FB0DD"]};
+const WF_KIND={call:["Call",'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],text:["Text",'<path d="M4 5h16v11H8l-4 4z"/>'],visit:["Visit",'<path d="M3 11 12 4l9 7v9H3z"/>'],prayed:["Prayed",'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>']};
+const wfSvg=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function wfTeam(){const d=S.col.settings.find(x=>x.id==="welfare");return d&&Array.isArray(d.team)?d.team:[]}
+function canWelfare(){return !!S.uid&&(isOwner()||wfTeam().includes(S.uid))}
+function wfCases(){return (S.col.welfare||[]).filter(x=>x.id&&x.id.startsWith("c-"))}
+function wfCount(){return wfCases().filter(c=>c.status!=="done"&&(!c.owner||c.owner===S.uid)).length}
+function wfDismissed(){const d=(S.col.welfare||[]).find(x=>x.id==="dismissed");return (d&&d.keys)||{}}
+function wfLastContact(uid){let t=0;wfCases().forEach(c=>{if(c.uid===uid)(c.log||[]).forEach(l=>{if(l.at>t)t=l.at})});return t}
+let WF_PPL={},WF_JOIN={},wfLoading=false;
+async function wfLoadPeople(){if(wfLoading)return;wfLoading=true;try{WF_PPL=withPhotos(await S.user.profiles(memberIds()))||{};if(window.NL_ADMIN&&NL_ADMIN.list&&S.admin){(await NL_ADMIN.list()).forEach(p=>{if(p.user_id&&p.created_at)WF_JOIN[p.user_id]=new Date(p.created_at).getTime()})}}catch(e){}render()}
+function wfName(uid,fallback){return (WF_PPL[uid]&&WF_PPL[uid].name)||fallback||"A member"}
+function wfSuggestions(){const out=[],open=new Set(wfCases().filter(c=>c.status!=="done").map(c=>c.uid)),dis=wfDismissed(),now=Date.now(),wk=7*864e5;
+  const seen=new Set(),push=(key,o)=>{if(!dis[key]&&!open.has(o.uid)&&!seen.has(o.uid)){seen.add(o.uid);out.push(Object.assign({key},o))}};
+  Object.entries(WF_JOIN).forEach(([u,t])=>{if(u!==S.uid&&now-t<14*864e5)push("new:"+u,{uid:u,reason:"new",title:`${wfName(u)} joined ${ago(t)}`,sub:"Welcome call within a week",btn:"I'll call"})});
+  Object.entries(S.self.prayer||{}).forEach(([u,p])=>(p&&p.items||[]).forEach(i=>{if(!i.prayed&&!i.posted&&now-(i.at||0)<14*864e5)push("prayer:"+i.id,{uid:u,reason:"prayer",title:`${wfName(u)} asked for prayer`,sub:`Private request · ${ago(i.at)}`,btn:"I'll call"})}));
+  const t0=today();Object.entries(S.self.bdays||{}).forEach(([u,b])=>{if(!b||!b.md)return;const [m,d]=b.md.split("-").map(Number);let dt=new Date(t0.getFullYear(),m-1,d);if(dt<t0)dt=new Date(t0.getFullYear()+1,m-1,d);const n=Math.round((dt-t0)/864e5);if(n<=7&&u!==S.uid)push("bday:"+u+":"+dt.getFullYear(),{uid:u,reason:"birthday",title:`${wfName(u)}'s birthday is ${n===0?"today":n===1?"tomorrow":DAYS[dt.getDay()]}`,sub:"Send a message",btn:"I'll text"})});
+  const quiet=Object.keys(WF_PPL).filter(u=>u!==S.uid&&!open.has(u)).map(u=>({u,t:wfLastContact(u)})).filter(x=>now-x.t>4*wk).sort((a,b)=>a.t-b.t).slice(0,4);
+  quiet.forEach(({u,t})=>push("quiet:"+u+":"+Math.floor(now/wk),{uid:u,reason:"notseen",title:t?`No check-in with ${wfName(u)} for ${Math.floor((now-t)/wk)} weeks`:`${wfName(u)} hasn't had a check-in yet`,sub:t?`Last: ${ago(t)}`:"Never contacted",btn:"I'll call"}));
+  return out.slice(0,8)}
+const wfDue=c=>{if(!c.due)return "";const n=Math.round((new Date(c.due+"T00:00")-today())/864e5);return n<0?`Overdue ${-n}d`:n===0?"Due today":n===1?"Due tomorrow":"Due "+DAYS[new Date(c.due+"T00:00").getDay()]};
+function wfCard(c){const r=WF_REASON[c.reason]||WF_REASON.other,mine=c.owner===S.uid,last=(c.log||[]).slice(-1)[0];
+  const st=c.status==="done"?["DONE","#8CC6A4"]:!c.owner?["UNASSIGNED","#E2C27D"]:last?["IN TOUCH","#8FB0DD"]:["NEW","#8FB0DD"];
+  return `<article class="wf-c${/Overdue/.test(wfDue(c))&&c.status!=="done"?" late":""}" data-act="wfopen" data-id="${esc(c.id)}"><div class="wf-top"><span class="av" data-uid="${esc(c.uid)}" data-as="img"></span><span class="wf-who"><b data-uid="${esc(c.uid)}">${esc(wfName(c.uid,c.name))}</b><small>${c.owner?(mine?"You":`<span data-uid="${esc(c.owner)}" data-as="first">…</span>`)+" "+(mine?"have":"has")+" it":"No one yet"}${c.due&&c.status!=="done"?" · "+esc(wfDue(c)):""}</small></span><span class="wf-pill" style="--c:${st[1]}">${st[0]}</span></div>
+   <div class="wf-why"><span class="wf-pill" style="--c:${r[1]}">${r[0]}</span><span>${esc(last?`${WF_KIND[last.kind]?WF_KIND[last.kind][0]:"Note"}: ${last.note||"no note"}`:(c.detail||""))}</span></div>
+   <div class="wf-acts">${c.status==="done"?`<button data-act="wfreopen" data-id="${esc(c.id)}">Reopen</button>`:!c.owner?`<button class="yes" data-act="wftake" data-id="${esc(c.id)}">I'll take it</button><button data-act="wflog" data-id="${esc(c.id)}">Log</button>`:`<button class="yes" data-act="wflog" data-id="${esc(c.id)}">${wfSvg(WF_KIND.call[1])}Log a check-in</button><button data-act="wfdone" data-id="${esc(c.id)}">Done</button>`}</div></article>`}
+V.welfare=()=>{if(!canWelfare())return `<div class="ph"><h1>Welfare</h1></div><p class="empty">Only the welfare team can see this page.</p>`;
+  if(!Object.keys(WF_PPL).length&&!wfLoading)setTimeout(wfLoadPeople,0);
+  const cs=wfCases(),f=S.wfF||"todo",sug=wfSuggestions();
+  const by={todo:cs.filter(c=>c.status!=="done"&&!c.owner||c.status==="todo"&&c.owner&&!(c.log||[]).length),doing:cs.filter(c=>c.status!=="done"&&c.owner&&((c.log||[]).length||c.status==="doing")),done:cs.filter(c=>c.status==="done")};
+  by.todo=cs.filter(c=>c.status!=="done"&&!(c.owner&&(c.log||[]).length));by.doing=cs.filter(c=>c.status!=="done"&&c.owner&&(c.log||[]).length);
+  const sortc=a=>a.sort((x,y)=>(x.due||"9")<(y.due||"9")?-1:(x.due||"9")>(y.due||"9")?1:(y.updatedAt||0)-(x.updatedAt||0));
+  const list=sortc(by[f].slice());if(f==="done")list.sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0));
+  return `<div class="ph wf-ph"><h1>Welfare</h1><span class="wf-hbtns">${isOwner()?`<button class="wf-hb" data-act="wfteam">${ic("users")}Team</button>`:""}<button class="wf-hb add" data-act="wfnew">${ic("plus",2)}Add</button></span></div>
+  <p class="quiet-line" style="margin-top:-6px">Only the welfare team can see this. Notes stay private to the team.</p>
+  ${sug.length?`<section class="sect"><div class="st wf-k">Suggested this week<span>${sug.length}</span></div><div class="wf-sug">${sug.map(x=>{const r=WF_REASON[x.reason];return `<div class="wf-s"><span class="wf-si" style="--c:${r[1]}">${wfSvg(x.reason==="birthday"?'<path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M12 7v4"/>':x.reason==="prayer"?WF_KIND.prayed[1]:x.reason==="new"?'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>')}</span><span class="wf-st"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><button class="wf-claim" data-act="wfclaim" data-k="${esc(x.key)}">${esc(x.btn)}</button><button class="wf-x" data-act="wfdismiss" data-k="${esc(x.key)}" aria-label="Not needed">×</button></div>`}).join("")}</div></section>`:""}
+  <section class="sect"><div class="chips scroll">${[["todo","To do",by.todo.length],["doing","In progress",by.doing.length],["done","Done",0]].map(([k,l,n])=>`<button class="chip" data-act="wff" data-k="${k}" aria-pressed="${f===k}">${l}${n?` <span class="lq-n">${n}</span>`:""}</button>`).join("")}</div>
+  <div class="wf-list">${list.length?list.map(wfCard).join(""):`<div class="lq-none">${ic("check",2)}<b>${f==="done"?"Nothing finished yet":"All caught up"}</b><span>${f==="done"?"Follow-ups you mark as done show here.":"Take a suggestion above, or tap Add."}</span></div>`}</div></section>`};
+
+function wfMine(){return wfCases().filter(c=>c.status!=="done"&&c.owner===S.uid)}
+function wfTile(){const mine=wfMine(),sug=wfSuggestions(),todo=wfCases().filter(c=>c.status!=="done"&&!c.owner);
+  const ppl=[...new Set(mine.map(c=>c.uid).concat(sug.map(x=>x.uid)))].slice(0,4),n=mine.length+sug.length+todo.length;
+  const late=mine.filter(c=>c.due&&c.due<ymd(today()));
+  if(!Object.keys(WF_PPL).length&&!wfLoading)setTimeout(wfLoadPeople,0);
+  return `<a class="bn-t wide wf-tile" href="#welfare"><div class="bn-row"><span class="bn-k">Welfare · your week</span>${ic("heart")}</div>
+   <div class="wf-tn"><b>${n}</b><span>${n===1?"person to check in on":"people to check in on"}</span></div>
+   ${ppl.length?`<div class="wf-tf"><span class="wf-faces">${ppl.map(u=>`<span class="av" data-uid="${esc(u)}" data-as="img"></span>`).join("")}</span><span class="${late.length?"late":""}">${late.length?`<span data-uid="${esc(late[0].uid)}" data-as="first">…</span>${late.length>1?` +${late.length-1}`:""} overdue`:mine.length?`${mine.length} yours`:"Suggestions waiting"}</span></div>`:`<span class="bn-meta">All caught up</span>`}
+   <span class="wf-open">Open Welfare</span></a>`}
+// In-app welfare notifications (bell). Phone notifications need the server part.
+function wfNotifs(){const out=[],now=new Date();
+  const sun=new Date(now);sun.setHours(18,0,0,0);sun.setDate(sun.getDate()-((sun.getDay()+7)%7));if(sun>now)sun.setDate(sun.getDate()-7);
+  const mine=wfMine(),sug=wfSuggestions(),names=[...new Set(mine.map(c=>c.uid).concat(sug.map(x=>x.uid)))].map(u=>wfName(u).split(" ")[0]);
+  if(names.length)out.push({id:"wf-week",at:sun.getTime(),title:"💗 Your welfare week",body:`${names.length} to check in on: ${names.length>3?names.slice(0,3).join(", ")+" and more":names.length>1?names.slice(0,-1).join(", ")+" and "+names.slice(-1):names[0]}.`,wf:"#welfare"});
+  mine.forEach(c=>{if(!c.due)return;const d=new Date(c.due+"T09:00");if(d<=now)out.push({id:"wf-due-"+c.id,at:d.getTime(),title:`⏰ Check in with ${wfName(c.uid,c.name).split(" ")[0]} ${c.due===ymd(today())?"today":"(overdue)"}`,body:c.detail||"Tap to log how it went.",wf:"#wf-"+c.id})});
+  sug.slice(0,3).forEach((x,i)=>out.push({id:"wf-s-"+x.key,at:Date.now()-3600e3*(i+1),title:"💗 "+x.title,body:"Tap to pick it up.",wf:"#welfare"}));
+  return out}
+function wfProfileNote(u){const c=wfCases().filter(x=>x.uid===u).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0],t=wfLastContact(u);
+  const who=c&&c.status!=="done"?(c.owner?(c.owner===S.uid?"You have it":`<span data-uid="${esc(c.owner)}" data-as="first">…</span> has it`):"Waiting for someone to take it"):"No open follow-up";
+  return `<div class="wf-pnote"><b>Welfare · only your team sees this</b><span>${who}${t?` · last check-in ${esc(ago(t))}`:" · no check-ins yet"}</span></div>`}
+function wfQuickTiles(){return `<div class="wf-qt"><button data-act="wfquicklog">${ic("heart")}<span>Log a check-in</span></button><button data-act="wfnew">${ic("plus",2)}<span>Add a follow-up</span></button></div>`}
+function wfSave(c){c.updatedAt=Date.now();const i=S.col.welfare.findIndex(x=>x.id===c.id);if(i>=0)S.col.welfare[i]=c;else S.col.welfare.push(c);const {id,...body}=c;return setDoc("welfare/"+id,body)}
+function wfNewCase(o){return Object.assign({id:"c-"+uidGen(),status:"todo",owner:null,log:[],createdAt:Date.now(),createdBy:S.uid},o)}
+function wfLogSheet(c){let kind="call",next=14;
+  const hist=(c.log||[]).slice().reverse();
+  openSheet(`<div class="shs wf-sheet"><div class="wf-ph2"><span class="av" data-uid="${esc(c.uid)}" data-as="img"></span><span><h2 data-uid="${esc(c.uid)}">${esc(wfName(c.uid,c.name))}</h2><small>${esc((WF_REASON[c.reason]||WF_REASON.other)[0])}${c.detail?" · "+esc(c.detail):""}</small></span></div>
+   ${hist.length?`<div class="shs-g"><span class="shs-l">History</span><div class="wf-hist">${hist.map(l=>`<div><b>${esc(new Date(l.at).getDate()+" "+MON[new Date(l.at).getMonth()])} · <span data-uid="${esc(l.by)}" data-as="first">…</span> · ${esc((WF_KIND[l.kind]||["Note"])[0])}</b><span>${esc(l.note||"")}</span></div>`).join("")}</div></div>`:""}
+   <div class="shs-g"><span class="shs-l">Log a check-in</span><div class="wf-kinds">${Object.entries(WF_KIND).map(([k,[l,p]])=>`<button type="button" data-kind="${k}" aria-pressed="${k===kind}">${wfSvg(p)}${l}</button>`).join("")}</div></div>
+   <textarea id="wf-note" placeholder="How are they doing? Only the welfare team sees this."></textarea>
+   <div class="wf-next"><span>Next check-in</span><span>${[[7,"1 week"],[14,"2 weeks"],[30,"Month"],[0,"None"]].map(([d,l])=>`<button type="button" data-next="${d}" aria-pressed="${d===next}">${l}</button>`).join("")}</span></div>
+   <button class="shs-go" id="wf-save">Save</button>${c.status!=="done"?`<button class="wf-link" id="wf-finish">Save and mark as done</button>`:""}</div>`,r=>{
+    try{fillNames(r)}catch(e){}
+    r.addEventListener("click",e=>{const k=e.target.closest("[data-kind]"),n=e.target.closest("[data-next]");
+      if(k){kind=k.dataset.kind;r.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b===k))}
+      if(n){next=+n.dataset.next;r.querySelectorAll("[data-next]").forEach(b=>b.setAttribute("aria-pressed",b===n))}});
+    const save=async done=>{const note=r.querySelector("#wf-note").value.trim().slice(0,800);
+      c.log=(c.log||[]).concat([{at:Date.now(),by:S.uid,kind,note}]).slice(-50);if(!c.owner)c.owner=S.uid;
+      if(done){c.status="done"}else{c.status="doing";if(next){const d=today();d.setDate(d.getDate()+next);c.due=ymd(d)}else c.due=""}
+      await wfSave(c);closeSheet();render();toast(done?"Done. Moved to Done.":"Check-in saved")};
+    r.querySelector("#wf-save").addEventListener("click",()=>save(false));
+    const fb=r.querySelector("#wf-finish");if(fb)fb.addEventListener("click",()=>save(true));
+  },"detail")}
+function wfPickThenLog(){openSheet(`<div class="shs"><div class="shs-h"><h2>Log a check-in</h2></div><div class="shs-g"><span class="shs-l">Who did you talk to?</span><div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wq-q" type="text" autocomplete="off" autocapitalize="words" placeholder="Search a member"></div><div class="sh-res" id="wq-res"></div></div></div>`,r=>{
+  if(!Object.keys(WF_PPL).length)wfLoadPeople();
+  r.addEventListener("input",e=>{if(e.target.id!=="wq-q")return;const q=e.target.value.trim().toLowerCase(),res=r.querySelector("#wq-res");if(!q){res.innerHTML="";return}
+    res.innerHTML=Object.keys(WF_PPL).filter(u=>u!==S.uid&&(WF_PPL[u].name||"").toLowerCase().includes(q)).slice(0,6).map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(WF_PPL[u].name)}</button>`).join("")||'<p class="hint" style="margin:4px">No member with that name.</p>';try{fillNames(res)}catch(e2){}});
+  r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]");if(!pu)return;const u=pu.dataset.pu,c=wfCases().filter(x=>x.uid===u&&x.status!=="done")[0]||wfNewCase({uid:u,name:wfName(u),reason:"other",detail:"",owner:S.uid});closeSheet();setTimeout(()=>wfLogSheet(c),60)})})}
+function wfNewSheet(){let pick=null,reason="other",owner=S.uid;
+  openSheet(`<div class="shs"><div class="shs-h"><h2>Add a follow-up</h2></div>
+   <div class="shs-g"><span class="shs-l">Who</span><div id="wf-pick"></div></div>
+   <div class="shs-g"><span class="shs-l">Why</span><div class="wf-reasons">${Object.entries(WF_REASON).map(([k,[l]])=>`<button type="button" data-r="${k}" aria-pressed="${k===reason}">${l}</button>`).join("")}</div></div>
+   <div class="shs-g"><label class="shs-l" for="wf-d">Details</label><textarea id="wf-d" placeholder="e.g. Mentioned they're struggling with work"></textarea></div>
+   <div class="wf-next"><span>Who's on it</span><span><button type="button" data-own="me" aria-pressed="true">Me</button><button type="button" data-own="none" aria-pressed="false">Anyone</button></span></div>
+   <button class="shs-go" id="wf-add">Add to To do</button></div>`,r=>{
+    const draw=()=>{const box=r.querySelector("#wf-pick");if(pick){box.innerHTML=`<span class="sh-chip"><span class="av" data-uid="${esc(pick)}" data-as="img"></span><b>${esc(wfName(pick))}</b><button type="button" class="sh-x" data-clear aria-label="Change">×</button></span>`;try{fillNames(box)}catch(e){}return}
+      box.innerHTML=`<div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wf-q" type="text" autocomplete="off" autocapitalize="words" placeholder="Search a member"></div><div class="sh-res" id="wf-res"></div>`};
+    r.addEventListener("input",e=>{if(e.target.id!=="wf-q")return;const q=e.target.value.trim().toLowerCase(),res=r.querySelector("#wf-res");if(!q){res.innerHTML="";return}
+      res.innerHTML=Object.keys(WF_PPL).filter(u=>(WF_PPL[u].name||"").toLowerCase().includes(q)).slice(0,6).map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(WF_PPL[u].name)}</button>`).join("")||'<p class="hint" style="margin:4px">No member with that name.</p>';try{fillNames(res)}catch(e2){}});
+    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),rr=e.target.closest("[data-r]"),ow=e.target.closest("[data-own]");
+      if(pu){pick=pu.dataset.pu;draw()}else if(e.target.closest("[data-clear]")){pick=null;draw()}
+      else if(rr){reason=rr.dataset.r;r.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b===rr))}
+      else if(ow){owner=ow.dataset.own==="me"?S.uid:null;r.querySelectorAll("[data-own]").forEach(b=>b.setAttribute("aria-pressed",b===ow))}});
+    draw();
+    r.querySelector("#wf-add").addEventListener("click",async()=>{if(!pick){toast("Pick a member first");return}const d=today();d.setDate(d.getDate()+7);
+      await wfSave(wfNewCase({uid:pick,name:wfName(pick),reason,detail:r.querySelector("#wf-d").value.trim().slice(0,300),owner,due:ymd(d)}));S.wfF="todo";closeSheet();render();toast("Added to To do")});
+  })}
+function wfTeamSheet(){if(!isOwner())return;let team=wfTeam().slice();
+  openSheet(`<div class="shs"><div class="shs-h"><h2>Welfare team</h2></div><p class="hint" style="margin:-12px 0 0">They can see and use the Welfare page. You always can.</p><div id="wf-tm"></div>
+   <div class="shs-g"><div class="shs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wt-q" type="text" autocomplete="off" placeholder="Add a member"></div><div class="sh-res" id="wt-res"></div></div>
+   <button class="shs-go" id="wt-save">Save</button></div>`,r=>{
+    const draw=()=>{const b=r.querySelector("#wf-tm");b.innerHTML=team.length?`<div class="sh-chips">${team.map((u,i)=>`<span class="sh-chip"><span class="av" data-uid="${esc(u)}" data-as="img"></span><b data-uid="${esc(u)}">${esc(wfName(u))}</b><button type="button" class="sh-x" data-i="${i}" aria-label="Remove">×</button></span>`).join("")}</div>`:'<p class="hint" style="margin:0">No one yet. Add your welfare team below.</p>';try{fillNames(b)}catch(e){}};
+    r.addEventListener("input",e=>{if(e.target.id!=="wt-q")return;const q=e.target.value.trim().toLowerCase(),res=r.querySelector("#wt-res");if(!q){res.innerHTML="";return}
+      res.innerHTML=Object.keys(WF_PPL).filter(u=>u!==S.uid&&!team.includes(u)&&(WF_PPL[u].name||"").toLowerCase().includes(q)).slice(0,6).map(u=>`<button type="button" data-pu="${esc(u)}"><span class="av" data-uid="${esc(u)}" data-as="img"></span>${esc(WF_PPL[u].name)}</button>`).join("");try{fillNames(res)}catch(e2){}});
+    r.addEventListener("click",e=>{const pu=e.target.closest("[data-pu]"),x=e.target.closest(".sh-x");if(pu){team.push(pu.dataset.pu);r.querySelector("#wt-q").value="";r.querySelector("#wt-res").innerHTML="";draw()}if(x){team.splice(+x.dataset.i,1);draw()}});
+    draw();
+    r.querySelector("#wt-save").addEventListener("click",async()=>{const body={team,updatedAt:Date.now()};try{await setDoc("settings/welfare",body)}catch(err){toast("Couldn't save");return}
+      const i=S.col.settings.findIndex(x=>x.id==="welfare");const row=Object.assign({id:"welfare"},body);if(i>=0)S.col.settings[i]=row;else S.col.settings.push(row);closeSheet();render();toast("Team saved")});
+  })}
+
 /* ---------- prayer visibility ---------- */
 const PR_VIS=[["private","Private"],["anon","No name"],["name","My name"]];
 function prVis(i){return i&&i.vis?i.vis:(i&&i.share?"anon":"private")}
@@ -2471,7 +2643,7 @@ function renderNav(){
   const railR=[["home","Home"],["calendar","Calendar"],["mynotes","My notes"],["events","Events"],["news","News"],["opportunities","Opportunities"],["notes","Series Notes"],["prayer","Prayer"],["about","About us"]].concat(S.admin?[["leaders","Leader hub"]]:[]);
   const icon={opportunities:"opp",about:"info",leaders:"shield"};
   setHTML($("#rail"),`<a href="#home" class="rail-brand"><span class="mark">NL</span><b>Next Level</b></a>`+railR.map(([k,l])=>`<a href="#${k}" aria-current="${cur===k?"page":"false"}">${ic(icon[k]||k)}${l}</a>`).join(""));
-  const lead=isLeader()&&S.ready,n=inboxCount();
+  const lead=(isLeader()||canWelfare())&&S.ready,n=isLeader()?inboxCount():0;
   const tabs=TABS.map(([k,l])=>{const on=k===cur||(k==="more"&&moreSet.includes(cur))||(k==="mynotes"&&cur==="mynote");return `<a href="#${k}" aria-current="${on?"page":"false"}">${ic(k)}<span class="tl">${l}</span></a>`});
   if(lead)tabs.splice(2,0,`<button class="tab-post" data-act="post" aria-label="Post something${n?`, ${n} waiting`:""}"><span class="tp">${ic("plus",2.4)}${n?`<span class="n">${n}</span>`:""}</span>Post</button>`);
   const tb=$("#tabs");tb.classList.toggle("lead",lead);setHTML(tb,tabs.join(""));
@@ -2523,14 +2695,16 @@ function menuSheet(){
    <button data-act="bday">${ic("cake")}<span>My birthday<small>Optional, day and month only</small></span></button>`:""}
    ${S.uid?`<button data-act="notifs">${ic("bell")}<span>Notifications<small>${esc(pushStatus())}</small></span></button>`:""}
    <button data-act="ics" data-k="all">${ic("cal")}<span>Add everything to my calendar<small>Get alerts on your phone</small></span></button>
+   ${canWelfare()?`<a href="#welfare" data-act="close-nav">${ic("heart")}<span>Welfare<small>Follow-ups and check-ins</small></span></a>`:""}
    ${S.admin?`<a href="#leaders" data-act="close-nav">${ic("shield")}<span>Leader hub<small>Inbox, RSVPs, posting rules</small></span></a>
    <button data-act="viewmode">${ic("eye")}<span>${S.leaderView?"Preview as a member":"Back to leader view"}<small>${S.leaderView?"Hide edit tools to see what members see":"Show edit tools again"}</small></span></button>`:""}
   </div><button class="btn quiet" data-act="close">Close</button>`);
 }
 function leaderSheet(){
+  if(!isLeader()&&canWelfare()){openSheet(`<div class="sh-head"><h2>Quick add</h2><button class="icon-b" data-act="close" aria-label="Close">${ic("plus",2)}</button></div>${wfQuickTiles()}`);return}
   const n=inboxCount();
   const types=[["announcements","bell","Announcement"],["events","events","Event"],["posts","news","News post"],["celebrations","cake","Celebration"],["notes","notes","Series notes"],["opps","opp","Opportunity"],["rhythm","cal","Regular slot"],["prayerwall","prayer","Prayer wall"]];
-  openSheet(`<div class="sh-head"><h2>Post something</h2><button class="icon-b" data-act="close" aria-label="Close">${ic("plus",2)}</button></div>
+  openSheet(`<div class="sh-head"><h2>Post something</h2><button class="icon-b" data-act="close" aria-label="Close">${ic("plus",2)}</button></div>${canWelfare()?wfQuickTiles():""}
   <div class="ptiles">${types.map(([c,i,t])=>`<button data-act="new" data-col="${c}">${ic(i)}<span>${t}</span></button>`).join("")}</div>
   <div class="plinks"><a href="#leaders" data-act="close-nav">${ic("shield")}<span>Leader hub${n?` <b class="n">${n}</b>`:""}</span></a><a href="#people" data-act="close-nav">${ic("users")}<span>People</span></a><a href="#birthdays" data-act="close-nav">${ic("cake")}<span>Birthdays</span></a><button data-act="viewmode">${ic("eye")}<span>${S.leaderView?"Member view":"Leader view"}</span></button></div>`,null,"leader");
 }
@@ -2688,7 +2862,8 @@ function checkClamps(root){(root||document).querySelectorAll("p[data-clamp]").fo
 addEventListener("resize",()=>checkClamps());if(document.fonts)document.fonts.ready.then(()=>checkClamps());
 // Notification links are saved as "/#news". Keep only the "#news" part so they stay inside
 // this copy of the app (the beta lives in a sub-folder, where "/" is a different site).
-function notifLink(n){const r=String(n.ref||""),i=r.indexOf("/"),c=r.slice(0,i),id=r.slice(i+1);
+function notifLink(n){if(n.wf)return n.wf;
+const r=String(n.ref||""),i=r.indexOf("/"),c=r.slice(0,i),id=r.slice(i+1);
   if(i>0&&id){const k={announcements:"ann-",posts:"post-",events:"event-",notes:"notes-",opps:"opp-",celebrations:"cel-"}[c];if(k)return "#"+k+id}
   return inAppLink(n.url)}
 function inAppLink(u){const i=String(u||"").indexOf("#");return i<0?"#home":String(u).slice(i)}
@@ -2699,7 +2874,7 @@ function applyFocus(){const f=S.focus;if(!f)return;S.focus=null;
   if(f.k==="post")return flash(document.querySelector(`[data-pid="${CSS.escape(f.id)}"]`));
   if(f.k==="opp")return flash(document.querySelector(`[data-oid="${CSS.escape(f.id)}"]`));
   if(f.k==="cel"){const r=document.querySelector(".nc-row");if(r)r.scrollIntoView({block:"center",behavior:"smooth"})}}
-function notifList(){return (S.col.notifications||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)}
+function notifList(){return (S.col.notifications||[]).concat(canWelfare()?wfNotifs():[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)}
 function unread(){const seen=S.mine.seenAt||0;return notifList().filter(n=>(n.at||0)>seen).length}
 function updateBell(){const b=$("#bellbtn");if(!b)return;const n0=S.mineLoaded?unread():0;b.hidden=!S.uid;if(!b.dataset.ok){b.innerHTML=ic("bell")+'<i class="dot" hidden></i>';b.dataset.ok="1"}
   const n=S.mineLoaded?unread():0;b.querySelector(".dot").hidden=!n;b.setAttribute("aria-label",n?`Notifications, ${n} new`:"Notifications")}
@@ -2777,6 +2952,7 @@ function doRender(force){
   if(changed){fillNames(v);checkClamps(v);if(S.route==="mynote")jwGrow()}
   if(S.deepEvent){const e=S.col.events.find(x=>x.id===S.deepEvent);if(e){S.deepEvent=null;setTimeout(()=>openDetail("e:"+e.id,e.date),50)}}
   if(S.focus&&S.ready)setTimeout(applyFocus,80);
+  if(S.wfOpen&&S.ready&&S.route==="welfare"){const id=S.wfOpen;S.wfOpen=null;const c=wfCases().find(x=>x.id===id);if(c)setTimeout(()=>wfLogSheet(c),120)}
   if(S.route==="home"&&S.me&&S.me.name){const h=$("#hello-name");if(h)h.textContent=", "+S.me.name.split(" ")[0]}
   renderSide();autoBirthdays();
 }
@@ -2896,6 +3072,21 @@ document.addEventListener("click",async e=>{
   if(a==="praydel"){const cur=JSON.parse(JSON.stringify(mySelf("prayer")));cur.items=(cur.items||[]).filter(i=>i.id!==d.id);S.self.prayer[S.uid]=cur;setDoc("prayer/"+S.uid,cur);render();return}
   if(a==="lhf"){S.lhF=d.k;render();return}
   if(a==="cmedit"){committeeSheet();return}
+  if(a==="wfperson"){const c=wfCases().filter(x=>x.uid===d.u&&x.status!=="done")[0];if(c){wfLogSheet(c);return}
+    const n=wfNewCase({uid:d.u,name:wfName(d.u),reason:"other",detail:"",owner:S.uid});wfLogSheet(n);return}
+  if(a==="wfquicklog"){closeSheet();setTimeout(()=>wfPickThenLog(),60);return}
+  if(a==="wff"){S.wfF=d.k;render();return}
+  if(a==="wfnew"){wfNewSheet();return}
+  if(a==="wfteam"){wfTeamSheet();return}
+  if(a==="wfopen"||a==="wflog"){const c=wfCases().find(x=>x.id===d.id);if(c)wfLogSheet(c);return}
+  if(a==="wftake"){const c=wfCases().find(x=>x.id===d.id);if(!c)return;c.owner=S.uid;await wfSave(c);render();toast("It's yours");return}
+  if(a==="wfdone"||a==="wfreopen"){const c=wfCases().find(x=>x.id===d.id);if(!c)return;const was=c.status;c.status=a==="wfdone"?"done":"doing";await wfSave(c);render();
+    undoToast(a==="wfdone"?"Marked as done":"Back in progress",async()=>{c.status=was;await wfSave(c);render()});return}
+  if(a==="wfclaim"){const x=wfSuggestions().find(y=>y.key===d.k);if(!x)return;const dd=today();dd.setDate(dd.getDate()+(x.reason==="birthday"?0:3));
+    const c=wfNewCase({uid:x.uid,name:wfName(x.uid),reason:x.reason,detail:x.title,owner:S.uid,due:ymd(dd),key:x.key});await wfSave(c);S.wfF="todo";render();toast("It's yours. It's in To do.");return}
+  if(a==="wfdismiss"){const doc=(S.col.welfare||[]).find(y=>y.id==="dismissed")||{id:"dismissed",keys:{}};doc.keys=Object.assign({},doc.keys,{[d.k]:Date.now()});
+    const i=S.col.welfare.findIndex(y=>y.id==="dismissed");if(i>=0)S.col.welfare[i]=doc;else S.col.welfare.push(doc);setDoc("welfare/dismissed",{keys:doc.keys});render();
+    undoToast("Hidden from suggestions",async()=>{delete doc.keys[d.k];await setDoc("welfare/dismissed",{keys:doc.keys});render()});return}
   if(a==="annread"){const x=S.col.announcements.find(y=>y.id===d.id);if(!x)return;openSheet(`<div class="nw-sheet"><span class="nw-k">${x.pinned?"📌 Pinned":"Announcement"}</span>${x.title?`<h2>${esc(x.title)}</h2>`:""}<p class="nw-full">${esc(x.body||"")}</p>${filesHTML(x.files)}<div class="nw-foot"><span>${esc(ago(x.createdAt))}</span><button class="nf-share" data-act="share-ann" data-id="${esc(x.id)}">Share</button></div></div>`,null,"detail");return}
   if(a==="prvis"){S.prVis=d.k;document.querySelectorAll('.pr-seg [data-act="prvis"]').forEach(b=>b.setAttribute("aria-checked",b.dataset.k===d.k));prHydrate();return}
   if(a==="approve"||a==="reject"){const s=S.self.shoutouts[d.u];if(!s)return;const item=(s.items||[]).find(i=>i.id===d.id);if(!item)return;const before=JSON.parse(JSON.stringify(s));const rest=Object.assign({},s,{items:(s.items||[]).filter(i=>i.id!==d.id)});
