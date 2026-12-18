@@ -195,23 +195,20 @@ function seedState() {
     ],
     streaks: [],
     goals: [
-      { id: 'g-biz', title: '£3,000/month business profit by Dec 2027', area: 'Money', due: '2027-12-31', steps: [
+      { id: 'g-biz', title: '£3,000/month business profit by Dec 2027', area: 'Money', due: '2027-12-31',
+        result: { label: 'Monthly profit', unit: '£', start: 0, target: 3000, log: [] },
+        inputs: [{ id: 'i-bizh', name: 'Business building', unit: 'h', target: 6, link: 'habit:h-biz' }, { id: 'i-offers', name: 'Offers or pitches sent', unit: '', target: 3 }], steps: [
         { id: uid(), t: 'Launch the event & conference media offer', done: false },
         { id: uid(), t: 'Sign the first monthly content retainer client', done: false },
         { id: uid(), t: 'Land the first paid event / church web app build', done: false },
         { id: uid(), t: 'Build the Aina Studios tracker (jobs, income, growth)', done: false },
         { id: uid(), t: 'Put business-building slots in the shared calendar with Dee', done: false }] },
-      { id: 'g-run', title: 'Running & duathlon races in 2027', area: 'Body', due: '2027-12-31', steps: [
+      { id: 'g-run', title: 'Running & duathlon races in 2027', area: 'Body', due: '2027-12-31',
+        result: { label: 'Races completed', unit: '', start: 0, target: 3, log: [] },
+        inputs: [{ id: 'i-train', name: 'Training sessions', unit: '', target: 3, link: 'training' }], steps: [
         { id: uid(), t: 'Pick the 2027 races', done: false },
         { id: uid(), t: 'Book the first race', done: false },
-        { id: uid(), t: 'Follow each training block to the end', done: false }] },
-      { id: 'g-pj', title: 'Purity Journal into Next Level (Q1–Q2)', area: 'Faith', due: '2027-06-30', steps: [
-        { id: uid(), t: 'Finish the strategy plan', done: false },
-        { id: uid(), t: 'Pair up accountability partners', done: false },
-        { id: uid(), t: 'Launch in Next Level sessions', done: false }] },
-      { id: 'g-rc', title: 'Deliver Recharge 2027', area: 'Faith', due: '2027-08-22', steps: [
-        { id: uid(), t: 'Winter Conference — 20 Feb', done: false },
-        { id: uid(), t: 'Summer camp — 18–22 Aug', done: false }] }
+        { id: uid(), t: 'Follow each training block to the end', done: false }] }
     ],
     todos: [], notes: [{ id: uid(), title: 'You can’t grow what you don’t measure', body: '', updated: Date.now() }]
   };
@@ -543,7 +540,94 @@ function radar(vals) {
     '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="var(--acSoft)" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>' +
     pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="var(--bg)" stroke="var(--ac)" stroke-width="2"/>'; }).join('') + labels + '</svg>';
 }
+
+/* ---------- goal maths ---------- */
+var GOAL_START = '2027-01-01';
+function fmtVal(v, unit) { v = Math.round(v * 10) / 10; var n = Math.abs(v) >= 1000 ? v.toLocaleString('en-GB') : String(v); return unit === '£' ? '£' + n : unit ? n + unit : n; }
+function inputDay(g, inp, ds) {
+  var v = +((dayDoc(ds).gi || {})[inp.id] || 0);
+  if (inp.link === 'training') v += trainingOn(ds).length;
+  else if (inp.link && inp.link.indexOf('habit:') === 0) { var hb = (S().habits || []).filter(function (h) { return h.id === inp.link.slice(6); })[0]; if (hb && habitDone(hb, ds)) v += 1; }
+  return v;
+}
+function inputWeek(g, inp, monday) { var t = 0; for (var i = 0; i < 7; i++) t += inputDay(g, inp, ymd(addDays(monday, i))); return t; }
+function resultNow(g) { var r = g.result; if (!r) { return g.steps.filter(function (x) { return x.done; }).length; } var l = (r.log || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }); return l.length ? +l[l.length - 1].v : +(r.start || 0); }
+function goalPace(g) {
+  var r = g.result || { start: 0, target: g.steps.length || 1 }, st = parseYmd(g.from || GOAL_START), due = parseYmd(g.due || '2027-12-31'), t = today();
+  var frac = clamp((t - st) / Math.max(1, due - st), 0, 1), expected = +r.start + (r.target - r.start) * frac, cur = resultNow(g);
+  var prog = r.target === r.start ? 0 : clamp((cur - r.start) / (r.target - r.start), 0, 1);
+  var status = frac <= 0 ? 'Starts ' + fmtDate(ymd(st)) : cur >= r.target ? 'Done' : (cur - r.start) >= (expected - r.start) * 0.9 ? 'On track' : 'Behind pace';
+  var daysLeft = Math.max(0, Math.round((due - t) / 864e5));
+  return { frac: frac, expected: expected, cur: cur, prog: prog, status: status, daysLeft: daysLeft, start: st, due: due };
+}
+function inputsHit(g) { var m = mondayOf(today()), ins = g.inputs || []; return { hit: ins.filter(function (x) { return inputWeek(g, x, m) >= x.target; }).length, total: ins.length }; }
+function lineChart(points, opts) {
+  // points: [{x:0..1, y:value}], opts: {min,max,pace:[[x,y],[x,y]], target}
+  var W = Math.round(clamp((window.innerWidth > 1100 ? 700 : window.innerWidth) - 70, 280, 680)), H = 190, P = 26, mn = opts.min, mx = opts.max || 1;
+  function X(x) { return P + x * (W - 2 * P); } function Y(y) { return H - P - (y - mn) / Math.max(1e-9, mx - mn) * (H - 2 * P); }
+  var g = '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + Y(opts.target) + '" y2="' + Y(opts.target) + '" stroke="var(--line)" stroke-dasharray="4 4"/>' +
+    '<text x="' + (W - P) + '" y="' + (Y(opts.target) - 6) + '" text-anchor="end" font-size="12" fill="var(--mute)">target ' + esc(opts.targetLabel) + '</text>' +
+    '<line x1="' + X(0) + '" y1="' + Y(opts.pace[0]) + '" x2="' + X(1) + '" y2="' + Y(opts.pace[1]) + '" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 5"/>' +
+    '<line x1="' + X(opts.now) + '" x2="' + X(opts.now) + '" y1="' + P + '" y2="' + (H - P) + '" stroke="var(--line)"/>' +
+    '<text x="' + X(opts.now) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--mute)">today</text>';
+  if (points.length) {
+    g += '<polyline fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + points.map(function (p) { return X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1); }).join(' ') + '"/>';
+    points.forEach(function (p) { g += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="4.5" fill="var(--bg)" stroke="var(--ac)" stroke-width="2.5"/>'; });
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="Result over time against the pace line">' + g + '</svg>';
+}
+function weekBarsInput(g, inp) {
+  var m = mondayOf(today()), out = '<div class="wkbars">';
+  for (var i = 7; i >= 0; i--) {
+    var mon = addDays(m, -7 * i), v = inputWeek(g, inp, mon), h = clamp(v / Math.max(inp.target, 1), 0, 1.25) / 1.25 * 100;
+    out += '<div title="w/c ' + fmtDate(ymd(mon)) + ': ' + v + '"><i class="' + (v >= inp.target ? 'on' : '') + (i === 0 ? ' now' : '') + '" style="height:' + Math.max(4, h) + '%"></i><span>' + (i === 0 ? 'now' : mon.getDate() + '/' + (mon.getMonth() + 1)) + '</span></div>';
+  }
+  return out + '</div>';
+}
+function goalCard(g) {
+  var p = goalPace(g), r = g.result, ih = inputsHit(g), done = g.steps.filter(function (x) { return x.done; }).length;
+  var cls = p.status === 'Behind pace' ? 'bad' : p.status === 'On track' || p.status === 'Done' ? 'good' : '';
+  return '<button class="goal goalbtn" data-act="opengoal" data-id="' + g.id + '"><div class="row"><h3>' + esc(g.title) + '</h3><span class="tag">' + esc(g.area || '') + '</span></div>' +
+    (r ? '<div class="row" style="margin-top:8px;align-items:baseline"><span class="gnum">' + esc(fmtVal(p.cur, r.unit)) + '</span><span class="small mute">of ' + esc(fmtVal(r.target, r.unit)) + ' · ' + esc(r.label.toLowerCase()) + '</span><span class="pill ' + cls + '" style="margin-left:auto">' + esc(p.status) + '</span></div>' : '') +
+    '<div class="pbar pace"><i style="width:' + p.prog * 100 + '%"></i><em style="left:' + p.frac * 100 + '%"></em></div>' +
+    '<div class="small dim">' + (ih.total ? 'This week: ' + ih.hit + ' of ' + ih.total + ' inputs on target · ' : '') + done + '/' + g.steps.length + ' milestones · ' + p.daysLeft + ' days left</div></button>';
+}
+function rGoal(g) {
+  var r = g.result || { label: 'Milestones', unit: '', start: 0, target: g.steps.length || 1, log: [] }, p = goalPace(g), m = mondayOf(today());
+  var cls = p.status === 'Behind pace' ? 'bad' : p.status === 'On track' || p.status === 'Done' ? 'good' : '';
+  var span = p.due - p.start, pts = (r.log || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).map(function (l) { return { x: clamp((parseYmd(l.d) - p.start) / span, 0, 1), y: +l.v }; });
+  var mx = Math.max(r.target, r.start, p.cur) * 1.1 || 1;
+  var h = '<div class="grid"><section class="card s12 gohead"><div class="row" style="flex-wrap:wrap;gap:12px"><button class="btn ghost sm" data-act="closegoal">' + I.left.replace('<svg', '<svg width="14" height="14"') + ' Goals</button><span class="tag">' + esc(g.area || '') + '</span><span class="small mute">by ' + esc(fmtDate(g.due || '2027-12-31')) + ' · ' + p.daysLeft + ' days left</span><button class="btn ghost sm" data-act="editgoal" data-id="' + g.id + '" style="margin-left:auto">Edit</button></div><h2 class="gtitle">' + esc(g.title) + '</h2></section>';
+  // result
+  h += '<section class="card s7"><div class="lbl">' + ic('target') + 'Result · ' + esc(r.label) + '<span class="r"><span class="pill ' + cls + '">' + esc(p.status) + '</span></span></div>' +
+    '<div class="row" style="align-items:baseline;flex-wrap:wrap"><span class="big">' + esc(fmtVal(p.cur, r.unit)) + '</span><span class="mute">of ' + esc(fmtVal(r.target, r.unit)) + '</span>' + (p.frac > 0 ? '<span class="small dim" style="margin-left:auto">pace says ' + esc(fmtVal(p.expected, r.unit)) + ' by today</span>' : '') + '</div>' +
+    '<div class="pbar pace" style="height:10px;margin:12px 0"><i style="width:' + p.prog * 100 + '%"></i><em style="left:' + p.frac * 100 + '%"></em></div>' +
+    lineChart(pts, { min: Math.min(0, r.start), max: mx, target: r.target, targetLabel: fmtVal(r.target, r.unit), pace: [r.start, r.target], now: p.frac }) +
+    (g.result ? '<form class="addrow" data-form="gresult" data-g="' + g.id + '"><input name="q" type="number" inputmode="decimal" step="any" placeholder="Update ' + esc(r.label.toLowerCase()) + (r.unit === '£' ? ' (£)' : '') + '"><button class="btn">Save</button></form><div class="small dim" style="margin-top:6px">' + (r.unit === '£' ? 'Log each month’s profit once you know it — the line shows your trend.' : 'Log the new total whenever it changes.') + '</div>' : '') + '</section>';
+  // inputs
+  h += '<section class="card s5"><div class="lbl">' + ic('flame') + 'Weekly inputs<span class="r">what you control</span></div>';
+  if (!(g.inputs || []).length) h += '<div class="empty">No inputs yet — add one in Edit: the thing you do every week that moves this goal.</div>';
+  (g.inputs || []).forEach(function (inp) {
+    var v = inputWeek(g, inp, m), auto = inp.link === 'training' ? 'from your training app' : inp.link && inp.link.indexOf('habit:') === 0 ? 'from your habit ticks' : '';
+    h += '<div class="ginput"><div class="row"><b style="flex:1">' + esc(inp.name) + '</b><span class="gnum sm">' + esc(fmtVal(v, inp.unit)) + '</span><span class="small mute">/ ' + esc(fmtVal(inp.target, inp.unit)) + '</span></div>' +
+      '<div class="pbar"><i style="width:' + clamp(v / Math.max(inp.target, 1), 0, 1) * 100 + '%"></i></div>' + weekBarsInput(g, inp) +
+      '<div class="row" style="margin-top:6px"><span class="small dim" style="flex:1">' + (auto ? 'Counts ' + auto + ' + anything you add' : 'This week, Mon–Sun') + '</span><div class="steps" style="margin:0">' +
+      '<button data-act="ginput" data-g="' + g.id + '" data-i="' + inp.id + '" data-v="-1">−1</button><button data-act="ginput" data-g="' + g.id + '" data-i="' + inp.id + '" data-v="1">+1' + esc(inp.unit === 'h' ? 'h' : '') + '</button></div></div></div>';
+  });
+  h += '</section>';
+  // milestones
+  var done = g.steps.filter(function (x) { return x.done; }).length;
+  h += '<section class="card s12"><div class="lbl">' + ic('check') + 'Milestones<span class="r">' + done + ' of ' + g.steps.length + '</span></div>';
+  g.steps.forEach(function (st) { h += '<div class="item ' + (st.done ? 'done' : '') + '"><button class="tick" data-act="step" data-g="' + g.id + '" data-id="' + st.id + '">' + I.check + '</button><span class="t">' + esc(st.t) + '</span></div>'; });
+  h += '<form class="addrow" data-form="step" data-g="' + g.id + '"><input name="q" placeholder="Add a milestone, e.g. Q2: first monthly retainer" autocomplete="off"><button class="btn sm">' + I.plus + '</button></form></section>';
+  // log history
+  var lg = (r.log || []).slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 6);
+  if (lg.length) h += '<section class="card s12"><div class="lbl">' + ic('list') + 'Result history</div>' + lg.map(function (l) { return '<div class="item"><span class="when" style="min-width:110px">' + esc(fmtDate(l.d)) + '</span><span class="t">' + esc(fmtVal(+l.v, r.unit)) + '</span><button class="x" data-act="delresult" data-g="' + g.id + '" data-d="' + esc(l.d) + '">' + I.x + '</button></div>'; }).join('') + '</section>';
+  return h + '</div>';
+}
+
 function rYear() {
+  if (UI.goal) { var gg = (S().goals || []).filter(function (x) { return x.id === UI.goal; })[0]; if (gg) return rGoal(gg); UI.goal = null; }
   var s = S(), yr = UI.yearView || Math.max(2027, today().getFullYear());
   var h = '<div class="grid">';
   // word
@@ -552,6 +636,11 @@ function rYear() {
     '<div class="mute" style="margin-top:12px">' + (s.wordWhy ? esc(s.wordWhy) : 'One word to steer the year. Tap to set it.') + '</div>' +
     '<div class="quote">You can’t grow what you don’t measure.</div>' +
     '<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" data-act="copyreview">Copy my year for a coaching chat</button><span class="small dim">Word, wheel, goals and this week’s numbers — paste into a chat to plan.</span></div></section>';
+  // goals
+  h += '<section class="card s12"><div class="lbl">' + ic('target') + 'Goals for ' + yr + '<span class="r"><button class="chip" data-act="addgoal">' + I.plus.replace('<svg', '<svg width="12" height="12"') + ' Goal</button></span></div>';
+  if (!s.goals.length) h += '<div class="empty">No goals yet.</div>';
+  h += '<div class="goalgrid">' + s.goals.map(goalCard).join('') + '</div>';
+  h += '</section>';
   // wheel
   var low = WHEEL.slice().sort(function (a, b) { return (s.wheel[a] || 0) - (s.wheel[b] || 0); })[0];
   var avg = WHEEL.reduce(function (t, k) { return t + (s.wheel[k] || 0); }, 0) / WHEEL.length;
@@ -559,17 +648,6 @@ function rYear() {
     '<div class="small mute" style="text-align:center">Lowest right now: <b style="color:var(--ac)">' + low + '</b>. Start there.</div></section>';
   h += '<section class="card s12"><div class="lbl">' + ic('wheel') + 'Rate each area, 1 to 10<span class="r">tap a bar</span></div><div class="wheelrow">' +
     WHEEL.map(function (k) { var v = s.wheel[k] || 0; return '<div class="wr"><div class="top"><span>' + k + '</span><b>' + v + '</b></div><div class="segs">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button class="' + (n <= v ? 'on' : '') + '" data-act="wheel" data-k="' + k + '" data-v="' + n + '" aria-label="' + k + ' ' + n + '"></button>'; }).join('') + '</div></div>'; }).join('') + '</div></section>';
-  // goals
-  h += '<section class="card s7"><div class="lbl">' + ic('target') + 'Goals for ' + yr + '<span class="r"><button class="chip" data-act="addgoal">' + I.plus.replace('<svg', '<svg width="12" height="12"') + ' Goal</button></span></div>';
-  if (!s.goals.length) h += '<div class="empty">No goals yet.</div>';
-  s.goals.forEach(function (g) {
-    var done = g.steps.filter(function (x) { return x.done; }).length, pct = g.steps.length ? done / g.steps.length : 0;
-    h += '<div class="goal"><div class="row"><h3>' + esc(g.title) + '</h3><span class="tag">' + esc(g.area || '') + '</span><button class="x" data-act="editgoal" data-id="' + g.id + '" title="Edit">✎</button></div>' +
-      '<div class="pbar"><i style="width:' + pct * 100 + '%"></i></div><div class="small dim">' + done + ' of ' + g.steps.length + ' steps' + (g.due ? ' · by ' + fmtDate(g.due) : '') + '</div>';
-    g.steps.forEach(function (st) { h += '<div class="item ' + (st.done ? 'done' : '') + '"><button class="tick" data-act="step" data-g="' + g.id + '" data-id="' + st.id + '">' + I.check + '</button><span class="t small">' + esc(st.t) + '</span></div>'; });
-    h += '<form class="addrow" data-form="step" data-g="' + g.id + '"><input name="q" placeholder="Add a step" autocomplete="off"><button class="btn sm ghost">' + I.plus + '</button></form></div>';
-  });
-  h += '</section>';
   // streaks
   h += '<section class="card s5"><div class="lbl">' + ic('flame') + 'Streaks<span class="r">days since I quit…</span></div>';
   if (!s.streaks.length) h += '<div class="empty">Quitting something? Sugar, late-night phone, takeaways… Add it and watch the days stack up.</div>';
@@ -669,18 +747,30 @@ function editEvent(id, onDate) {
     });
 }
 function editGoal(id) {
-  var s = S(), g = id ? s.goals.filter(function (x) { return x.id === id; })[0] : { title: '', area: 'Work', due: '2027-12-31', steps: [] };
-  sheet('<h2>' + (id ? 'Edit goal' : 'New goal') + '</h2><div class="field"><label>Goal</label><input name="title" value="' + esc(g.title) + '" required></div>' +
+  var s = S(), g = id ? s.goals.filter(function (x) { return x.id === id; })[0] : { title: '', area: 'Work', due: '2027-12-31', steps: [], result: { label: '', unit: '', start: 0, target: 0, log: [] }, inputs: [] };
+  var r = g.result || { label: '', unit: '', start: 0, target: 0 };
+  var insTxt = (g.inputs || []).map(function (x) { return x.name + ', ' + x.target + (x.unit ? ', ' + x.unit : ''); }).join('\n');
+  sheet('<h2>' + (id ? 'Edit goal' : 'New goal') + '</h2><div class="field"><label>Goal — the result, with a number and a date</label><input name="title" value="' + esc(g.title) + '" required></div>' +
     '<div class="two"><div class="field"><label>Area</label><select name="area">' + WHEEL.map(function (k) { return '<option' + (k === g.area ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></div><div class="field"><label>By</label><input type="date" name="due" value="' + esc(g.due || '') + '"></div></div>' +
-    (id ? '<div class="field"><label>Steps (one per line)</label><textarea name="steps">' + esc(g.steps.map(function (x) { return x.t; }).join('\n')) + '</textarea></div>' : '<div class="field"><label>Steps (one per line)</label><textarea name="steps"></textarea></div>') +
-    '<div class="row"><button class="btn" value="save">Save</button>' + (id ? '<button class="btn ghost" value="del" style="color:#e66">Delete goal</button>' : '') + '<button type="button" class="btn ghost" data-close>Cancel</button></div>',
+    '<div class="field"><label>What you measure (result)</label><input name="rlabel" value="' + esc(r.label) + '" placeholder="e.g. Monthly profit"></div>' +
+    '<div class="two"><div class="field"><label>Unit</label><select name="runit">' + [['', 'number'], ['£', '£'], ['h', 'hours'], ['%', '%'], ['kg', 'kg'], ['km', 'km']].map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === (r.unit || '') ? ' selected' : '') + '>' + u[1] + '</option>'; }).join('') + '</select></div><div class="field"><label>Target</label><input type="number" step="any" name="rtarget" value="' + esc(r.target || '') + '"></div></div>' +
+    '<div class="field"><label>Starting point</label><input type="number" step="any" name="rstart" value="' + esc(r.start || 0) + '"></div>' +
+    '<div class="field"><label>Weekly inputs — one per line: name, weekly target, unit (h optional)</label><textarea name="inputs" placeholder="Offers sent, 3\nBusiness building, 6, h">' + esc(insTxt) + '</textarea></div>' +
+    '<div class="field"><label>Milestones (one per line)</label><textarea name="steps">' + esc(g.steps.map(function (x) { return x.t; }).join('\n')) + '</textarea></div>' +
+    '<div class="row" style="flex-wrap:wrap"><button class="btn" value="save">Save</button>' + (id ? '<button class="btn ghost" value="del" style="color:#e66">Delete goal</button>' : '') + '<button type="button" class="btn ghost" data-close>Cancel</button></div>',
     function (o, sub) {
       var s2 = Object.assign({}, S()), goals = s2.goals.slice();
-      if (sub === 'del') goals = goals.filter(function (x) { return x.id !== id; });
+      if (sub === 'del') { goals = goals.filter(function (x) { return x.id !== id; }); UI.goal = null; }
       else {
         var lines = (o.steps || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
         var old = g.steps || [], steps = lines.map(function (t) { var ex = old.filter(function (x) { return x.t === t; })[0]; return ex || { id: uid(), t: t, done: false }; });
-        var ng = Object.assign({}, g, { id: id || uid(), title: o.title, area: o.area, due: o.due, steps: steps });
+        var oldIn = g.inputs || [], inputs = (o.inputs || '').split('\n').map(function (l) { return l.split(',').map(function (x) { return x.trim(); }); }).filter(function (a) { return a[0]; }).map(function (a) {
+          var ex = oldIn.filter(function (x) { return x.name.toLowerCase() === a[0].toLowerCase(); })[0];
+          return Object.assign({}, ex || { id: uid() }, { name: a[0], target: +a[1] || 1, unit: a[2] === 'h' || a[2] === 'hours' ? 'h' : (a[2] || '') });
+        });
+        var res = o.rlabel ? Object.assign({}, g.result || { log: [] }, { label: o.rlabel, unit: o.runit || '', target: +o.rtarget || 0, start: +o.rstart || 0 }) : null;
+        var ng = Object.assign({}, g, { id: id || uid(), title: o.title, area: o.area, due: o.due, steps: steps, inputs: inputs });
+        if (res) ng.result = res; else delete ng.result;
         if (id) goals = goals.map(function (x) { return x.id === id ? ng : x; }); else goals.push(ng);
       }
       s2.goals = goals; saveS(s2); render();
@@ -698,7 +788,7 @@ function reviewText() {
   L.push('My 2027 planner snapshot (' + fmtDate(ymd(t)) + ')');
   L.push('Word of the year: ' + (s.word || 'not set') + (s.wordWhy ? ' — ' + s.wordWhy : ''));
   L.push('Life wheel: ' + WHEEL.map(function (k) { return k + ' ' + (s.wheel[k] || 0); }).join(', '));
-  L.push('Goals:'); s.goals.forEach(function (g) { var d = g.steps.filter(function (x) { return x.done; }).length; L.push('- ' + g.title + ' (' + d + '/' + g.steps.length + ' steps' + (g.due ? ', by ' + g.due : '') + ')'); g.steps.forEach(function (x) { L.push('   [' + (x.done ? 'x' : ' ') + '] ' + x.t); }); });
+  L.push('Goals:'); s.goals.forEach(function (g) { var d = g.steps.filter(function (x) { return x.done; }).length, pc = goalPace(g); L.push('- ' + g.title + ' (' + d + '/' + g.steps.length + ' milestones' + (g.due ? ', by ' + g.due : '') + ')' + (g.result ? ' — ' + g.result.label + ': ' + fmtVal(pc.cur, g.result.unit) + ' of ' + fmtVal(g.result.target, g.result.unit) + ', ' + pc.status : '')); (g.inputs || []).forEach(function (x) { L.push('   input ' + x.name + ' this week: ' + inputWeek(g, x, mondayOf(today())) + ' / ' + x.target); }); g.steps.forEach(function (x) { L.push('   [' + (x.done ? 'x' : ' ') + '] ' + x.t); }); });
   L.push('This week so far:');
   for (var i = 0; i < 7; i++) {
     var d = addDays(m, i); if (d > t) break; var ds = ymd(d), dd = dayDoc(ds);
@@ -746,6 +836,10 @@ var ACT = {
   editword: editWord,
   wheel: function (el) { var s = Object.assign({}, S()); s.wheel = Object.assign({}, s.wheel); s.wheel[el.dataset.k] = +el.dataset.v; saveS(s); render(); },
   addgoal: function () { editGoal(null); },
+  opengoal: function (el) { UI.goal = el.dataset.id; render(); window.scrollTo(0, 0); },
+  closegoal: function () { UI.goal = null; render(); },
+  ginput: function (el) { var ds = ymd(today()), id = el.dataset.i, v = +el.dataset.v; patchDay(ds, function (d) { d.gi = Object.assign({}, d.gi); d.gi[id] = (+d.gi[id] || 0) + v; }); render(); },
+  delresult: function (el) { var s = Object.assign({}, S()); s.goals = s.goals.map(function (g) { if (g.id !== el.dataset.g || !g.result) return g; return Object.assign({}, g, { result: Object.assign({}, g.result, { log: (g.result.log || []).filter(function (l) { return l.d !== el.dataset.d; }) }) }); }); saveS(s); render(); },
   editgoal: function (el) { editGoal(el.dataset.id); },
   step: function (el) { var s = Object.assign({}, S()); s.goals = s.goals.map(function (g) { if (g.id !== el.dataset.g) return g; return Object.assign({}, g, { steps: g.steps.map(function (x) { return x.id === el.dataset.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); }); saveS(s); render(); },
   resetstreak: function (el) { if (!confirm('Reset this streak to day 0?')) return; var s = Object.assign({}, S()); s.streaks = s.streaks.map(function (x) { if (x.id !== el.dataset.id) return x; var n = Math.round((today() - parseYmd(x.since)) / 864e5); return Object.assign({}, x, { since: ymd(today()), best: Math.max(x.best || 0, n) }); }); saveS(s); render(); },
@@ -771,6 +865,7 @@ var FORMS = {
     toast('Added · ' + describeEv(e)); render();
   },
   todo: function (v) { var s = Object.assign({}, S()); s.todos = [{ id: uid(), t: v, done: false, created: Date.now() }].concat(s.todos || []); saveS(s); render(); },
+  gresult: function (v, f) { var n = parseFloat(v); if (!isFinite(n)) { toast('Type a number'); return false; } var ds = ymd(today()), s = Object.assign({}, S()); s.goals = s.goals.map(function (g) { if (g.id !== f.dataset.g || !g.result) return g; var log = (g.result.log || []).filter(function (l) { return l.d !== ds; }).concat([{ d: ds, v: n }]); return Object.assign({}, g, { result: Object.assign({}, g.result, { log: log }) }); }); saveS(s); toast('Saved'); render(); },
   step: function (v, f) { var gid = f.dataset.g, s = Object.assign({}, S()); s.goals = s.goals.map(function (g) { return g.id === gid ? Object.assign({}, g, { steps: g.steps.concat([{ id: uid(), t: v, done: false }]) }) : g; }); saveS(s); render(); },
   streak: function (v) { var s = Object.assign({}, S()); s.streaks = (s.streaks || []).concat([{ id: uid(), name: v, since: ymd(today()) }]); saveS(s); render(); },
   habit: function (v) { var s = Object.assign({}, S()); s.habits = s.habits.concat([{ id: uid(), name: v, days: [0, 1, 2, 3, 4, 5, 6] }]); saveS(s); render(); }
