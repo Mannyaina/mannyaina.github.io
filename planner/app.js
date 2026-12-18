@@ -804,14 +804,14 @@ function loginScreen(msg) {
   applyTheme('ember');
   $('#app').innerHTML = '<div class="login"><div class="box"><span class="mark" style="width:44px;height:44px;border-radius:13px">' + I.spark + '</span><h1>Measure</h1><p class="mute">Your day, your week and your year — on every device.</p>' +
     '<form id="lf"><div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email" placeholder="you@email.com"></div><button class="btn" style="width:100%;justify-content:center;padding:12px">Email me a sign-in code</button></form>' +
-    '<form id="cf" class="hidden" style="margin-top:14px"><div class="field"><label>Code from the email</label><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></div><button class="btn" style="width:100%;justify-content:center;padding:12px">Sign in</button><p class="small dim">Or just tap the link in the email.</p></form>' +
+    '<form id="cf" class="hidden" style="margin-top:14px"><div class="field"><label>Code (if your email shows one)</label><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></div><button class="btn" style="width:100%;justify-content:center;padding:12px">Sign in</button></form>' +
     '<p class="small mute" id="lmsg">' + (msg || 'Use the same email as your training app.') + '</p></div></div>';
   var email = '';
   $('#lf').addEventListener('submit', function (e) {
     e.preventDefault(); email = e.target.email.value.trim().toLowerCase(); $('#lmsg').textContent = 'Sending…';
     sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
       if (r.error) { $('#lmsg').textContent = r.error.message.indexOf('Signups') >= 0 ? 'That email isn’t set up — use your training app email.' : r.error.message; return; }
-      $('#lmsg').textContent = 'Check ' + email + ' for your code.'; $('#cf').classList.remove('hidden');
+      $('#lmsg').textContent = 'Sent. Open the email from Supabase Auth and tap the sign-in link — or type the code here if the email shows one. Check spam if it isn’t there.'; $('#cf').classList.remove('hidden');
     });
   });
   $('#cf').addEventListener('submit', function (e) {
