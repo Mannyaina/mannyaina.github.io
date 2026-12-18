@@ -605,7 +605,7 @@ function rMe() {
   var s = S(), tg = s.targets;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   var h = '<div class="grid">';
-  if (!standalone) h += '<section class="card s12" style="border-color:var(--ac)"><div class="lbl">' + ic('spark') + 'Put it on your devices</div><div class="small"><b>iPhone & iPad:</b> open this page in Safari → Share → <b>Add to Home Screen</b>. <b>Mac:</b> Safari → File → <b>Add to Dock</b>. Sign in once on each; everything syncs.</div></section>';
+  if (!standalone) h += '<section class="card s12" style="border-color:var(--ac)"><div class="lbl">' + ic('spark') + 'Put it on your devices</div><div class="small"><b>iPhone & iPad:</b> open this page in Safari → Share → <b>Add to Home Screen</b>. <b>Mac:</b> Safari → File → <b>Add to Dock</b>. Set a password in Account below first, then sign in once on each; everything syncs.</div></section>';
   h += '<section class="card s6"><div class="lbl">' + ic('grid') + 'Any colour you like</div><div class="themes">' +
     Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="' + (s.theme === k ? 'on' : '') + '" data-act="theme" data-v="' + k + '" style="background:' + t.card + ';color:' + t.text + '"><div class="sw"><i style="background:' + t.ac + '"></i><i style="background:' + t.ac2 + '"></i><i style="background:' + t.bg + ';border:1px solid ' + t.line + '"></i></div>' + t.n + '</button>'; }).join('') + '</div></section>';
   h += '<section class="card s6"><div class="lbl">' + ic('target') + 'Daily targets</div><form data-form="targets"><div class="two">' +
@@ -637,6 +637,7 @@ function rMe() {
     '<div class="item"><span class="t"><b>515</b><div class="small dim">' + (EXT.hErr ? 'Couldn’t reach it' : n515 + ' open to-dos for you · bills show on the day they’re due') + '</div></span><span class="tag ' + (EXT.hErr ? '' : 'g') + '">' + (EXT.hErr ? 'off' : 'on') + '</span></div>' +
     '<div class="small dim" style="margin-top:8px">Your sleep, water, mood and move logs sit in the same account, so the training app can use them too.</div></section>';
   h += '<section class="card s6"><div class="lbl">' + ic('me') + 'Account</div><div class="small mute">Signed in as ' + esc(USER && USER.email) + '</div>' +
+    '<form data-form="password" style="margin-top:12px"><input type="email" name="u" value="' + esc(USER && USER.email) + '" autocomplete="username" style="display:none"><div class="field"><label>' + (pwSet() ? 'Change your password' : 'Set a password — so the Home Screen app and other devices can sign in') + '</label><input type="password" name="pw" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><button class="btn sm">Save password</button></form>' +
     '<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn ghost" data-act="copyreview">Copy weekly review</button><button class="btn ghost" data-act="export">Download backup</button><button class="btn ghost" data-act="refresh">Sync now</button><button class="btn ghost" data-act="signout">Sign out</button></div></section>';
   return h + '</div>';
 }
@@ -691,6 +692,7 @@ function editWord() {
     function (o) { saveS(Object.assign({}, S(), { word: o.word.trim(), wordWhy: o.why.trim() })); render(); });
 }
 
+function pwSet() { try { return !!localStorage.getItem(LS + 'pwset'); } catch (e) { return false; } }
 function reviewText() {
   var s = S(), t = today(), m = mondayOf(t), L = [];
   L.push('My 2027 planner snapshot (' + fmtDate(ymd(t)) + ')');
@@ -780,6 +782,13 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f.dataset || !f.dataset.form) return; e.preventDefault();
+  if (f.dataset.form === 'password') {
+    var pw = f.pw.value; if (pw.length < 8) { toast('Use at least 8 characters'); return; }
+    sb.auth.updateUser({ password: pw }).then(function (r) {
+      if (r.error) { toast(r.error.message); return; }
+      try { localStorage.setItem(LS + 'pwset', '1'); } catch (e) {} f.pw.value = ''; toast('Password saved — use it to sign in anywhere'); render();
+    }); return;
+  }
   if (f.dataset.form === 'targets') {
     var fd = new FormData(f), s = Object.assign({}, S());
     s.name = (fd.get('name') || 'Manny').trim(); s.targets = { water: +fd.get('water') || 8, sleep: +fd.get('sleep') || 8, move: +fd.get('move') || 30, read: +fd.get('read') || 20 };
@@ -803,20 +812,25 @@ document.addEventListener('input', function (e) {
 function loginScreen(msg) {
   applyTheme('ember');
   $('#app').innerHTML = '<div class="login"><div class="box"><span class="mark" style="width:44px;height:44px;border-radius:13px">' + I.spark + '</span><h1>Measure</h1><p class="mute">Your day, your week and your year — on every device.</p>' +
-    '<form id="lf"><div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email" placeholder="you@email.com"></div><button class="btn" style="width:100%;justify-content:center;padding:12px">Email me a sign-in code</button></form>' +
-    '<form id="cf" class="hidden" style="margin-top:14px"><div class="field"><label>Code (if your email shows one)</label><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></div><button class="btn" style="width:100%;justify-content:center;padding:12px">Sign in</button></form>' +
-    '<p class="small mute" id="lmsg">' + (msg || 'Use the same email as your training app.') + '</p></div></div>';
-  var email = '';
-  $('#lf').addEventListener('submit', function (e) {
-    e.preventDefault(); email = e.target.email.value.trim().toLowerCase(); $('#lmsg').textContent = 'Sending…';
-    sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
-      if (r.error) { $('#lmsg').textContent = r.error.message.indexOf('Signups') >= 0 ? 'That email isn’t set up — use your training app email.' : r.error.message; return; }
-      $('#lmsg').textContent = 'Sent. Open the email from Supabase Auth and tap the sign-in link — or type the code here if the email shows one. Check spam if it isn’t there.'; $('#cf').classList.remove('hidden');
+    '<form id="pf"><div class="field"><label>Email</label><input type="email" name="email" required autocomplete="username" placeholder="you@email.com"></div>' +
+    '<div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>' +
+    '<button class="btn" style="width:100%;justify-content:center;padding:12px">Sign in</button></form>' +
+    '<p class="small mute" id="lmsg">' + (msg || '') + '</p>' +
+    '<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:16px"><p class="small mute" style="margin-top:0"><b style="color:var(--text)">First time, or forgot your password?</b> Get a sign-in link by email. Open it, then set a password in <b>Me</b>.</p>' +
+    '<button class="btn ghost" id="linkbtn" style="width:100%;justify-content:center">Email me a sign-in link</button></div></div></div>';
+  $('#pf').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target; $('#lmsg').textContent = 'Signing in…';
+    sb.auth.signInWithPassword({ email: f.email.value.trim().toLowerCase(), password: f.password.value }).then(function (r) {
+      if (r.error) $('#lmsg').textContent = /invalid/i.test(r.error.message) ? 'Email or password not right. No password yet? Use the sign-in link below first.' : r.error.message;
     });
   });
-  $('#cf').addEventListener('submit', function (e) {
-    e.preventDefault(); var code = e.target.code.value.replace(/\s/g, '');
-    sb.auth.verifyOtp({ email: email, token: code, type: 'email' }).then(function (r) { if (r.error) $('#lmsg').textContent = 'That code didn’t work — try again or resend.'; });
+  $('#linkbtn').addEventListener('click', function () {
+    var em = $('#pf').email.value.trim().toLowerCase();
+    if (!em) { $('#lmsg').textContent = 'Type your email above first.'; $('#pf').email.focus(); return; }
+    $('#lmsg').textContent = 'Sending…';
+    sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
+      $('#lmsg').textContent = r.error ? r.error.message : 'Sent. Open the email from Supabase Auth on this device and tap Sign in (check spam if it isn’t there).';
+    });
   });
 }
 var booted = false;
