@@ -269,6 +269,20 @@ header.pv3 #asbtn{background:none;border:0;padding:0 2px;gap:9px;font-size:15px}
 .pfoot.pbarx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.08)}.pfoot.pbarx>span{flex:1;display:flex;flex-direction:column}.pfoot.pbarx b{font:800 17px Archivo,Inter,sans-serif}.pfoot.pbarx small{font-size:12px;color:var(--mute)}
 .pbtn{flex:1;height:52px;border:0;border-radius:16px;font:700 15.5px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .pbtn.o{flex:2;background:var(--out);color:#fff;box-shadow:0 8px 20px rgba(255,90,31,.3)}.pbtn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}.pfoot.pbarx .pbtn{flex:none;padding:0 26px}
+.pkwrap{position:relative}
+.pkwrap.done .pkit li .pk{opacity:.55}
+.stamp{position:absolute;right:16px;top:50%;margin-top:-30px;border:3px solid var(--in);color:var(--in);border-radius:14px;padding:8px 14px;font:800 19px Archivo,Inter,sans-serif;letter-spacing:.06em;background:color-mix(in srgb,var(--card) 82%,transparent);transform:rotate(-8deg);pointer-events:none;text-align:center;line-height:1.1}
+.stamp small{display:block;font:700 10px Inter,sans-serif;letter-spacing:.08em;margin-top:3px}
+.pkwrap.anim .stamp{opacity:0;animation:slam .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(.75s - var(--off))}
+.pkwrap.anim .pkit{animation:thud .25s ease forwards;animation-delay:calc(1.05s - var(--off))}
+.pkwrap.anim .pkit li .pk{animation:dimk .4s ease both;animation-delay:calc(var(--i)*.12s - var(--off))}
+.pkwrap .sring{position:absolute;right:60px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid var(--in);opacity:0;pointer-events:none}
+.pkwrap.anim .sring{animation:sring .6s ease-out forwards;animation-delay:calc(1.05s - var(--off))}
+@keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-20deg)}70%{opacity:1;transform:scale(.92) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes thud{0%,100%{transform:translateY(0)}40%{transform:translateY(3px)}}
+@keyframes sring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(8)}}
+@keyframes dimk{from{opacity:1}to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.pkwrap.anim .stamp{animation:none;opacity:1}.pkwrap.anim .pkit,.pkwrap.anim .sring{animation:none}}
 .pdel{border:0;background:none;color:var(--rep);font:600 14px Inter,sans-serif;padding:12px;cursor:pointer}
 .packhd{background:var(--hero);color:#f6f4ef;border-radius:26px;padding:14px 18px 18px;display:grid;gap:4px}
 .packhd .pbk{color:#ff8a5c}.packhd small{color:var(--hmute);font-size:13px}.packhd h2{font:800 26px/1.1 Archivo,Inter,sans-serif;margin:0}
@@ -440,7 +454,7 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v42</small></div>
+ <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v43</small></div>
 </section>
 <section id="pgprod" hidden></section>
 </main>
@@ -518,7 +532,7 @@ function prodState(p){
   else st = 'Confirmed';
   return {kit, outWith, st, packed: outWith.length, total: kit.length, back: kit.length - outWith.length};
 }
-const ST_STYLE = {Draft:['#f3ebe1','var(--mute)'], Confirmed:['var(--inbg)','var(--in)'], Packing:['var(--outbg)','var(--out)'], Out:['var(--out)','#fff'], Returning:['var(--outbg)','var(--out)'], Returned:['var(--soft)','var(--mute)']};
+const ST_STYLE = {Draft:['#f3ebe1','var(--mute)'], Confirmed:['var(--inbg)','var(--in)'], Packing:['var(--outbg)','var(--out)'], Out:['var(--out)','#fff'], Returning:['var(--outbg)','var(--out)'], Returned:['var(--soft)','var(--mute)'], Completed:['var(--inbg)','var(--in)']};
 const stPill = st => `<span class="ppill" style="background:${ST_STYLE[st][0]};color:${ST_STYLE[st][1]}">${st==='Out'?'● ':''}${st.toUpperCase()}</span>`;
 function clashFor(itemId, p){
   const w = winOf(p); if (!w) return null;
@@ -573,6 +587,17 @@ const PICO = {
   search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'
 };
 const STAGES = ['Draft','Confirmed','Packing','Out','Returned'];
+function stampWrap(p, s, rows){
+  if (s.st !== 'Returned') return `<ul class="card pkit">${rows}</ul>`;
+  const k = 'stamp_' + p.id; let t0 = +ls(k);
+  if (!t0) { t0 = Date.now(); ls(k, String(t0)); }
+  const off = Date.now() - t0, anim = off < 1800;
+  if (anim && off < 900) setTimeout(() => { beep(true); }, Math.max(0, 1050 - off));
+  const lastIn = recent.find(e => e.action === 'In' && e.job === p.title), d = pdt(lastIn && lastIn.at) || new Date();
+  const ds = d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}).toUpperCase();
+  let i = 0; const r2 = rows.replace(/<li /g, () => `<li style="--i:${i++}" `);
+  return `<div class="pkwrap done${anim ? ' anim' : ''}" style="--off:${anim ? off : 0}ms"><ul class="card pkit">${r2}</ul><span class="sring"></span><div class="stamp">ALL BACK ✓<small>${esc(ds)}</small></div></div>`;
+}
 function renderProdView(p){
   const s = prodState(p), stIdx = STAGES.indexOf(s.st === 'Returning' ? 'Out' : s.st);
   const rows = s.kit.slice().sort((a,b) => a.id.localeCompare(b.id)).map(i => {
@@ -584,7 +609,7 @@ function renderProdView(p){
     return `<li data-id="${esc(i.id)}"><span class="ico2" style="--cc:${CC[i.cat]||'#9a8a7c'}">${cicon2(i.cat)}</span><span class="pk"><b>${esc(i.name)}</b><small class="${cls}">${cls==='good'?'✓ ':cls==='bad'||cls==='warn'?'⚠ ':''}${esc(sub)}${i.with ? ' · + ' + esc(i.with) : ''}</small></span></li>`; }).join('');
   const main = s.st === 'Out' || s.st === 'Returning' ? `<button type="button" class="pbtn o" data-pact="return">${PICO.scan}Scan back in</button>`
     : s.st === 'Returned' ? '' : s.total ? `<button type="button" class="pbtn o" data-pact="pack">${PICO.scan}${s.packed ? 'Carry on packing' : 'Start packing'}</button>` : '';
-  $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="list">${PICO.back}Productions</button>${stPill(s.st)}</div>
+  $('#pgprod').innerHTML = `<div class="pnav"><button type="button" class="pbk" data-pact="list">${PICO.back}Productions</button>${stPill(s.st==='Returned'?'Completed':s.st)}</div>
     <div class="pref">${esc(p.id)}${p.type ? ' · ' + esc(p.type) : ''}${p.teams ? ' · ' + esc(p.teams) : ''}</div>
     <h2 class="ptitle">${esc(p.title)}</h2>
     <div class="pipe">${STAGES.map((n,i) => `<span class="${i <= stIdx ? 'on' : ''}${i === stIdx ? ' cur' : ''}"><i></i>${n}</span>`).join('')}</div>
@@ -597,7 +622,7 @@ function renderProdView(p){
     </div>
     ${p.notes ? `<div class="lbl"><span>Notes for crew</span></div><div class="card pnotes">${esc(p.notes)}</div>` : ''}
     <div class="lbl"><span>Kit · ${s.total} item${s.total===1?'':'s'}</span>${isOwner() ? '<button type="button" data-pact="edit">Edit</button>' : ''}</div>
-    ${s.total ? `<ul class="card pkit">${rows}</ul>` : '<div class="estate"><span class="ei o">'+PICO.cal+'</span><span><b>No kit picked yet</b><small>'+(isOwner()?'Tap Edit to pick the kit.':'The lead will add the kit.')+'</small></span></div>'}
+    ${s.total ? stampWrap(p, s, rows) : '<div class="estate"><span class="ei o">'+PICO.cal+'</span><span><b>No kit picked yet</b><small>'+(isOwner()?'Tap Edit to pick the kit.':'The lead will add the kit.')+'</small></span></div>'}
     <div class="pfoot"><button type="button" class="pbtn s" data-pact="share">Share</button>${main}</div>
     ${isOwner() ? '<button type="button" class="pdel" data-pact="del">Delete this production</button>' : ''}`;
 }
