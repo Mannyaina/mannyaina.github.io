@@ -140,6 +140,57 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .jfield input[type=text]{flex:1;border:0;background:none;height:44px;padding:0;color:#f6f4ef;font-size:16px}.jfield input::placeholder{color:var(--hmute)}
 .jfield input:focus-visible{outline:0}
 .jfield button{flex:none;width:44px;height:44px;border:0;border-radius:13px;background:#ff5a1f;color:#fff;display:grid;place-items:center;cursor:pointer}
+.jfield button.ph{background:#4d372a}
+#hres{margin-top:8px;background:#1a100b;border:1px solid var(--hline);border-radius:18px;overflow:hidden;animation:hrin .18s ease}
+#hres button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--hline);background:none;color:#f6f4ef;padding:10px 14px;text-align:left;font:inherit;cursor:pointer}#hres button:last-child{border:0}
+#hres .ci{width:34px;height:34px;flex:none;border-radius:10px;background:#3a281e;display:grid;place-items:center;--ico:#f6f4ef;--icw:#1a100b}#hres .ci svg{width:20px;height:20px}
+#hres b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hres small{color:var(--hmute);font-size:12px}
+#hres .st{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px}
+#hres .st.In{background:#10301e;color:#3ccf7e}#hres .st.Out{background:#3a1d10;color:#ff8a5c}#hres .st.Repair{background:#3a1414;color:#ff6b6b}
+#hres .scanit{background:#ff5a1f22}#hres .scanit b{color:#ff8a5c}#hres .none{padding:14px;color:var(--hmute);font-size:13.5px}
+@keyframes hrin{from{opacity:0;transform:translateY(-4px)}}
+.jobrow{display:flex;align-items:center;gap:8px;margin-top:10px}.jobrow span{font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hmute)}
+.jobrow input{flex:1;height:38px;border-radius:12px;border:1px dashed var(--hline);background:rgba(255,255,255,.04);color:#f6f4ef;padding:0 12px;font-size:16px}.jobrow input:not(:placeholder-shown){border-style:solid;border-color:#ff5a1f;background:#ff5a1f1a;font-weight:600}.jobrow input::placeholder{color:var(--hmute)}
+.cstrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}.cstrip::-webkit-scrollbar{display:none}
+.ccard{flex:none;width:150px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.ccard .cb{width:38px;height:38px;border-radius:12px;background:var(--hero);color:#ff8a5c;display:grid;place-items:center;margin-bottom:4px}
+.ccard b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ccard small{font-size:12px;color:var(--mute)}
+.ccard .cs{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;margin-top:4px}.cs.In{background:var(--inbg);color:var(--in)}.cs.Out{background:var(--outbg);color:var(--out)}.cs.Part{background:#fff4d6;color:#a06c00}
+.ccard.add{border-style:dashed;justify-content:center;align-items:center;color:var(--out);font-weight:700;width:110px}
+#casedlg,#cedlg,#phdlg{max-height:86vh;overflow:auto;padding:18px}
+.cl{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cl li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}.cl li:last-child{border:0}.cl li[data-t]{cursor:pointer}
+.cl .ci{width:36px;height:36px;flex:none;border-radius:11px;background:var(--soft);display:grid;place-items:center;--ico:#1d140f;--icw:#fff}.cl .ci svg{width:20px;height:20px}
+@media(prefers-color-scheme:dark){.cl .ci{--ico:#0b0b0b;--icw:#f2f0ea;background:#3a3631}}
+.cl .pk2{flex:1;min-width:0}.cl b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cl small{font-size:12.5px;color:var(--mute)}
+.cl .tg{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px}.tg.In{background:var(--inbg);color:var(--in)}.tg.Out{background:var(--outbg);color:var(--out)}.tg.Repair{background:var(--repbg);color:var(--rep)}
+.ck{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;transition:transform .15s}.ck.on{background:var(--in);border-color:var(--in);transform:scale(1.08)}
+.cprog{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:12px 0 4px}.cprog i{display:block;height:100%;background:var(--in);transition:width .3s}
+.cmiss{background:var(--repbg);color:var(--rep);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:10px}
+.cbtn{width:100%;height:52px;border-radius:16px;border:0;font:700 15.5px Inter,sans-serif;margin-top:10px;cursor:pointer}.cbtn.o{background:var(--out);color:#fff}.cbtn.s{background:var(--soft);color:var(--ink)}.cbtn.g{background:var(--in);color:#fff}
+.cname{width:100%;height:46px;margin-top:10px}
+.phimg{width:100%;aspect-ratio:4/3;border-radius:18px;background:var(--soft);overflow:hidden;position:relative;margin-top:10px}.phimg img{width:100%;height:100%;object-fit:cover;display:block}
+.phimg .sweep{position:absolute;left:0;right:0;height:3px;top:0;background:#ff5a1f;box-shadow:0 0 18px #ff5a1f;animation:phs 1.1s ease-in-out infinite}
+@keyframes phs{50%{top:calc(100% - 3px)}}
+.sug{border:1.5px solid var(--line)!important;border-radius:16px;margin-top:8px;animation:hrin .3s ease both}.sug.top{border-color:var(--out)!important}
+.conf{height:5px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:5px}.conf i{display:block;height:100%;background:var(--out)}
+#pgmore{padding-bottom:20px}
+.mcard{display:flex;align-items:center;gap:14px;background:var(--hero);color:#f6f4ef;border-radius:24px;padding:16px;margin-bottom:6px}
+.mcard .av{width:52px;height:52px;border-radius:50%;background:#ff5a1f;color:#fff;display:grid;place-items:center;font:800 22px Archivo,Inter,sans-serif;flex:none}
+.mcard b{display:block;font:800 19px Archivo,Inter,sans-serif}.mcard small{color:var(--hmute);font-size:13px}
+.mcard button{margin-left:auto;border:1px solid var(--hline);background:rgba(255,255,255,.06);color:#f6f4ef;border-radius:14px;height:38px;padding:0 14px;font:700 13px Inter,sans-serif;cursor:pointer}
+.mgrp{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.mgrp>li>button,.mgrp>li>.mrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.mgrp>li:last-child>button,.mgrp>li:last-child>.mrow{border-bottom:0}
+.mi{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;color:#fff}.mi svg{width:19px;height:19px}
+.mt{flex:1;min-width:0}.mt b{display:block;font-size:15px;font-weight:600}.mt small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv{flex:none;color:var(--mute);font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px}
+.mseg{display:flex;background:var(--soft);border-radius:12px;padding:3px;flex:none}.mseg button{border:0;background:none;border-radius:9px;padding:6px 10px;font:700 12.5px Inter,sans-serif;color:var(--mute);cursor:pointer}.mseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.msw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none;border:0;cursor:pointer;transition:background .2s}.msw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.msw[aria-checked=true]{background:var(--in)}.msw[aria-checked=true]:after{transform:translateX(20px)}
+.msoon{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--out);background:var(--outbg);padding:3px 7px;border-radius:7px}
+.mfoot{text-align:center;color:var(--mute);font-size:12px;margin-top:16px}.mfoot #verlbl{display:inline-block;padding:8px 14px;-webkit-user-select:none;user-select:none}
+.mdl ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.mdl li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}.mdl li.on{border-color:var(--out)}
+.mdl .mi{width:40px;height:40px}.mdl p{margin:8px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
 .jchips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .jchips button{border:1px solid var(--hline);background:rgba(255,255,255,.05);color:#efe9e1;border-radius:20px;padding:7px 13px;font:600 13.5px Inter,sans-serif;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jchips button[aria-pressed=true]{background:#ff5a1f;border-color:#ff5a1f;color:#fff}
@@ -416,7 +467,9 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
 <section id="hero" hidden>
  <small id="hdate"></small>
  <h2>What's on <span>today</span>?</h2>
- <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="text" id="job" placeholder="Sunday service, rehearsal, event…" autocomplete="off" aria-label="Job or client"><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
+ <div class="jfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="hq" placeholder="Search kit, or scan a code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search your kit or type a code"><button type="button" id="photobtn" class="ph" aria-label="Find an item by photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M15 16l2 2"/></svg></button><button type="button" id="jobscan" aria-label="Scan for this job"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button></div>
+ <div id="hres" hidden></div>
+ <div class="jobrow"><span>Job</span><input type="text" id="job" placeholder="Name this job…" autocomplete="off" aria-label="Job or client"></div>
  <div class="jchips" id="jchips"></div>
  <div class="hfoot"><span class="ml"><i></i><span id="modelbl">Auto mode</span> · <button type="button" id="modetog">Change</button></span><button type="button" id="typebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type an ID</button></div>
  <div id="modebox" hidden>
@@ -443,10 +496,12 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
   <button type="button" class="bt" id="blast"></button>
  </div>
  <div><div class="lbl"><span id="kitlbl">Your kit</span><button type="button" data-go="all">All gear ›</button></div><div class="kstrip" id="kstrip"></div></div>
+ <div id="cwrap"><div class="lbl"><span>Cases</span><span id="ccount" style="letter-spacing:0;text-transform:none;font-weight:600"></span></div><div class="cstrip" id="cstrip"></div></div>
  <div id="attwrap" hidden><div class="lbl"><span>Needs attention</span></div><ul id="attn" class="att2"></ul></div>
 </section>
 <section class="card" id="pglist" hidden>
  <button type="button" class="backbtn" id="backcat" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All gear</button>
+ <button type="button" class="backbtn" id="backmore" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</button>
  <h2 id="pgtitle">Out now</h2>
  <div id="scope"></div>
  <input type="text" id="search" placeholder="Search name or ID" autocomplete="off" style="height:44px;margin-bottom:10px">
@@ -454,11 +509,11 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <div id="stats" class="stats"></div>
  <div id="catgrid" hidden></div>
  <ul id="list"></ul>
- <div class="row2" id="signoutrow" hidden><button class="link" id="signout" type="button">Sign out</button><small id="verlbl" style="margin-left:auto;color:var(--mute);font-size:11.5px;padding:8px 0 8px 12px;-webkit-user-select:none;user-select:none">Tagged v43</small></div>
 </section>
 <section id="pgprod" hidden></section>
+<section id="pgmore" hidden></section>
 </main>
-<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-label="Home" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="tl">Home</span></button><button data-tab="prod" aria-label="Productions" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b class="nb" id="outbadge" hidden></b></span><span class="tl">Productions</span></button><button id="fab" type="button" aria-label="Scan with camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button data-tab="all" aria-label="All gear" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="tl">All gear</span></button><button data-tab="hist" aria-label="History" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tl">History</span></button></nav>
+<nav id="tabbar" hidden aria-label="Sections"><button data-tab="scan" aria-label="Home" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="tl">Home</span></button><button data-tab="prod" aria-label="Productions" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b class="nb" id="outbadge" hidden></b></span><span class="tl">Productions</span></button><button id="fab" type="button" aria-label="Scan with camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button data-tab="all" aria-label="All gear" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="tl">All gear</span></button><button data-tab="more" aria-label="More" aria-current="false"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="tl">More</span></button></nav>
 
 <dialog id="dlg">
  <div class="big" id="dlgname"></div><div class="meta" id="dlgsub"></div>
@@ -485,6 +540,10 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
  <label class="kit"><input type="checkbox" id="kitmode"><span>This is the shared kit phone<small>Asks who's scanning each time the app is opened. Leave off on your own phone.</small></span></label>
  <div class="sheet"><button class="btn" id="asclose" type="button">Done</button></div>
 </dialog>
+<dialog id="casedlg"></dialog>
+<dialog id="cedlg"></dialog>
+<dialog id="phdlg"></dialog>
+<input type="file" id="phfile" accept="image/*" capture="environment" hidden>
 <div id="cam" hidden>
  <div id="camview"><video id="camvid" playsinline muted autoplay></video></div>
  <div id="cammode"><button type="button" data-m="Auto">Auto</button><button type="button" data-m="Out">Out</button><button type="button" data-m="In">Back in</button></div>
@@ -763,7 +822,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'
 function actx(){ const A=window.AudioContext||window.webkitAudioContext; if(!A) return null; const a=actx.a||(actx.a=new A()); if(a.state==='suspended') a.resume(); return a; }
 ['touchstart','click'].forEach(ev=>document.addEventListener(ev,()=>{ try{ const a=actx(); if(a && !actx.u){ const b=a.createBuffer(1,1,22050), src=a.createBufferSource(); src.buffer=b; src.connect(a.destination); src.start(0); actx.u=1; } }catch(e){} },{passive:true}));
 function tone(a,f,t0,d,type,vol){ const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+0.02); }
-function beep(ok){ try{ const a=actx(); if(a){ const t=a.currentTime+0.01;
+function beep(ok){ try{ const a=ls('sound')==='0'?null:actx(); if(a){ const t=a.currentTime+0.01;
     if(ok){ tone(a,1046,t,0.13,'triangle',0.45); tone(a,1568,t+0.11,0.22,'triangle',0.45); }
     else { tone(a,220,t,0.18,'square',0.22); tone(a,196,t+0.22,0.26,'square',0.22); } } }catch(e){} haptic(ok?1:2); }
 function haptic(n){ const tick=()=>{ try{ const l=document.getElementById('hapl'); l && l.click(); }catch(e){} try{ navigator.vibrate && navigator.vibrate(35); }catch(e){} }; tick(); if(n>1) setTimeout(tick,140); }
@@ -788,12 +847,15 @@ const demoLog = [];
   seed.forEach(([id,a,j,b,t])=>demoLog.push({at:new Date(now+t*h).toISOString(),id,action:a,job:j,note:'Scanned by '+b}));
   demoLog.sort((x,y)=>x.at.localeCompare(y.at));
 })();
+const demoCases=[{id:'CASE-001',name:'Camera case A',items:['AS-CAM-001','AS-LEN-001','AS-LEN-003','AS-AUD-001']},{id:'CASE-002',name:'Battery bag',items:['AS-BAT-003','AS-BAT-004','AS-BAT-005','AS-BAT-006','AS-BAT-007']},{id:'CASE-003',name:'Cable crate',items:['AS-CBL-002','AS-CBL-003']}];
 function demoState(){ const s={}; demoLog.forEach(l=>{ s[l.id]={status:l.action,job:l.action==='In'&&s[l.id]?s[l.id].job:l.job,at:l.at,by:l.note.replace('Scanned by ','')}; });
-  return {ok:true,prods:JSON.parse(JSON.stringify(demoProds)),items:DEMO_CAT.map(([id,name,cat])=>Object.assign({id,name,cat},s[id]||{status:'In',job:'',at:'',by:''})),recent:demoLog.slice(-60).reverse()}; }
+  return {ok:true,prods:JSON.parse(JSON.stringify(demoProds)),items:DEMO_CAT.map(([id,name,cat])=>Object.assign({id,name,cat},s[id]||{status:'In',job:'',at:'',by:''})),recent:demoLog.slice(-60).reverse(),cases:JSON.parse(JSON.stringify(demoCases))}; }
 async function demoApi(p){ await new Promise(r=>setTimeout(r,250));
   if(p.action==='scan'){ const cur=demoState().items.find(i=>i.id===p.id); const a=p.mode; demoLog.push({at:p.at||new Date().toISOString(),id:p.id,action:a,job:a==='Out'?(p.job||'No job name'):(cur?.job||p.job||''),note:'Scanned by '+p.by}); return {ok:true}; }
   if(p.action==='add'){ DEMO_CAT.push([p.id,p.name,p.cat]); return {ok:true}; }
   if(p.action==='saveProd'){ const d=JSON.parse(p.data); d.kit=d.kit||[]; if(!d.id){ d.id='PRD-'+String(demoProds.length+1).padStart(4,'0'); demoProds.push(d);} else { const i=demoProds.findIndex(x=>x.id===d.id); demoProds[i]=d; } return {ok:true,id:d.id,prods:JSON.parse(JSON.stringify(demoProds))}; }
+  if(p.action==='saveCase'){ const d=JSON.parse(p.data); if(!d.id){ d.id='CASE-'+String(demoCases.length+1).padStart(3,'0'); demoCases.push(d);} else { const i=demoCases.findIndex(x=>x.id===d.id); demoCases[i]=d; } return {ok:true,id:d.id,cases:JSON.parse(JSON.stringify(demoCases))}; }
+  if(p.action==='delCase'){ const i=demoCases.findIndex(x=>x.id===p.id); if(i>=0) demoCases.splice(i,1); return {ok:true,cases:JSON.parse(JSON.stringify(demoCases))}; }
   if(p.action==='delProd'){ const i=demoProds.findIndex(x=>x.id===p.id); if(i>=0) demoProds.splice(i,1); return {ok:true,prods:JSON.parse(JSON.stringify(demoProds))}; }
   return demoState(); }
 
@@ -820,16 +882,17 @@ $('#go').onclick = async () => {
   try { const d = await api({action:'state'}); if (!d.ok) { $('#err').textContent = d.error==='pin' ? 'That PIN is wrong.' : 'Could not connect.'; ls('pin', null); return; } apply(d); start(); }
   catch (e) { $('#err').textContent = 'No connection. Try again with signal.'; }
 };
-$('#signout').onclick = () => { ls('pin', null); ls('myTeams', null); ls('cache', null); location.reload(); };
+document.addEventListener('click', e => { if (!e.target.closest('#signout')) return; ls('pin', null); ls('myTeams', null); ls('cache', null); location.reload(); });
 
 /* ---------- data ---------- */
 let lastSig = '';
 function apply(d){
-  const sig = JSON.stringify([d.items, d.recent, d.prods]); if (sig === lastSig && !queue.length) return; lastSig = sig;
+  const sig = JSON.stringify([d.items, d.recent, d.prods, d.cases]); if (sig === lastSig && !queue.length) return; lastSig = sig;
   gear = new Map(d.items.map(i => [i.id, i]));
   queue.forEach(q => { const it = gear.get(q.id); if (it) Object.assign(it, {status: q.mode, job: q.mode==='Out' ? (q.job || 'No job name') : (it.job || q.job), at: q.at, by: q.by}); });
   recent = d.recent || [];
   if (d.prods) { prods = d.prods; prodsOn = true; }
+  if (d.cases) cases = d.cases;
   if (d.teams) { myT = d.teams; ls('myTeams', JSON.stringify(d.teams)); }
   ls('cache', JSON.stringify(d));
   render();
@@ -872,7 +935,7 @@ window.addEventListener('online', flush);
 
 /* ---------- scanning ---------- */
 const scan = $('#scan');
-const typing = () => ['job','search','addname','addcat','pin','who','newname'].includes(document.activeElement?.id) || $('#dlg').open || $('#adddlg').open || $('#asdlg').open || !$('#cam').hidden;
+const typing = () => ['job','hq','search','addname','addcat','pin','who','newname'].includes(document.activeElement?.id) || $('#dlg').open || $('#casedlg').open || $('#cedlg').open || $('#phdlg').open || $('#adddlg').open || $('#asdlg').open || !$('#cam').hidden;
 function refocus(){}
 scan.addEventListener('keydown', e => { if (e.key==='Enter' || e.key==='Tab'){ e.preventDefault(); const v=scan.value.trim().toUpperCase().replace(/\s+/g,''); scan.value=''; if (v) handle(v); } });
 scan.addEventListener('blur', () => { setTimeout(() => { if (!scan.value && document.activeElement!==scan) { $('#typebox').hidden=true; $('#typebtn').hidden=false; } }, 200); });
@@ -895,6 +958,7 @@ function setMode(m){
 document.querySelectorAll('.modes button').forEach(b => b.onclick = () => { setMode(b.dataset.mode); document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
 $('#modetog').onclick = () => { const h=$('#modebox').hidden; $('#modebox').hidden=!h; $('#modetog').textContent = h ? 'Done' : 'Change'; };
 let tempMode=false;
+if (['Auto','Out','In'].includes(ls('defMode'))) setTimeout(()=>setMode(ls('defMode')),0);
 function scanFor(job, m){
   if(!who()){ openNames(); return; }
   if(job!=null){ $('#job').value=job; ls('job', job); }
@@ -911,6 +975,7 @@ function handle(id, fromCam){
   if (!fromCam && id===lastScan.id && now-lastScan.t<3000) return;
   lastScan = {id, t:now};
   if (!who()) { toast('Choose who is scanning first'); openNames(); return; }
+  const cs = caseOf(id); if (cs) { if (fromCam) closeCam(); beep(true); openCase(cs.id); return; }
   const it = gear.get(id);
   if (!it) { warn(id); return; }
   const action = mode==='Auto' ? (it.status==='In' ? 'Out' : 'In') : mode;
@@ -1019,6 +1084,208 @@ async function camLoop(){
 }
 
 
+
+/* ---------- search bar, cases, photo ID ---------- */
+let cases = [];
+try { const c = JSON.parse(ls('cache') || 'null'); if (c && c.cases) cases = c.cases; } catch (e) {}
+const caseOf = id => cases.find(c => c.id === String(id||'').toUpperCase());
+const casesOfItem = id => cases.filter(c => (c.items||[]).includes(id));
+function caseState(c){ const its=(c.items||[]).map(id=>gear.get(id)).filter(Boolean), out=its.filter(i=>i.status==='Out').length; return {its, out, st: !its.length ? 'In' : out===0 ? 'In' : out===its.length ? 'Out' : 'Part'}; }
+const CBOX='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>';
+function visCases(){ return cases.filter(c => isOwnerView() || (c.items||[]).some(id => gear.has(id))); }
+function renderCases(){
+  const vc = visCases(), w = $('#cwrap'); if (!w) return;
+  w.hidden = !vc.length && !isOwner();
+  $('#ccount').textContent = vc.length ? vc.length + ' case' + (vc.length===1?'':'s') : '';
+  $('#cstrip').innerHTML = vc.map(c => { const s = caseState(c); return `<button type="button" class="ccard" data-case="${esc(c.id)}"><span class="cb">${CBOX}</span><b>${esc(c.name)}</b><small>${esc(c.id)} · ${s.its.length} item${s.its.length===1?'':'s'}</small><span class="cs ${s.st}">${s.st==='Part' ? s.out+'/'+s.its.length+' out' : s.st}</span></button>`; }).join('') + (isOwner() ? '<button type="button" class="ccard add" data-newcase>+ New case</button>' : '');
+}
+let caseTick = new Set(), caseId = '';
+function openCase(id){ caseId = id; caseTick = new Set(); drawCase(); if (!$('#casedlg').open) $('#casedlg').showModal(); }
+function drawCase(){
+  const c = caseOf(caseId); if (!c) { $('#casedlg').close(); return; }
+  const s = caseState(c), ret = s.out > 0, job = $('#job').value.trim();
+  const outIts = s.its.filter(i => i.status === 'Out'), done = outIts.filter(i => caseTick.has(i.id)).length;
+  const rows = s.its.map(i => { const away = i.status !== 'In';
+    if (ret) return `<li ${i.status==='Out'?`data-t="${esc(i.id)}"`:''}><span class="ci">${cicon2(i.cat)}</span><span class="pk2"><b>${esc(i.name)}</b><small>${esc(i.id)}${i.status==='Out'&&i.job?' · '+esc(i.job):i.status==='In'?' · already in':''}</small></span>${i.status==='Out'?`<span class="ck${caseTick.has(i.id)?' on':''}">${caseTick.has(i.id)?'✓':''}</span>`:`<span class="tg ${i.status}">${i.status}</span>`}</li>`;
+    return `<li><span class="ci">${cicon2(i.cat)}</span><span class="pk2"><b>${esc(i.name)}</b><small>${esc(i.id)}${away&&i.job?' · '+esc(i.job):''}</small></span><span class="tg ${i.status}">${i.status}</span></li>`; }).join('');
+  const notYet = outIts.length - done;
+  $('#casedlg').innerHTML = `<div class="meta">${esc(c.id)} · Case</div><div class="big">${esc(c.name)}</div>
+  <div class="meta" style="margin-top:4px">${ret ? 'Coming back · tick what is inside' : 'Going out' + (job ? ' for <b style="color:var(--ink)">'+esc(job)+'</b>' : ' · name the job first')}</div>
+  ${ret ? `<div class="cprog"><i style="width:${outIts.length?done/outIts.length*100:0}%"></i></div><div class="meta" style="font-size:12.5px">${done} of ${outIts.length} ticked</div>` : ''}
+  <ul class="cl">${rows || '<li><small>No items in this case yet.</small></li>'}</ul>
+  ${ret && done && notYet ? `<div class="cmiss">${notYet} not ticked. ${notYet===1?'It stays':'They stay'} out on the job.</div>` : ''}
+  ${ret ? `<button type="button" class="cbtn s" data-cact="all">Everything's inside</button><button type="button" class="cbtn g" data-cact="in">Check ${done||''} back in</button>`
+        : `<button type="button" class="cbtn o" data-cact="out">Check out all ${s.its.filter(i=>i.status==='In').length}</button>`}
+  ${isOwner() ? '<button type="button" class="cbtn s" data-cact="edit">Edit case</button>' : ''}
+  <button type="button" class="cbtn s" data-cact="close">Close</button>`;
+}
+function sendMany(ids, action){
+  if (!ids.length) return 0; const at = new Date().toISOString(), job = $('#job').value.trim();
+  ids.forEach(id => { const it = gear.get(id); if (!it) return; const j = action==='Out' ? (job || 'No job name') : (it.job || job);
+    Object.assign(it, {status: action, job: j, at, by: who()}); recent.unshift({at, id, action, job: j, note: 'Scanned by '+who()});
+    queue.push({id, mode: action, job, by: who(), at}); });
+  lastScanAt = Date.now(); ls('queue', JSON.stringify(queue)); beep(true); render(); setSync('wait', 'Saving'); flush(); return ids.length;
+}
+$('#casedlg').addEventListener('click', e => {
+  if (e.target === $('#casedlg')) { $('#casedlg').close(); return; }
+  const li = e.target.closest('li[data-t]'); if (li) { const id = li.dataset.t; caseTick.has(id) ? caseTick.delete(id) : caseTick.add(id); haptic(1); drawCase(); return; }
+  const b = e.target.closest('[data-cact]'); if (!b) return; const a = b.dataset.cact, c = caseOf(caseId); if (!c) return; const s = caseState(c);
+  if (a === 'close') $('#casedlg').close();
+  else if (a === 'all') { s.its.filter(i => i.status === 'Out').forEach(i => caseTick.add(i.id)); beep(true); drawCase(); }
+  else if (a === 'in') { const ids = [...caseTick].filter(id => (gear.get(id)||{}).status === 'Out'); if (!ids.length) { toast('Tick what came back first'); return; } sendMany(ids, 'In'); const left = s.out - ids.length; toast(left ? `${ids.length} back in · ${left} still out` : `${c.name} all back ✓`); $('#casedlg').close(); }
+  else if (a === 'out') { if (!who()) { openNames(); return; } if (!$('#job').value.trim()) { toast('Name the job first'); $('#casedlg').close(); $('#job').focus(); return; }
+    const ids = s.its.filter(i => i.status === 'In').map(i => i.id), skip = s.its.length - ids.length; sendMany(ids, 'Out'); toast(`${c.name} out · ${ids.length} item${ids.length===1?'':'s'}` + (skip ? ` · ${skip} already away` : '')); $('#casedlg').close(); }
+  else if (a === 'edit') { $('#casedlg').close(); editCase(c.id); }
+});
+let ce = null;
+function editCase(id){ const c = id ? caseOf(id) : null; ce = {id: c ? c.id : '', name: c ? c.name : '', items: new Set(c ? c.items : []), q: ''}; drawCE(); $('#cedlg').showModal(); }
+function drawCE(){
+  const q = ce.q.toLowerCase(), all = [...gear.values()].filter(i => !q || (i.name+' '+i.id).toLowerCase().includes(q)).sort((a,b) => (ce.items.has(b.id)-ce.items.has(a.id)) || a.id.localeCompare(b.id)).slice(0, 80);
+  $('#cedlg').innerHTML = `<div class="big">${ce.id ? 'Edit case' : 'New case'}</div><div class="meta">Label the case, not every item. Scanning it shows what should be inside.</div>
+  <input type="text" class="cname" id="cename" placeholder="Case name, e.g. Drone bag" value="${esc(ce.name)}" autocomplete="off">
+  <input type="text" class="cname" id="ceq" placeholder="Search kit to add" value="${esc(ce.q)}" autocomplete="off">
+  <div class="meta" style="margin-top:10px">${ce.items.size} item${ce.items.size===1?'':'s'} inside</div>
+  <ul class="cl" id="celist">${all.map(i => { const other = casesOfItem(i.id).filter(c => c.id !== ce.id)[0]; return `<li data-t="${esc(i.id)}"><span class="ci">${cicon2(i.cat)}</span><span class="pk2"><b>${esc(i.name)}</b><small>${esc(i.id)}${other?' · also in '+esc(other.name):''}</small></span><span class="ck${ce.items.has(i.id)?' on':''}">${ce.items.has(i.id)?'✓':''}</span></li>`; }).join('')}</ul>
+  <button type="button" class="cbtn o" data-ce="save">${ce.id ? 'Save case' : 'Create case'}</button>
+  ${ce.id ? '<button type="button" class="cbtn s" data-ce="del" style="color:var(--rep)">Delete case</button>' : ''}
+  <button type="button" class="cbtn s" data-ce="close">Cancel</button>`;
+}
+$('#cedlg').addEventListener('input', e => { if (e.target.id === 'cename') ce.name = e.target.value; if (e.target.id === 'ceq') { ce.q = e.target.value; const pos = e.target.selectionStart; drawCE(); const q = $('#ceq'); q.focus(); q.setSelectionRange(pos, pos); } });
+$('#cedlg').addEventListener('click', async e => {
+  if (e.target === $('#cedlg')) { $('#cedlg').close(); return; }
+  const li = e.target.closest('li[data-t]'); if (li) { const id = li.dataset.t; ce.items.has(id) ? ce.items.delete(id) : ce.items.add(id); haptic(1); drawCE(); return; }
+  const b = e.target.closest('[data-ce]'); if (!b) return; const a = b.dataset.ce;
+  if (a === 'close') { $('#cedlg').close(); return; }
+  if (a === 'save') { const name = ($('#cename').value || '').trim(); if (!name) { toast('Give the case a name'); $('#cename').focus(); return; } if (!ce.items.size) { toast('Tick at least one item'); return; }
+    b.disabled = true; b.textContent = 'Saving…';
+    try { const d = await api({action: 'saveCase', data: JSON.stringify({id: ce.id, name, items: [...ce.items]})}); if (!d.ok) throw 0; if (d.cases) cases = d.cases; cacheCases(); renderHome(); $('#cedlg').close(); beep(true); toast((ce.id ? 'Case saved' : 'Case created') + ' · ' + (d.id || ce.id) + ' · print its label next'); }
+    catch (err) { b.disabled = false; b.textContent = 'Try again'; toast('Could not save. Check your signal.'); } }
+  if (a === 'del') { b.disabled = true; try { const d = await api({action: 'delCase', id: ce.id}); if (!d.ok) throw 0; if (d.cases) cases = d.cases; cacheCases(); renderHome(); $('#cedlg').close(); toast('Case deleted. The items are still on your list.'); } catch (err) { b.disabled = false; toast('Could not delete'); } }
+});
+function cacheCases(){ try { const c = JSON.parse(ls('cache') || '{}'); c.cases = cases; ls('cache', JSON.stringify(c)); } catch (e) {} }
+document.addEventListener('click', e => { const c = e.target.closest('[data-case]'); if (c) { openCase(c.dataset.case); return; } if (e.target.closest('[data-newcase]')) editCase(''); });
+
+/* search + scan bar */
+function drawHres(){
+  const raw = $('#hq').value.trim(), v = raw.toLowerCase(), box = $('#hres');
+  if (!v) { box.hidden = true; box.innerHTML = ''; return; }
+  const code = raw.toUpperCase().replace(/\s+/g, ''), exact = gear.get(code) || caseOf(code);
+  const its = [...gear.values()].filter(i => (i.name+' '+i.id+' '+(i.cat||'')).toLowerCase().includes(v)).slice(0, 6);
+  const cs = visCases().filter(c => (c.name+' '+c.id).toLowerCase().includes(v)).slice(0, 3);
+  let h = '';
+  if (exact) { const isC = !gear.get(code), it = gear.get(code); const act = isC ? 'Open case' : (mode==='Auto' ? (it.status==='In'?'Check out':'Check back in') : mode==='In'?'Check back in':mode==='Out'?'Check out':'Mark for repair');
+    h += `<button type="button" class="scanit" data-hscan="${esc(code)}"><span class="ci">${isC ? CBOX : cicon2(it.cat)}</span><span><b>${esc(act)} · ${esc(code)}</b><small>Press Enter or tap · same as scanning it</small></span></button>`; }
+  h += cs.map(c => { const s = caseState(c); return `<button type="button" data-case="${esc(c.id)}"><span class="ci" style="color:#ff8a5c">${CBOX}</span><span style="min-width:0"><b>${esc(c.name)}</b><small>Case · ${s.its.length} items</small></span><span class="st ${s.st==='Part'?'Out':s.st}">${s.st==='Part'?s.out+'/'+s.its.length+' out':s.st}</span></button>`; }).join('');
+  h += its.filter(i => !exact || i.id !== code).map(i => `<button type="button" data-hitem="${esc(i.id)}"><span class="ci">${cicon2(i.cat)}</span><span style="min-width:0"><b>${esc(i.name)}</b><small>${esc(i.id)}${i.status==='Out'&&i.job?' · '+esc(i.job):''}</small></span><span class="st ${i.status}">${esc(i.status)}</span></button>`).join('');
+  box.innerHTML = h || `<div class="none">Nothing matches “${esc(raw)}”. Try the scan or photo button.</div>`; box.hidden = false;
+}
+$('#hq').addEventListener('input', drawHres);
+$('#hq').addEventListener('keydown', e => { if (e.key === 'Escape') { $('#hq').value = ''; drawHres(); $('#hq').blur(); }
+  if (e.key === 'Enter') { e.preventDefault(); const code = $('#hq').value.trim().toUpperCase().replace(/\s+/g, ''); if (gear.get(code) || caseOf(code)) { $('#hq').value = ''; drawHres(); $('#hq').blur(); handle(code); window.scrollTo({top: 0, behavior: 'smooth'}); } else { const f = $('#hres button'); if (f) f.click(); } } });
+$('#hres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.hscan) { const c = b.dataset.hscan; $('#hq').value = ''; drawHres(); handle(c); }
+  else if (b.dataset.hitem) { const id = b.dataset.hitem; $('#hq').value = ''; drawHres(); openItem(id); } });
+
+/* photo ID */
+let phURL = '';
+$('#photobtn').onclick = () => { if (!who()) { openNames(); return; } $('#phfile').click(); };
+$('#phfile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (phURL) URL.revokeObjectURL(phURL); phURL = URL.createObjectURL(f); photoLook(); });
+function photoLook(){
+  $('#phdlg').innerHTML = `<div class="meta">Photo ID</div><div class="big" id="phh">Looking…</div><div class="phimg"><img src="${phURL}" alt="Your photo"><div class="sweep"></div></div><div id="phs" aria-live="polite"></div>`;
+  if (!$('#phdlg').open) $('#phdlg').showModal();
+  setTimeout(() => {
+    const pool = [...gear.values()];
+    let sugs;
+    if (DEMO) { sugs = pool.slice().sort(() => Math.random() - .5).slice(0, 3).map((i, k) => ({i, p: [91, 58, 32][k]})); }
+    else { const seen = new Set(); sugs = recent.map(r => gear.get(r.id)).filter(i => i && !seen.has(i.id) && seen.add(i.id)).slice(0, 5).map(i => ({i})); }
+    const sw = $('#phdlg .sweep'); if (sw) sw.remove();
+    $('#phh').textContent = DEMO ? 'Is it one of these?' : 'Which one is it?';
+    $('#phs').innerHTML = `<ul class="cl" style="border:0">${sugs.map(({i, p}, k) => `<li class="sug${k||!p?'':' top'}" data-t="${esc(i.id)}" style="animation-delay:${k*80}ms"><span class="ci">${cicon2(i.cat)}</span><span class="pk2"><b>${esc(i.name)}</b><small>${p ? p+'% match · ' : ''}${esc(i.id)} · ${esc(i.status)}</small>${p ? `<div class="conf"><i style="width:${p}%"></i></div>` : ''}</span></li>`).join('')}</ul>
+    <input type="text" class="cname" id="phq" placeholder="Not there? Search your kit" autocomplete="off"><ul class="cl" id="phres" hidden></ul>
+    <div class="meta" style="font-size:12px;margin-top:10px">${DEMO ? 'Preview: matches are made up here. Live, they come from the photos you save for each item.' : 'Matching from your photos is coming. For now, pick the item and the photo is saved to it.'}</div>
+    <button type="button" class="cbtn s" data-ph="close">Close</button>`;
+    beep(true);
+  }, DEMO ? 1500 : 700);
+}
+function photoPick(id){ const it = gear.get(id); if (!it) return; const act = mode==='Auto' ? (it.status==='In'?'Out':'In') : mode, job = $('#job').value.trim();
+  $('#phdlg').innerHTML = `<div class="meta">Photo ID</div><div class="big">${esc(it.name)}</div><div class="meta">${esc(it.id)} · currently ${esc(it.status.toLowerCase())}</div><div class="phimg" style="aspect-ratio:16/9"><img src="${phURL}" alt=""></div>
+  <button type="button" class="cbtn ${act==='Out'?'o':'g'}" data-ph="go" data-id="${esc(id)}" data-act="${act}">${act==='Out' ? 'Check out' + (job ? ' for ' + esc(job) : '') : act==='In' ? 'Check back in' : 'Mark for repair'}</button>
+  <button type="button" class="cbtn s" data-ph="save" data-id="${esc(id)}">Save photo to this item</button><button type="button" class="cbtn s" data-ph="close">Close</button>`; }
+$('#phdlg').addEventListener('input', e => { if (e.target.id !== 'phq') return; const v = e.target.value.trim().toLowerCase(), r = $('#phres'); if (!v) { r.hidden = true; return; }
+  r.innerHTML = [...gear.values()].filter(i => (i.name+' '+i.id).toLowerCase().includes(v)).slice(0, 6).map(i => `<li data-t="${esc(i.id)}"><span class="ci">${cicon2(i.cat)}</span><span class="pk2"><b>${esc(i.name)}</b><small>${esc(i.id)} · ${esc(i.status)}</small></span></li>`).join('') || '<li><small>No match</small></li>'; r.hidden = false; });
+$('#phdlg').addEventListener('click', e => { if (e.target === $('#phdlg')) { $('#phdlg').close(); return; }
+  const li = e.target.closest('li[data-t]'); if (li) { photoPick(li.dataset.t); return; }
+  const b = e.target.closest('[data-ph]'); if (!b) return; const a = b.dataset.ph;
+  if (a === 'close') $('#phdlg').close();
+  else if (a === 'go') { const act = b.dataset.act; if (act === 'Out' && !$('#job').value.trim()) { toast('Name the job first'); $('#phdlg').close(); $('#job').focus(); return; } send(b.dataset.id, act); $('#phdlg').close(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  else if (a === 'save') { toast(DEMO ? 'Photo saved (preview)' : 'Photo saving switches on with photo matching'); beep(true); }
+});
+
+
+/* ---------- More ---------- */
+const MI = {
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ hist:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ out:'<path d="M7 17L17 7M9 7h8v8"/>',
+ rep:'<path d="M14 7l3-3 3 3-3 3M17 4v6M4 20l7-7"/><circle cx="7" cy="17" r="3"/>',
+ team:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M15 14.5c2.7 0 4.8 1.6 5.5 4.5"/>',
+ box:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+ modes:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>',
+ tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+ scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+ sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2-2.1 3.7M12 17.5h.01"/>',
+ org:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>'};
+const mi = (k, c) => `<span class="mi" style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg></span>`;
+const mrow = (act, k, c, t, sub, right) => `<li><button type="button" data-more="${act}">${mi(k,c)}<span class="mt"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="mv">${right||''}${CHEV}</span></button></li>`;
+function renderMore(){
+  const all=[...gear.values()], out=all.filter(i=>i.status==='Out').length, rep=all.filter(i=>i.status==='Repair').length;
+  const n=who()||'Not set', teams=(myT||[]).filter(t=>t!=='*'), owner=isOwnerView();
+  const today=recent.filter(e=>e.at && new Date(e.at).toDateString()===new Date().toDateString()).length;
+  const dm=ls('defMode')||'Auto', snd=ls('sound')!=='0';
+  $('#pgmore').innerHTML = `<div class="mcard"><span class="av">${esc((n[0]||'?').toUpperCase())}</span><span style="min-width:0"><b>${esc(n)}</b><small>House of Praise · ${owner?'Owner · sees everything':esc(teams.join(', ')||'Crew')}</small></span><button type="button" data-more="who">Switch</button></div>
+  <div class="lbl"><span>Activity</span></div><ul class="mgrp">
+   ${mrow('hist','hist','#7a6a5c','History', today ? `${today} scan${today===1?'':'s'} today` : 'Every scan in and out', '')}
+   ${mrow('out','out','#ff5a1f','Out now', out ? `${out} item${out===1?'':'s'} out on jobs` : 'Everything is in', '')}
+   ${rep ? mrow('rep','rep','#c62828','In repair', `${rep} item${rep===1?'':'s'}`, '') : ''}
+  </ul>
+  <div class="lbl"><span>Workspace</span></div><ul class="mgrp">
+   ${mrow('org','org','#2a1a12','House of Praise','Your organisation in Tagged','')}
+   ${mrow('teams','team','#2f6fb3','Teams and people', owner ? 'Who can see which kit' : 'Your team'+(teams.length>1?'s':'')+': '+esc(teams.join(', ')||'none'), '')}
+   ${mrow('cases','box','#5d4fb0','Cases', `${visCases().length} case${visCases().length===1?'':'s'} · label the box, not every item`, '')}
+   ${mrow('modes','modes','#16786b','Modes','Tracker + Crew', '<span class="msoon">SOON</span>')}
+   ${mrow('labels','tag','#c77a12','Labels and printing','AHP Media and church label styles','')}
+  </ul>
+  <div class="lbl"><span>Scanner</span></div><ul class="mgrp">
+   <li><div class="mrow">${mi('scan','#ff5a1f')}<span class="mt"><b>Start in</b><small>Mode when the app opens</small></span><span class="mseg" role="group" aria-label="Default scan mode">${['Auto','Out','In'].map(m=>`<button type="button" data-defmode="${m}" aria-pressed="${dm===m}">${m==='In'?'Back in':m}</button>`).join('')}</span></div></li>
+   <li><div class="mrow">${mi('sound','#0f8a4a')}<span class="mt"><b>Scan sounds</b><small>Chime when a scan lands</small></span><button type="button" class="msw" role="switch" aria-checked="${snd}" aria-label="Scan sounds" data-more="sound"></button></div></li>
+  </ul>
+  <div class="lbl"><span>App</span></div><ul class="mgrp">
+   ${mrow('install','phone','#3d5a80','Add to Home Screen','Use Tagged like a normal app','')}
+   ${mrow('help','help','#9a8a7c','Help','How scanning, jobs and cases work','')}
+   <li><button type="button" id="signout">${mi('user','#c62828')}<span class="mt"><b style="color:var(--rep)">Sign out</b><small>You'll need the crew PIN again</small></span></button></li>
+  </ul>
+  <div class="mfoot"><small id="verlbl">Tagged v45</small><br>Made by Aina Studios</div>`;
+}
+function infoDlg(title, body){ $('#phdlg').innerHTML = `<div class="mdl"><div class="big">${title}</div>${body}<button type="button" class="cbtn s" data-ph="close">Close</button></div>`; if (!$('#phdlg').open) $('#phdlg').showModal(); }
+const MODES=[['Tracker','scan','#ff5a1f','Scan kit in and out, see who has what.',1],['Crew','team','#5d4fb0','Plan productions, pack the kit, scan it back.',1],['Cases','box','#16786b','Label the box, not every item.',1],['Lender','out','#2f6fb3','Loans with due dates and overdue alerts.',0],['Stock','modes','#c77a12','Counts, low stock and reorders.',0],['Rental','tag','#b8456d','Paid hire with deposits.',0],['Fixer','rep','#b83a2e','Servicing, PAT tests and repairs.',0]];
+$('#pgmore').addEventListener('click', e => {
+  const dm=e.target.closest('[data-defmode]'); if (dm) { ls('defMode', dm.dataset.defmode); setMode(dm.dataset.defmode); renderMore(); haptic(1); toast('Tagged starts in '+(dm.dataset.defmode==='In'?'Back in':dm.dataset.defmode)+' mode'); return; }
+  const b=e.target.closest('[data-more]'); if (!b) return; const a=b.dataset.more;
+  if (a==='who') openNames();
+  else if (a==='hist'||a==='out') { $('#search').value=''; catF=''; showTab(a); $('#backmore').hidden=false; }
+  else if (a==='rep') { $('#search').value=''; catF=''; showTab('out'); $('#backmore').hidden=false; }
+  else if (a==='sound') { const on=ls('sound')==='0'; ls('sound', on?'1':'0'); renderMore(); if (on) beep(true); }
+  else if (a==='cases') { showTab('scan'); setTimeout(()=>$('#cwrap').scrollIntoView({behavior:'smooth',block:'center'}),60); }
+  else if (a==='org') infoDlg('House of Praise', `<p>Your workspace in Tagged. Church kit uses TAP codes, AHP Media kit uses AHP codes.</p><p>${[...gear.values()].length} items · ${visCases().length} cases · ${prods.length} productions</p>`);
+  else if (a==='teams') { const own=isOwnerView(); infoDlg('Teams and people', `<ul>${['Media & Sound','Music & Choir','Facilities'].map(t=>`<li class="${(myT||[]).includes(t)||own?'on':''}">${mi('team','#2f6fb3')}<span class="mt"><b>${t}</b><small>${own?'Sees this team’s kit':(myT||[]).includes(t)?'You’re on this team':'Not your team'}</small></span></li>`).join('')}</ul><p>${own?'Add people and change teams in the People tab of your Google Sheet for now. Editing here is coming.':'Ask Manny if you need to be on another team.'}</p>`); }
+  else if (a==='modes') infoDlg('Modes', `<p>Pick how your workspace uses Tagged. The full game-style selector is coming with business setup.</p><ul>${MODES.map(([n,k,c,d,on])=>`<li class="${on?'on':''}">${mi(k,c)}<span class="mt"><b>${n}</b><small>${d}</small></span>${on?'<span class="tg In">On</span>':'<span class="msoon">SOON</span>'}</li>`).join('')}</ul>`);
+  else if (a==='labels') infoDlg('Labels and printing', `<p><b>AHP Media style</b> for cameras, lenses, tripods and accessories. <b>Church style</b> for TAP kit.</p><p>Printer: Brother PT-P710BT. Use 24 mm tape for main kit and 12 mm for small items and cables. Print in black and white mode, filling the tape height.</p><p>Ask Claude to make labels for new items or cases.</p>`);
+  else if (a==='install') infoDlg('Add to Home Screen', `<p>On iPhone, open Tagged in Safari, tap the Share button, then <b>Add to Home Screen</b>.</p><p>If the app flashes white when it opens, delete it from the Home Screen and add it again.</p>`);
+  else if (a==='help') infoDlg('Help', `<p><b>Scan:</b> tap the orange button and point at a label. Auto mode sends kit out on the job, and brings it back in on the next scan.</p><p><b>Search:</b> type in the top bar. Type a full code and press Enter to scan it.</p><p><b>Cases:</b> scan a case to check out everything inside, or tick what came back.</p><p><b>Photo:</b> for kit without a label, take a photo and pick the item.</p>`);
+});
+
 /* ---------- pull to refresh ---------- */
 let ptrY=null, ptrD=0, ptrBusy=false;
 const hline=$('#hline'), schip=$('#syncchip'), stx=$('#synctx');
@@ -1055,9 +1322,9 @@ function openItem(id){ const it=gear.get(id); if (!it) return; dlgId=id; setTime
 document.querySelectorAll('#dlg [data-set]').forEach(b => b.onclick = () => { $('#dlg').close(); if (b.dataset.set && dlgId) send(dlgId, b.dataset.set); refocus(); });
 
 /* ---------- render ---------- */
-const TITLES = {prod:'Productions', out:'Out now', in:'In', all:'All gear', hist:'History'};
-function showTab(t){ tab=t; document.querySelectorAll('#tabbar button[data-tab]').forEach(x=>x.setAttribute('aria-current', x.dataset.tab===t ? 'page' : 'false'));
-  $('#pgscan').hidden = t!=='scan'; $('#hero').hidden = t!=='scan'; $('#pglist').hidden = t==='scan' || t==='prod'; $('#pgprod').hidden = t!=='prod'; if (t==='prod' && !['view','pack','edit','pick'].includes(pv.view)) pv.view='list'; $('#signoutrow').hidden = t!=='hist'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
+const TITLES = {prod:'Productions', out:'Out now', in:'In', all:'All gear', hist:'History', more:'More'};
+function showTab(t){ tab=t; document.querySelectorAll('#tabbar button[data-tab]').forEach(x=>x.setAttribute('aria-current', (x.dataset.tab===t || (t==='hist' && x.dataset.tab==='more')) ? 'page' : 'false'));
+  $('#pgscan').hidden = t!=='scan'; $('#hero').hidden = t!=='scan'; $('#pglist').hidden = t==='scan' || t==='prod' || t==='more'; $('#pgmore').hidden = t!=='more'; $('#backmore').hidden = t!=='hist'; if (t==='more') renderMore(); $('#pgprod').hidden = t!=='prod'; if (t==='prod' && !['view','pack','edit','pick'].includes(pv.view)) pv.view='list'; if (t!=='scan') $('#pgtitle').textContent = TITLES[t];
   window.scrollTo(0,0); render(); }
 document.querySelectorAll('#tabbar button[data-tab]').forEach(b => b.onclick = () => { $('#search').value=''; catF=''; showAllList=false; showTab(b.dataset.tab); });
 $('#fab').onclick = () => { if (tab!=='scan') showTab('scan'); $('#cambtn').click(); };
@@ -1099,7 +1366,8 @@ function render(){
   const gridMode = tab==='all' && !catF && !q && !showAllList;
   $('#pglist').classList.toggle('gridmode', gridMode);
   $('#catgrid').hidden = !gridMode; $('#list').hidden = gridMode; $('#stats').hidden = gridMode;
-  $('#backcat').hidden = !(tab==='all' && (catF || showAllList));
+  $('#backmore') && ($('#backmore').onclick = () => showTab('more'));
+$('#backcat').hidden = !(tab==='all' && (catF || showAllList));
   if (tab==='all') $('#pgtitle').textContent = catF ? catLabel(catF) : 'All gear';
   if (gridMode) {
     const ti=everything.filter(i=>i.status==='In').length, to=everything.length-ti;
@@ -1157,6 +1425,7 @@ function liveJobs(){
 }
 function renderHome(){
   if (!$('#hdate')) return;
+  renderCases();
   const h=new Date().getHours(), first=(who()||'').split(' ')[0];
   $('#hdate').textContent = (h<12?'Good morning':h<18?'Good afternoon':'Good evening') + (first?`, ${first}`:'');
   const all=[...gear.values()]; const c={In:0,Out:0,Repair:0}; all.forEach(i=>c[i.status]=(c[i.status]||0)+1);
