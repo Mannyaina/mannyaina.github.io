@@ -442,12 +442,15 @@ header.pv1 #asbtn{height:42px;border-radius:21px;max-width:52vw}#asbtn .nmx{disp
 html[data-glass]{--gt:255,252,248;--ge:255,255,255;--gs:0,0,0}
 html[data-glass="clear"]{--ga:.42}html[data-glass="default"]{--ga:.62}html[data-glass="tinted"]{--ga:.86}
 @media (prefers-color-scheme:dark){html[data-glass]{--gt:34,30,28;--ge:255,255,255;--gs:0,0,0}}
-html[data-glass] body{background:var(--bg) fixed;background-image:radial-gradient(60vmax 50vmax at 10% 30%,rgba(255,120,60,.16),transparent 60%),radial-gradient(50vmax 40vmax at 95% 75%,rgba(255,180,120,.14),transparent 60%),radial-gradient(40vmax 40vmax at 60% 110%,rgba(120,80,255,.07),transparent 60%);background-attachment:fixed}
-html[data-glass] .card,html[data-glass] .mgrp,html[data-glass] .cl,html[data-glass] .ccard,html[data-glass] .hstat,html[data-glass] .tabs button,html[data-glass] .catchips button{background:rgba(var(--gt),var(--ga))!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(var(--ge),.55)!important;box-shadow:inset 0 1px 0 rgba(var(--ge),.7),inset 0 -1px 0 rgba(var(--gs),.04),0 8px 28px rgba(60,30,10,.08)}
+html[data-glass]{background:linear-gradient(var(--hero) 0 50%,var(--bg) 50% 100%) fixed}
+html[data-glass] body{background:transparent;position:relative;isolation:isolate}
+html[data-glass] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);background-image:radial-gradient(60vmax 50vmax at 8% 45%,rgba(255,120,60,.14),transparent 60%),radial-gradient(50vmax 40vmax at 95% 80%,rgba(255,180,120,.12),transparent 60%)}
+html[data-glass] .card,html[data-glass] .mgrp,html[data-glass] .cl,html[data-glass] .ccard,html[data-glass] .hstat,html[data-glass] .tabs button,html[data-glass] .catchips button{background:rgba(var(--gt),var(--ga))!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(var(--ge),.4)!important;box-shadow:inset 0 1px 0 rgba(var(--ge),.65),0 6px 22px rgba(60,30,10,.06)}
 @media (prefers-color-scheme:dark){html[data-glass] .card,html[data-glass] .mgrp,html[data-glass] .cl,html[data-glass] .ccard,html[data-glass] .hstat,html[data-glass] .tabs button,html[data-glass] .catchips button{border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 28px rgba(0,0,0,.35)}}
 html[data-glass] .hstat.o{background:linear-gradient(rgba(255,90,31,.14),rgba(255,90,31,.14)),rgba(var(--gt),var(--ga))!important}
 html[data-glass] .hstat.i{background:linear-gradient(rgba(15,138,74,.12),rgba(15,138,74,.12)),rgba(var(--gt),var(--ga))!important}
 html[data-glass] .hstat.r{background:linear-gradient(rgba(198,40,40,.12),rgba(198,40,40,.12)),rgba(var(--gt),var(--ga))!important}
+html[data-glass] #pglist.card.gridmode{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0;padding-right:0}
 html[data-glass] .tabs button[aria-pressed=true],html[data-glass] .catchips button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)}
 /* floating glass tab bar */
 html[data-glass] #tabbar{background:rgba(var(--gt),calc(var(--ga) - .08));-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid rgba(var(--ge),.6);box-shadow:inset 0 1px 0 rgba(var(--ge),.8),inset 0 -8px 18px rgba(var(--ge),.12),0 16px 40px rgba(40,20,8,.22);color:#5a4a3e}
@@ -458,7 +461,6 @@ html[data-glass] #tabbar #fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8
 /* hero search bar + header glass */
 html[data-glass] .jfield{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 html[data-glass] .jfield button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
-html[data-glass] header{border-radius:0 0 30px 30px}
 /* sheets and dialogs */
 html[data-glass] dialog{background:rgba(var(--gt),calc(var(--ga) + .1));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(var(--ge),.5);box-shadow:inset 0 1px 0 rgba(var(--ge),.7),0 24px 60px rgba(0,0,0,.3);border-radius:30px}
 html[data-glass] dialog::backdrop{background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
