@@ -1300,7 +1300,7 @@ function renderMore(){
    ${mrow('help','help','#9a8a7c','Help','How scanning, jobs and cases work','')}
    <li><button type="button" id="signout">${mi('user','#c62828')}<span class="mt"><b style="color:var(--rep)">Sign out</b><small>You'll need the crew PIN again</small></span></button></li>
   </ul>
-  <div class="mfoot"><small id="verlbl">Tagged v46</small><br>Made by Aina Studios</div>`;
+  <div class="mfoot"><small id="verlbl">Tagged v47</small><br>Made by Aina Studios</div>`;
 }
 function infoDlg(title, body){ $('#phdlg').innerHTML = `<div class="mdl"><div class="big">${title}</div>${body}<button type="button" class="cbtn s" data-ph="close">Close</button></div>`; if (!$('#phdlg').open) $('#phdlg').showModal(); }
 const MODES=[['Tracker','scan','#ff5a1f','Scan kit in and out, see who has what.',1],['Crew','team','#5d4fb0','Plan productions, pack the kit, scan it back.',1],['Cases','box','#16786b','Label the box, not every item.',1],['Lender','out','#2f6fb3','Loans with due dates and overdue alerts.',0],['Stock','modes','#c77a12','Counts, low stock and reorders.',0],['Rental','tag','#b8456d','Paid hire with deposits.',0],['Fixer','rep','#b83a2e','Servicing, PAT tests and repairs.',0]];
